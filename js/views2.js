@@ -695,3 +695,131 @@ async function viewAudit(){
     </div>`, 'audit');
   translateDom(app());
 }
+
+
+/* ------------------------------------------------ MFA (TOTP) */
+let MFA_PENDING = null;
+let MFA_NEED = null;
+
+async function mfaGate(){
+  MFA_NEED = null;
+  try{
+    const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(data && data.nextLevel === 'aal2' && data.currentLevel !== 'aal2'){
+      const { data: fl } = await sb.auth.mfa.listFactors();
+      const f = ((fl && fl.totp) || []).find(x => x.status === 'verified');
+      if(f){ MFA_NEED = f.id; return true; }
+    }
+  }catch(e){}
+  return false;
+}
+function mfaScreen(){
+  return `<div class="login-wrap">
+    <div class="login-art"><div class="art-copy">
+      <h1>كود التحقق</h1>
+      <p>حسابك عليه تحقق بخطوتين. افتح تطبيق المصادقة واكتب الكود الست أرقام.</p>
+    </div></div>
+    <div class="login-form">
+      <h2>تحقق بخطوتين</h2>
+      <div class="field"><label for="mfa-code">الكود</label>
+        <input class="input" id="mfa-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" autocomplete="one-time-code"></div>
+      <button class="btn btn-block" id="mfa-btn" onclick="CRM.mfaVerifyLogin()">تأكيد</button>
+      <p style="margin-top:12px"><a href="#" onclick="CRM.signOut(); return false" style="font-size:12.5px;color:var(--muted)">تسجيل الخروج</a></p>
+    </div></div>`;
+}
+async function mfaVerifyLogin(){
+  const el = document.getElementById('mfa-code');
+  const code = (el && el.value || '').replace(/\D/g,'').trim();
+  if(code.length !== 6) return toast('اكتب ٦ أرقام');
+  const { data: ch, error: e1 } = await sb.auth.mfa.challenge({ factorId: MFA_NEED });
+  if(e1) return toast(e1.message);
+  const { error } = await sb.auth.mfa.verify({ factorId: MFA_NEED, challengeId: ch.id, code });
+  if(error) return toast('الكود غلط، جرّب الكود اللي بعده');
+  MFA_NEED = null;
+  await loadMe();
+  render();
+}
+
+async function viewSecurity(){
+  app().innerHTML = shell('<div class="page"><div class="spinner">بنجهز إعدادات الأمان…</div></div>', 'security');
+  let factors = [];
+  try{
+    const { data, error } = await sb.auth.mfa.listFactors();
+    if(error) throw error;
+    factors = (data && data.totp) || [];
+  }catch(e){
+    app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش قادر أقرأ إعدادات الحساب</b>${esc(e.message||'')}</div></div>`, 'security');
+    return;
+  }
+  const verified = factors.filter(f => f.status === 'verified');
+  const rows = verified.map(f => `<div class="audit-row"><div class="audit-main"><b>${esc(f.friendly_name || 'تطبيق مصادقة')}</b> · مفعّل</div>
+    <div class="audit-meta">اتضاف ${esc(fmtDate(f.created_at))} <button class="btn btn-sm btn-ghost" style="margin-inline-start:8px" onclick="CRM.mfaRemove('${esc(f.id)}')">إلغاء التفعيل</button></div></div>`).join('');
+
+  const enrollBox = MFA_PENDING ? `
+    <div class="card" style="padding:18px">
+      <h3 style="margin:0 0 8px">١) امسح الكود</h3>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start">
+        <img src="${MFA_PENDING.qr}" alt="QR" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:10px">
+        <div style="min-width:220px">
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 6px">أو اكتب المفتاح ده في التطبيق يدويًا:</p>
+          <code dir="ltr" style="display:block;background:var(--surface-3);padding:8px 10px;border-radius:8px;font-size:12.5px;letter-spacing:.06em;word-break:break-all">${esc(MFA_PENDING.secret)}</code>
+        </div>
+      </div>
+      <h3 style="margin:18px 0 8px">٢) اكتب الكود اللي ظهر في التطبيق</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <input class="input" id="mfa-enroll-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" style="max-width:160px">
+        <button class="btn" onclick="CRM.mfaConfirm()">فعّل</button>
+        <button class="btn btn-ghost" onclick="CRM.mfaCancel()">إلغاء</button>
+      </div>
+    </div>` : `
+    <div class="card" style="padding:18px">
+      <p style="margin:0 0 12px;font-size:13.5px">التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة (Google Authenticator أو Authy أو أي تطبيق TOTP).</p>
+      <button class="btn" onclick="CRM.mfaStart()">فعّل التحقق بخطوتين</button>
+    </div>`;
+
+  app().innerHTML = shell(`
+    <div class="page">
+      <div class="page-head"><div><h1>الأمان</h1><p class="page-sub">التحقق بخطوتين وتأمين حسابك.</p></div></div>
+      <div class="card" style="padding:18px; margin-bottom:14px">
+        <h3 style="margin:0 0 6px">التحقق بخطوتين</h3>
+        ${verified.length ? `<div class="audit-list">${rows}</div>` : `<p style="font-size:13px;color:var(--muted);margin:0 0 12px">مش مفعّل على حسابك.</p>`}
+      </div>
+      ${verified.length ? '' : enrollBox}
+    </div>`, 'security');
+  translateDom(app());
+}
+
+async function mfaStart(){
+  try{
+    const { data, error } = await sb.auth.mfa.enroll({ factorType:'totp', friendlyName:'Al Qataria CRM' });
+    if(error) throw error;
+    MFA_PENDING = { factorId: data.id, secret: data.totp.secret, qr: data.totp.qr_code };
+    await viewSecurity();
+  }catch(e){ toast('مش قادر أبدأ التفعيل: ' + (e.message||'')); }
+}
+function mfaCancel(){
+  if(MFA_PENDING) sb.auth.mfa.unenroll({ factorId: MFA_PENDING.factorId }).catch(()=>{});
+  MFA_PENDING = null; viewSecurity();
+}
+async function mfaConfirm(){
+  const el = document.getElementById('mfa-enroll-code');
+  const code = (el && el.value || '').replace(/\D/g,'').trim();
+  if(code.length !== 6) return toast('اكتب ٦ أرقام');
+  try{
+    const { data: ch, error: e1 } = await sb.auth.mfa.challenge({ factorId: MFA_PENDING.factorId });
+    if(e1) throw e1;
+    const { error } = await sb.auth.mfa.verify({ factorId: MFA_PENDING.factorId, challengeId: ch.id, code });
+    if(error) throw error;
+    MFA_PENDING = null;
+    toast('التحقق بخطوتين اتفعّل');
+    await viewSecurity();
+  }catch(e){ toast('الكود غلط أو حصلت مشكلة: ' + (e.message||'')); }
+}
+async function mfaRemove(factorId){
+  if(!confirm('متأكد إنك عايز تلغي التحقق بخطوتين؟')) return;
+  try{
+    const { error } = await sb.auth.mfa.unenroll({ factorId });
+    if(error) throw error;
+    toast('اتلغى'); await viewSecurity();
+  }catch(e){ toast('مش قادر ألغي: ' + (e.message||'')); }
+}
