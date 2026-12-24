@@ -24,6 +24,8 @@ function applyLang(l){
   localStorage.setItem(LANG_KEY, LANG);
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  /* make sure whatever is already rendered follows the switch */
+  try{ if (typeof translateDom === 'function' && document.body) translateDom(document.body); }catch(e){}
 }
 
 /* ------------------------------------------------------------------ dict */
