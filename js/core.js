@@ -87,6 +87,10 @@ async function loadMe(){
   if(!user){ state.me = null; return null; }
   const data = await q(sb.from('profiles').select('*').eq('id', user.id).single(), 'profile');
   state.me = data;
+  try{
+    const { data: fl } = await sb.auth.mfa.listFactors();
+    state.me.mfa_verified = (((fl && fl.totp) || []).some(f => f.status === 'verified'));
+  }catch(e){ state.me.mfa_verified = false; }
   return data;
 }
 async function signIn(email, password){
@@ -258,6 +262,7 @@ async function render(){
   if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); return; }
   if(!state.me){ app().innerHTML = loginHtml(); return; }
   if(await mfaGate()){ app().innerHTML = mfaScreen(); return; }
+  if(forceEnrollNeeded()){ app().innerHTML = forceEnrollScreen(); return; }
   route();
   try{
     if(state.view === 'home')       await viewHome();
