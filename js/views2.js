@@ -823,3 +823,5 @@ async function mfaRemove(factorId){
     toast('اتلغى'); await viewSecurity();
   }catch(e){ toast('مش قادر ألغي: ' + (e.message||'')); }
 }
+
+Object.assign(window.CRM, { mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove });
