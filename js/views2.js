@@ -338,14 +338,24 @@ Object.assign(window.CRM, {
     if(!email){ toast('المستخدم ده مش عليه إيميل', true); return; }
     const ok = confirm('هنبعت إيميل إعادة تعيين كلمة المرور لـ ' + (name||email) + '. الباسورد نفسه مش هيتغير ولا هيتعرض لحد. نكمل؟');
     if(!ok) return;
+    const redirectTo = location.origin + location.pathname + '?v=' + Date.now();
+    let emailErr = null;
     try{
-      const redirectTo = location.origin + location.pathname + '?v=' + Date.now();
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
       if(error) throw error;
       try{ await sb.rpc('log_event', { p_action:'password_reset_email', p_target_table:'profiles', p_target_id:String(userId||''), p_details:{ email } }); }catch(e){}
       toast('إيميل إعادة التعيين اتبعت لـ ' + email);
+      return;
+    }catch(e){ emailErr = (e && e.message) || String(e); }
+    /* الإيميل مش متاح (سيرفر الإيميل الافتراضي أو دومين تجريبي) — بنعمل لينك إعادة تعيين بدله */
+    try{
+      const { data, error } = await sb.functions.invoke('admin-users', { body: { action:'reset_link', email, redirect_to: redirectTo } });
+      if(error) throw error;
+      if(!data || data.error) throw new Error((data && data.error) || 'فشل إنشاء اللينك');
+      try{ await sb.rpc('log_event', { p_action:'password_reset_link', p_target_table:'profiles', p_target_id:String(userId||''), p_details:{ email, email_error: emailErr } }); }catch(e){}
+      showLinkModal('لينك إعادة تعيين ' + esc(name||email), data.link, 'سيرفر الإيميل مش متاح للعناوين دي، فبنينا لينك إعادة تعيين بدله. ابعته للمستخدم على واتساب — أول ما يفتحه هيختار باسورد جديد، والباسورد مش بيتعرض ولا بيتغير غير لما هو يكتبه.');
     }catch(e){
-      toast('مش قادر أبعت الإيميل: ' + (e.message||''), true);
+      toast('مش قادر أبعت الإيميل ولا أعمل لينك: ' + ((e && e.message) || ''), true);
     }
   },
   filterModalPlots(){
