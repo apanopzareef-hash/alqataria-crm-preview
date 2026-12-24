@@ -292,7 +292,7 @@ async function viewLead(id){
         </div>
         <div class="field" style="margin-top:12px">
           <label>ميعاد المتابعة</label>
-          <input class="input" type="date" value="${lead.next_follow_up||''}" onchange="CRM.setFollowUp(${lead.id}, this.value)">
+          <input class="input" type="date" lang="${LANG==='ar'?'ar-EG':'en-GB'}" value="${lead.next_follow_up||''}" onchange="CRM.setFollowUp(${lead.id}, this.value)"><div class="hint" dir="auto">${lead.next_follow_up?fmtDate(lead.next_follow_up):''}</div>
         </div>
         ${assignSelect}
         <div class="field">
