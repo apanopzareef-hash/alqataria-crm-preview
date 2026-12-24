@@ -388,7 +388,7 @@ Object.assign(DICT, {
   'مندوب مبيعات':'Sales rep','مدير مبيعات':'Sales manager','أدمن':'Admin','مالك':'Owner',
   'جديد':'New','تم التواصل':'Contacted','مؤهل':'Qualified','زيارة موقع':'Site visit','تفاوض':'Negotiation',
   'محجوز':'Reserved','تم البيع':'Won','خسرناه':'Lost',
-  'المشاريع':'Projects','كل المشاريع':'All projects','مشروع':'Project','الوحدات':'Units','وحدة':'unit',
+  'إجمالي':'total','المشاريع':'Projects','كل المشاريع':'All projects','مشروع':'Project','الوحدات':'Units','وحدة':'unit',
   'افتح المشروع':'Open project','ليدز المشروع':'Project leads','قيمة الوحدات':'Units value','على المشروع ده':'in this project',
   'كل مشروع ليه وحداته وليداته لوحده':'Every project has its own units and leads',
   'مفيش مشاريع لسه':'No projects yet','الأدمن يضيف أول مشروع':'An admin adds the first project',
@@ -403,6 +403,7 @@ Object.assign(DICT, {
 });
 PATTERNS.unshift(
   [/^(\d+) محجوزة$/, (m) => `${m[1]} reserved`],
+  [/^(\d+) متاحة$/, (m) => `${m[1]} available`],
   [/^(\d+) وحدة$/, (m) => `${m[1]} units`],
   [/^(\d+) مشروع · (\d+) وحدة$/, (m) => `${m[1]} projects · ${m[2]} units`],
   [/^(\d+) مبيعة$/, (m) => `${m[1]} sold`],
