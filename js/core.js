@@ -129,7 +129,7 @@ function shell(inner, active){
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand-line">
-        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية</div>
           <div class="brand-sub">للتطوير العقاري</div>
@@ -152,7 +152,7 @@ function shell(inner, active){
         <button class="menu-btn" onclick="CRM.openDrawer()" aria-label="القائمة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="title">القطرية للتطوير العقاري</div>
           <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role}</div>
@@ -203,7 +203,7 @@ function loginHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
@@ -318,7 +318,7 @@ function resetHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
