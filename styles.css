@@ -698,3 +698,10 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
 }
 
 .hint{font-size:11.5px; color:var(--muted); margin-top:5px}
+
+.audit-list{padding:6px 0}
+.audit-row{padding:12px 16px; border-bottom:1px solid var(--border)}
+.audit-row:last-child{border-bottom:0}
+.audit-main{font-size:13.5px; font-weight:600; color:var(--text)}
+.audit-id{color:var(--muted); font-weight:500; font-size:12px}
+.audit-meta{font-size:11.5px; color:var(--muted); margin-top:3px}
