@@ -87,7 +87,7 @@ async function viewProject(id){
         <span class="badge" style="--c:${st.c}"><i class="dot"></i>${st.ar}</span>
       </div>
       <div class="plot-price num">${money(p.price_egp)}</div>
-      <div class="plot-meta">${num(p.area_m2)} م² · سعر المتر ${num(Number(p.price_egp)/Number(p.area_m2))} ج.م</div>
+      <div class="plot-meta"><span dir="ltr">${num(p.area_m2)} م²</span> · سعر المتر ${num(Number(p.price_egp)/Number(p.area_m2))} ج.م</div>
       ${lead ? `<div class="plot-meta" style="margin-top:6px">العميل: <a href="#/lead/${lead.id}" style="color:var(--brand);font-weight:600">${esc(lead.name)}</a></div>` : ''}
       ${p.notes ? `<div class="plot-meta" style="margin-top:6px">${esc(p.notes)}</div>` : ''}
       ${staff ? `
