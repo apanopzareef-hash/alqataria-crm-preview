@@ -494,10 +494,10 @@ function subscribeRealtime(){
   const { data:{ session } } = await sb.auth.getSession();
   if(session) { try { await loadMe(); } catch(e){} }
   render();
-  if(state.me) subscribeRealtime();
+  if(state.me){ subscribeRealtime(); idleStart(); }
   bindLogin();
   window.addEventListener('hashchange', ()=>{ render(); bindLogin(); });
   sb.auth.onAuthStateChange((evt)=>{
-    if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); }
+    if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); idleStart(); }
     if(evt === 'SIGNED_OUT'){ state.me=null; if(_rtChannel){ try{ sb.removeChannel(_rtChannel); }catch(e){} _rtChannel=null; } render(); } if(evt === 'PASSWORD_RECOVERY'){ state.recovery = true; render(); } });
 })();
