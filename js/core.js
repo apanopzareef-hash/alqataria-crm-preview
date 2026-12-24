@@ -92,6 +92,7 @@ async function loadMe(){
 async function signIn(email, password){
   const { error } = await sb.auth.signInWithPassword({ email, password });
   if (error) throw error;
+  try{ sessionStorage.removeItem('crm.logoutReason'); }catch(e){}
   await loadMe();
   location.hash = '#/';
   render();
@@ -285,7 +286,7 @@ function loginHtml(){
   let why = '';
   try{
     const r = sessionStorage.getItem('crm.logoutReason');
-    if(r === 'idle'){ why = `<div class="login-note">قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.</div>`; sessionStorage.removeItem('crm.logoutReason'); }
+    if(r === 'idle'){ why = `<div class="login-note">قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.</div>`; }
   }catch(e){}
   return `
   <div class="login-wrap">
