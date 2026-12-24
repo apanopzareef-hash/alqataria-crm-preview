@@ -27,7 +27,7 @@ const app = () => $('#app');
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
 function stageOf(k){ return STAGES.find(s=>s.k===k) || STAGES[0]; }
-function badge(k){ const s=stageOf(k); return `<span class="badge" style="color:${s.c};background:${s.bg}"><i class="dot"></i>${s.ar}</span>`; }
+function badge(k){ const s=stageOf(k); return `<span class="badge" style="--c:${s.c}"><i class="dot"></i>${s.ar}</span>`; }
 function initials(name){ return (name||'؟').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join(''); }
 function followClass(d){
   if(!d) return '';
