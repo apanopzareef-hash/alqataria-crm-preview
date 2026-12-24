@@ -377,7 +377,8 @@ function fmtDateTime(iso){
 
 /* --------------------------------------------------- extra coverage (v2) */
 Object.assign(DICT, {
-  'الخاصين بيك':'assigned to you',
+  'الخاصين بيك':'assigned to you','كل الفريق':'whole team',
+  'مستخدم':'users','مندوب مبيعات':'sales rep',
   'فيسبوك':'Facebook','واتساب':'WhatsApp','معرض':'Showroom','إحالة':'Referral','اتصال مباشر':'Direct call','أخرى':'Other',
   'متاحة':'Available','محجوزة':'Reserved','مبيعة':'Sold',
   'العميل:':'Client:','بتحميل القطع…':'Loading plots…','بتحميل الفريق…':'Loading team…','بتحميل…':'Loading…',
@@ -394,6 +395,9 @@ Object.assign(DICT, {
   'تسجيل الخروج':'Sign out','القطرية للتطوير العقاري':'Al Qataria Development'
 });
 PATTERNS.unshift(
+  [/^(\d+) مستخدم — (\d+) مندوب مبيعات$/, (m) => `${m[1]} users — ${m[2]} sales reps`],
+  [/^(\d+) ليد — كل الفريق$/, (m) => `${m[1]} leads — whole team`],
+  [/^(\d+) ليد — الخاصين بيك$/, (m) => `${m[1]} leads — assigned to you`],
   [/^· (.+)$/, (m) => `· ${t(m[1])}`],
   [/^(.+) \((\d+)\)$/, (m) => `${t(m[1])} (${m[2]})`],
   [/^(.+) م² · سعر المتر (.+) ج\.م$/, (m) => `${m[1]} m² · ${m[2]} EGP/m²`],
