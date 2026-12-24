@@ -28,7 +28,7 @@ async function viewHome(){
     const comm = deals.reduce((s,d)=>s+Number(d.commission_egp),0);
     moneyCard = `
       <div class="section">
-        <h2>التعاقدات <span>(للمالك فقط)</span></h2>
+        <div class="card-head"><h2>التعاقدات</h2><span class="muted-sm">للمالك فقط</span></div>
         <div class="kpis">
           <div class="kpi brand"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:20px">${money(total)}</div><div class="k-foot">${deals.length} تعاقد</div></div>
           <div class="kpi gold"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:20px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></div>
@@ -68,46 +68,75 @@ async function viewHome(){
       return `<tr><td><b>${esc(p.full_name)}</b></td><td class="num">${mine.length}</td><td class="num">${mine.filter(l=>!['won','lost'].includes(l.stage)).length}</td><td class="num">${mToday}</td><td class="num">${mWon}</td></tr>`;
     }).join('');
     teamHtml = `
-      <div class="section">
-        <h2>أداء الفريق <span>(كل المندوبين)</span></h2>
-        <div class="card"><div class="tbl-wrap"><table class="tbl">
+      <section class="card">
+        <div class="card-head"><h2>أداء الفريق</h2><span class="muted-sm">كل المندوبين</span></div>
+        <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>المندوب</th><th>إجمالي الليدز</th><th>شغال عليها</th><th>متابعة اليوم</th><th>تم البيع</th></tr></thead>
           <tbody>${rows}</tbody>
-        </table></div></div>
-      </div>`;
+        </table></div>
+      </section>`;
   }
 
   const who = isStaff() ? 'كل الفريق' : 'شغلك إنت بس';
+  const recent = leads.slice(0, 5);
+  const recentHtml = recent.map(l=>`
+    <a class="lead-card" href="#/lead/${l.id}">
+      <div class="lead-top">
+        <div style="min-width:0">
+          <div class="lead-name">${esc(l.name)}</div>
+          <div class="lead-meta"><span>${esc(l.profiles?.full_name || 'غير مسند')}</span>${l.plots?.code ? `<span>· ${esc(l.plots.code)}</span>` : ''}</div>
+        </div>
+        <div class="lead-actions">${badge(l.stage)}</div>
+      </div>
+    </a>`).join('') || `<div class="empty"><b>مفيش ليدز لسه</b>ابدأ بأول ليد</div>`;
+
   const html = `
   <div class="page">
     <div class="page-head">
       <div>
+        <div class="eyebrow">${todayLabel()}</div>
         <h1>أهلاً ${esc(state.me.full_name.split(' ')[0])}</h1>
         <p>${who} · ${num(leads.length)} ليد</p>
       </div>
-      <button class="btn btn-sm" onclick="CRM.openLeadModal()">+ ليد جديد</button>
+      <div class="head-actions">
+        <button class="btn btn-sm" onclick="CRM.openLeadModal()">+ ليد جديد</button>
+      </div>
     </div>
 
     <div class="kpis">
-      <div class="kpi"><div class="k-label">إجمالي الليدز</div><div class="k-value">${num(leads.length)}</div><div class="k-foot">${num(open.length)} لسه شغالين</div></div>
-      <div class="kpi"><div class="k-label">جديد</div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
-      <div class="kpi"><div class="k-label">متابعة اليوم</div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">${num(late.length)} متأخرة</div></div>
-      <div class="kpi"><div class="k-label">تم البيع</div><div class="k-value">${num(won.length)}</div><div class="k-foot">${leads.length? Math.round(won.length/leads.length*100):0}% تحويل</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-label">إجمالي الليدز</span><span class="k-ic">${IC.users}</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">${num(open.length)} لسه شغالين</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-label">جديد</span><span class="k-ic">${IC.spark}</span></div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-label">متابعة اليوم</span><span class="k-ic">${IC.clock}</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">${num(late.length)} متأخرة</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-label">تم البيع</span><span class="k-ic">${IC.check}</span></div><div class="k-value">${num(won.length)}</div><div class="k-foot">${leads.length? Math.round(won.length/leads.length*100):0}% تحويل</div></div>
     </div>
 
     ${moneyCard}
 
-    <div class="section">
-      <h2>المتابعات المستحقة</h2>
-      <div class="card">${followHtml}</div>
-    </div>
+    <div class="dash">
+      <div class="stack">
+        <section class="card">
+          <div class="card-head">
+            <h2>المتابعات المستحقة</h2>
+            <span class="count-pill">${num(followList.length)}</span>
+            <a class="link-more" href="#/leads">كل الليدز</a>
+          </div>
+          <div class="list">${followHtml}</div>
+        </section>
 
-    <div class="section">
-      <h2>خط البيع</h2>
-      <div class="card card-pad"><div class="bars">${stageBars}</div></div>
-    </div>
+        <section class="card">
+          <div class="card-head"><h2>خط البيع</h2><span class="muted-sm">${num(leads.length)} ليد</span></div>
+          <div class="card-body"><div class="bars">${stageBars}</div></div>
+        </section>
+      </div>
 
-    ${teamHtml}
+      <div class="stack">
+        ${teamHtml}
+        <section class="card">
+          <div class="card-head"><h2>آخر الليدز</h2><a class="link-more" href="#/leads">الكل</a></div>
+          <div class="list">${recentHtml}</div>
+        </section>
+      </div>
+    </div>
   </div>`;
   app().innerHTML = shell(html, 'home');
 }
