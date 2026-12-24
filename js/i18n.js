@@ -372,3 +372,44 @@ function fmtDateTime(iso){
   return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
     { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
 }
+
+/* --------------------------------------------------- extra coverage (v2) */
+Object.assign(DICT, {
+  'الخاصين بيك':'assigned to you',
+  'فيسبوك':'Facebook','واتساب':'WhatsApp','معرض':'Showroom','إحالة':'Referral','اتصال مباشر':'Direct call','أخرى':'Other',
+  'متاحة':'Available','محجوزة':'Reserved','مبيعة':'Sold',
+  'العميل:':'Client:','بتحميل القطع…':'Loading plots…','بتحميل الفريق…':'Loading team…','بتحميل…':'Loading…',
+  'إجمالي قيمة البلوك':'Block value',
+  'تغيير حالة القطع متاح لمدير المبيعات والمالك فقط.':'Changing plot status is for the sales manager and owner only.',
+  'مش مسموح':'Not allowed','الصفحة دي للمدير والمالك بس.':'This page is for the manager and owner only.',
+  'مندوب مبيعات':'Sales rep','مدير مبيعات':'Sales manager','أدمن':'Admin','مالك':'Owner',
+  'جديد':'New','تم التواصل':'Contacted','مؤهل':'Qualified','زيارة موقع':'Site visit','تفاوض':'Negotiation',
+  'محجوز':'Reserved','تم البيع':'Won','خسرناه':'Lost',
+  'القطرية':'Al Qataria','للتطوير العقاري':'Development','الرئيسية':'Home','الليدز':'Leads','القطع':'Plots',
+  'تسجيل الخروج':'Sign out','القطرية للتطوير العقاري':'Al Qataria Development'
+});
+PATTERNS.unshift(
+  [/^· (.+)$/, (m) => `· ${t(m[1])}`],
+  [/^(.+) \((\d+)\)$/, (m) => `${t(m[1])} (${m[2]})`],
+  [/^(.+) م² · سعر المتر (.+) ج\.م$/, (m) => `${m[1]} m² · ${m[2]} EGP/m²`],
+  [/^مشروع مطروح — (\d+) قطعة على النيو كورنيش$/, (m) => `Matrouh project — ${m[1]} plots on the New Corniche`],
+  [/^مشروع مطروح — (\d+) قطعة$/, (m) => `Matrouh project — ${m[1]} plots`],
+  [/^مشروع مطروح$/, () => 'Matrouh project'],
+  [/^النيو كورنيش$/, () => 'New Corniche']
+);
+
+/* live translation for async re-renders, modals and toasts */
+let _tr = false, _pend = false;
+function _scheduleTranslate(){
+  if (LANG === 'ar' || _tr || _pend) return;
+  _pend = true;
+  requestAnimationFrame(()=>{
+    _pend = false; _tr = true;
+    try { translateDom(document.body); } catch(e){}
+    _tr = false;
+  });
+}
+function _watch(){
+  new MutationObserver(_scheduleTranslate).observe(document.body, { childList:true, subtree:true, characterData:true });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _watch); else _watch();
