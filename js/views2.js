@@ -164,7 +164,7 @@ async function viewTeam(){
       ? `<input type="checkbox" ${p.active?'checked':''} onchange="CRM.setActive('${p.id}', this.checked)" style="width:18px;height:18px">`
       : (p.active?'نشط':'موقوف');
     return `<tr>
-      <td data-th="الاسم"><b>${esc(p.full_name)}</b><div class="plot-meta" dir="ltr" style="text-align:right">${esc(p.email||'')}</div></td>
+      <td data-th="الاسم"><b>${esc(p.full_name)}</b>${p.mfa_exempt?' <span class="badge" style="font-size:10.5px">معفي من 2FA</span>':''}<div class="plot-meta" dir="ltr" style="text-align:right">${esc(p.email||'')}</div></td>
       <td data-th="الدور">${roleCell}</td>
       <td class="num" data-th="ليدز">${mine.length}</td>
       <td class="num" data-th="متابعة اليوم">${mine.filter(l=>l.next_follow_up===todayISO()).length}</td>
@@ -173,6 +173,7 @@ async function viewTeam(){
         <button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>
         <button class="btn btn-sm btn-ghost" onclick="CRM.resetPasswordByEmail('${esc(p.id)}','${esc(p.email||'')}','${esc(p.full_name||'')}')">إيميل إعادة تعيين</button>
         <button class="btn btn-sm btn-ghost" onclick="CRM.resetUserMfa('${esc(p.id)}','${esc(p.full_name||p.email||'')}')">صفّر 2FA</button>
+        ${isSuper() && p.id !== state.me.id ? `<button class="btn btn-sm btn-ghost" onclick="CRM.toggleExempt('${esc(p.id)}','${esc(p.full_name||p.email||'')}',${p.mfa_exempt?'true':'false'})">${p.mfa_exempt?'شيل الإعفاء':'إعفاء 2FA'}</button>` : ''}
       </div>` : '—'}</td>
     </tr>`;
   }).join('');
@@ -334,6 +335,23 @@ Object.assign(window.CRM, {
       if(!data || data.error) throw new Error(data?.error || 'فشل إنشاء اللينك');
       showLinkModal('لينك دخول ' + esc(name||email), data.link, 'ابعت اللينك ده للمستخدم. أول ما يفتحه هيختار باسورد جديد.');
     }catch(e){ toast(e.message||'حصل خطأ', true); }
+  },
+  async toggleExempt(userId, name, currentlyExempt){
+    const on = !currentlyExempt;
+    let reason = null;
+    if(on){
+      reason = prompt('إعفاء مؤقت من التحقق بخطوتين لحساب ' + (name||'') + '. اكتب السبب (بيتسجل في سجل العمليات):', 'مش قادر يفعّل دلوقتي');
+      if(reason === null) return;
+    } else {
+      if(!confirm('هنشيل الإعفاء من حساب ' + (name||'') + '؟ هيتطلب منه تفعيل التحقق بخطوتين.')) return;
+    }
+    try{
+      const { data, error } = await sb.rpc('set_mfa_exemption', { p_user: userId, p_exempt: on, p_reason: reason });
+      if(error) throw error;
+      if(!data || !data.ok) throw new Error('فشل');
+      toast(on ? 'اتعمل إعفاء مؤقت — متسجل في السجل' : 'اتشال الإعفاء');
+      render();
+    }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
   },
   async resetUserMfa(userId, name){
     const ok = confirm('هنشيل تطبيق التحقق بخطوتين من حساب ' + (name||'') + '. المستخدم هيدخل بالباسورد بس لحد ما يفعّلها تاني، وأكواد الاسترجاع القديمة هتبطل. نكمل؟');
@@ -739,6 +757,79 @@ async function viewAudit(){
 let MFA_PENDING = null;
 let MFA_NEED = null;
 
+function forceEnrollNeeded(){
+  const cfg = window.CRM_CONFIG || {};
+  if(!cfg.forceMfaEnroll) return false;
+  const me = state.me;
+  if(!me) return false;
+  if(!['admin','owner','superadmin'].includes(me.role)) return false;
+  if(me.mfa_exempt) return false;
+  return !me.mfa_verified;
+}
+function forceEnrollScreen(){
+  const qr = MFA_PENDING && MFA_PENDING.qr;
+  return `<div class="login-wrap">
+    <div class="login-art">
+      <div class="brand-line">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
+        <div><div class="brand-name">القطرية للتطوير العقاري</div></div>
+      </div>
+      <div class="art-copy">
+        <h1>خطوة أمان أخيرة</h1>
+        <p>حسابك من الإدارة، فلازم تفعّل التحقق بخطوتين قبل ما تبدأ الشغل. دقيقة واحدة وخلاص.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <h2>فعّل التحقق بخطوتين</h2>
+        <p class="lead">حسابك من الإدارة أو المالك، والتفعيل إجباري في نسخة الإنتاج.</p>
+        ${qr ? `
+          <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px">
+            <img src="${esc(qr)}" alt="QR" style="width:150px;height:150px;background:#fff;padding:7px;border-radius:10px">
+            <div style="min-width:190px">
+              <p style="font-size:12px;color:var(--muted);margin:0 0 6px">أو اكتب المفتاح في التطبيق يدويًا:</p>
+              <code dir="ltr" style="display:block;background:var(--surface-3);padding:8px 10px;border-radius:8px;font-size:12px;word-break:break-all">${esc(MFA_PENDING.secret)}</code>
+            </div>
+          </div>
+          <div class="field"><label for="fe-code">الكود من التطبيق</label>
+            <input class="input" id="fe-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456"></div>
+          <button class="btn btn-block" onclick="CRM.forceConfirm()">فعّل وادخل</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="CRM.forceCancel()">إلغاء</button>
+        ` : `<button class="btn btn-block" onclick="CRM.forceStart()">ابدأ التفعيل</button>`}
+        <p class="demo-note" style="margin-top:14px">مش قادر تفعّل دلوقتي؟ السوبر أدمن يقدر يعمل إعفاء مؤقت لحسابك من شاشة الفريق، والإعفاء بيتسجل في سجل العمليات.</p>
+        <p style="margin-top:8px;text-align:center"><a href="#" onclick="CRM.signOut(); return false" style="font-size:12.5px;color:var(--muted)">تسجيل الخروج</a></p>
+      </div>
+    </div>
+  </div>`;
+}
+async function forceStart(){
+  try{
+    const { data, error } = await sb.auth.mfa.enroll({ factorType:'totp', friendlyName:'Al Qataria CRM' });
+    if(error) throw error;
+    MFA_PENDING = { factorId:data.id, secret:data.totp.secret, qr:data.totp.qr_code };
+    render();
+  }catch(e){ toast('مش قادر أبدأ التفعيل: ' + ((e && e.message) || ''), true); }
+}
+async function forceCancel(){
+  if(MFA_PENDING){ try{ await sb.auth.mfa.unenroll({ factorId: MFA_PENDING.factorId }); }catch(e){} }
+  MFA_PENDING = null; render();
+}
+async function forceConfirm(){
+  const el = document.getElementById('fe-code');
+  const code = (el && el.value || '').replace(/\D/g,'').trim();
+  if(code.length !== 6) return toast('اكتب ٦ أرقام');
+  try{
+    const { data: ch, error: e1 } = await sb.auth.mfa.challenge({ factorId: MFA_PENDING.factorId });
+    if(e1) throw e1;
+    const { error } = await sb.auth.mfa.verify({ factorId: MFA_PENDING.factorId, challengeId: ch.id, code });
+    if(error) throw error;
+    MFA_PENDING = null;
+    await loadMe();
+    render();
+    toast('تمام — التحقق بخطوتين اتفعّل');
+  }catch(e){ toast('الكود غلط أو حصلت مشكلة: ' + ((e && e.message) || ''), true); }
+}
+
 async function mfaGate(){
   MFA_NEED = null;
   try{
@@ -964,4 +1055,4 @@ async function mfaRemove(factorId){
   }catch(e){ toast('مش قادر ألغي: ' + (e.message||'')); }
 }
 
-Object.assign(window.CRM, { mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove, newCodes, openRecoveryModal, redeemCode, downloadCodes, showCodesModal });
+Object.assign(window.CRM, { mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove, newCodes, openRecoveryModal, redeemCode, downloadCodes, showCodesModal, forceStart, forceConfirm, forceCancel, toggleExempt });
