@@ -14,7 +14,7 @@ const STAGES = [
   { k:'won',         ar:'تم البيع',    c:'#15803D', bg:'#E6F5EA' },
   { k:'lost',        ar:'خسرناه',      c:'#B23B3B', bg:'#FDECEC' }
 ];
-const ROLES = { sales:'مندوب مبيعات', manager:'مدير مبيعات', admin:'أدمن', owner:'مالك' };
+const ROLES = { sales:'مندوب مبيعات', manager:'مدير مبيعات', admin:'أدمن', owner:'مالك', superadmin:'مدير النظام' };
 const PLOT_STATUS = { available:{ar:'متاحة', c:'#15803D', bg:'#E6F5EA'}, reserved:{ar:'محجوزة', c:'#0F766E', bg:'#E3F5F2'}, sold:{ar:'مبيعة', c:'#5C6B69', bg:'#EEF1F3'} };
 const SOURCES = ['فيسبوك','واتساب','معرض','إحالة','اتصال مباشر','أخرى'];
 
@@ -112,9 +112,11 @@ function navItems(){
     { id:'leads', ar:'الليدز',   ic:IC.leads, href:'#/leads' },
     { id:'projects', ar:'المشاريع', ic:IC.plots, href:'#/projects' }
   ];
-  if(r==='manager'||r==='admin'||r==='owner') items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
-  if(r==='manager'||r==='admin'||r==='owner') items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
-  if(r==='owner') items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
+  const staffRole = ['manager','admin','owner','superadmin'].includes(r);
+  const bossRole  = ['owner','superadmin'].includes(r);
+  if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
+  if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
+  if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
 }
 function shell(inner, active){
@@ -123,10 +125,11 @@ function shell(inner, active){
   const navHtml = items.map(i=>`<button class="nav-item ${active===i.id?'active':''}" onclick="location.hash='${i.href}'"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
   const bottomHtml = items.map(i=>`<button class="${active===i.id?'active':''}" onclick="location.hash='${i.href}'"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
   return `
+  <div class="drawer-bg" id="drawer-bg" onclick="CRM.closeDrawer()"></div>
   <div class="shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="brand-line">
-        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
+        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية</div>
           <div class="brand-sub">للتطوير العقاري</div>
@@ -146,7 +149,10 @@ function shell(inner, active){
     </aside>
     <div class="main">
       <div class="topbar">
-        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
+        <button class="menu-btn" onclick="CRM.openDrawer()" aria-label="القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
         <div>
           <div class="title">القطرية للتطوير العقاري</div>
           <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role}</div>
@@ -197,7 +203,7 @@ function loginHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
+        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
@@ -275,14 +281,18 @@ function themeSwitch(){
     <span class="lbl">${dark ? 'Light' : 'Dark'}</span></button>`;
 }
 function langSwitch(){
-  return `<button class="switch" onclick="CRM.toggleLang()" title="Language">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 2.5 15.6 0 18M12 3c-2.5 2.4-2.5 15.6 0 18"/></svg>
-    <span class="lbl">${LANG === 'ar' ? 'EN' : 'ع'}</span></button>`;
+  return `<div class="seg" role="group" aria-label="Language">
+    <button type="button" class="${LANG==='ar'?'on':''}" onclick="CRM.setLang('ar')" aria-pressed="${LANG==='ar'}">AR</button>
+    <button type="button" class="${LANG==='en'?'on':''}" onclick="CRM.setLang('en')" aria-pressed="${LANG==='en'}">EN</button>
+  </div>`;
 }
 
 window.CRM = { signOut, render,
+  openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
+  closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
   toggleTheme(){ toggleTheme(); render(); },
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
+  setLang(l){ if(l === LANG) return; applyLang(l); render(); },
   toggleForgot(){ const b = $('#forgot-box'); if(b) b.classList.toggle('hidden'); },
   async sendReset(){
     const email = ($('#forgot-email')?.value || '').trim();
@@ -308,7 +318,7 @@ function resetHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
+        <img class="brand-logo" src="assets/logo-mark.png" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
