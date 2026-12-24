@@ -125,7 +125,7 @@ function shell(inner, active){
   <div class="shell">
     <aside class="sidebar">
       <div class="brand-line">
-        <div class="brand-mark">ق</div>
+        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
         <div>
           <div class="brand-name">القطرية</div>
           <div class="brand-sub">للتطوير العقاري</div>
@@ -145,7 +145,7 @@ function shell(inner, active){
     </aside>
     <div class="main">
       <div class="topbar">
-        <div class="brand-mark">ق</div>
+        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
         <div>
           <div class="title">القطرية للتطوير العقاري</div>
           <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role}</div>
@@ -193,7 +193,7 @@ function loginHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <div class="brand-mark">ق</div>
+        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
@@ -304,7 +304,7 @@ function resetHtml(){
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
       <div class="brand-line">
-        <div class="brand-mark">ق</div>
+        <div class="brand-mark">${LANG==='ar'?'ق':'AQ'}</div>
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
           <div class="brand-sub">Al Qataria Development</div>
