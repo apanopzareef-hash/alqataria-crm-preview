@@ -608,7 +608,7 @@ Object.assign(window.CRM, {
     const dir = L.ar ? 'rtl' : 'ltr';
     const font = new URL('assets/fonts/plex-ar-400.woff2', location.href).href;
     const font6 = new URL('assets/fonts/plex-ar-600.woff2', location.href).href;
-    const logo = new URL('assets/logo-mark.png', location.href).href;
+    const logo = new URL('assets/logo-mark.svg', location.href).href;
     const kpiCells = L.kpiLabels.map((label, i) =>
       `<div class="kpi"><div class="kl">${esc(label)}</div><div class="kv">${esc(String(k[i]))}</div></div>`).join('');
     const repRows = m.reps.map(r =>
