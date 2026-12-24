@@ -172,6 +172,7 @@ async function viewTeam(){
       <td data-th="رابط الدخول">${canEdit ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>
         <button class="btn btn-sm btn-ghost" onclick="CRM.resetPasswordByEmail('${esc(p.id)}','${esc(p.email||'')}','${esc(p.full_name||'')}')">إيميل إعادة تعيين</button>
+        <button class="btn btn-sm btn-ghost" onclick="CRM.resetUserMfa('${esc(p.id)}','${esc(p.full_name||p.email||'')}')">صفّر 2FA</button>
       </div>` : '—'}</td>
     </tr>`;
   }).join('');
@@ -333,6 +334,16 @@ Object.assign(window.CRM, {
       if(!data || data.error) throw new Error(data?.error || 'فشل إنشاء اللينك');
       showLinkModal('لينك دخول ' + esc(name||email), data.link, 'ابعت اللينك ده للمستخدم. أول ما يفتحه هيختار باسورد جديد.');
     }catch(e){ toast(e.message||'حصل خطأ', true); }
+  },
+  async resetUserMfa(userId, name){
+    const ok = confirm('هنشيل تطبيق التحقق بخطوتين من حساب ' + (name||'') + '. المستخدم هيدخل بالباسورد بس لحد ما يفعّلها تاني، وأكواد الاسترجاع القديمة هتبطل. نكمل؟');
+    if(!ok) return;
+    try{
+      const { data, error } = await sb.functions.invoke('admin-users', { body: { action:'mfa_reset', user_id: userId } });
+      if(error) throw error;
+      if(!data || data.error) throw new Error((data && data.error) || 'فشل');
+      toast(data.removed ? ('اتشال ' + num(data.removed) + ' عامل تحقق من الحساب') : 'الحساب أصلاً مش مفعّل عليه تحقق بخطوتين');
+    }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
   },
   async resetPasswordByEmail(userId, email, name){
     if(!email){ toast('المستخدم ده مش عليه إيميل', true); return; }
@@ -740,6 +751,78 @@ async function mfaGate(){
   }catch(e){}
   return false;
 }
+function showCodesModal(codes){
+  window.__codes = codes || [];
+  const back = document.createElement('div');
+  back.className = 'modal-back';
+  const cells = (codes||[]).map(c=>`<span class="rc">${esc(String(c).slice(0,5))}-${esc(String(c).slice(5))}</span>`).join('');
+  back.innerHTML = `
+    <div class="modal">
+      <div class="modal-head"><h3>أكواد الاسترجاع</h3><button class="x" onclick="CRM.closeModal()">×</button></div>
+      <div class="modal-body">
+        <p style="font-size:13px;margin:0 0 12px">كل كود بيستخدم <b>مرة واحدة</b> وبيشيل التحقق بخطوتين من حسابك لو التليفون ضاع. <b>الأكواد دي هتظهر مرة واحدة بس</b> — نزّلها أو اكتبها في مكان آمن دلوقتي.</p>
+        <div class="codes-grid">${cells}</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="CRM.downloadCodes()">نزّل الأكواد</button>
+        <button class="btn btn-ghost" onclick="CRM.closeModal()">حفظتهم</button>
+      </div>
+    </div>`;
+  document.body.appendChild(back);
+}
+function downloadCodes(){
+  const codes = window.__codes || [];
+  if(!codes.length) return;
+  const me = (state.me && state.me.email) || '';
+  const lines = [
+    'Al Qataria CRM — recovery codes',
+    'Account: ' + me,
+    'Generated: ' + new Date().toLocaleString('en-GB'),
+    '',
+    'Each code works once. Using a code removes two-step verification from the account',
+    'so you can sign in with your password again, then set up the authenticator again.',
+    '',
+    ...codes.map((c,i)=> (i+1) + '. ' + String(c).slice(0,5) + '-' + String(c).slice(5)),
+    ''
+  ].join('\n');
+  const blob = new Blob([lines], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'alqataria-recovery-codes.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+function openRecoveryModal(){
+  const back = document.createElement('div');
+  back.className = 'modal-back';
+  back.innerHTML = `
+    <div class="modal">
+      <div class="modal-head"><h3>كود استرجاع</h3><button class="x" onclick="CRM.closeModal()">×</button></div>
+      <div class="modal-body">
+        <p style="font-size:13px;margin:0 0 12px">اكتب واحد من أكواد الاسترجاع اللي حفظتها وقت التفعيل. الكود بيستخدم مرة واحدة وبيشيل التحقق بخطوتين من حسابك.</p>
+        <input class="input" id="rc-code" dir="ltr" placeholder="XXXXX-XXXXX" style="letter-spacing:.08em">
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="CRM.redeemCode()">استخدم الكود</button>
+        <button class="btn btn-ghost" onclick="CRM.closeModal()">إلغاء</button>
+      </div>
+    </div>`;
+  document.body.appendChild(back);
+  setTimeout(()=>{ const el=document.getElementById('rc-code'); if(el) el.focus(); },50);
+}
+async function redeemCode(){
+  const el = document.getElementById('rc-code');
+  const code = (el && el.value || '').trim();
+  if(!code) return toast('اكتب الكود');
+  try{
+    const { data, error } = await sb.rpc('redeem_recovery_code', { p_code: code });
+    if(error) throw error;
+    if(!data || !data.ok){ toast('الكود غلط أو اتستخدم قبل كده', true); return; }
+    toast('اتشال التحقق بخطوتين — ادخل بالباسورد وفعّله تاني');
+    setTimeout(()=>location.reload(), 1200);
+  }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
+}
+
 function mfaScreen(){
   return `<div class="login-wrap">
     <div class="login-art">
@@ -759,6 +842,7 @@ function mfaScreen(){
         <div class="field"><label for="mfa-code">الكود</label>
           <input class="input" id="mfa-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" autocomplete="one-time-code"></div>
         <button class="btn btn-block" id="mfa-btn" onclick="CRM.mfaVerifyLogin()">تأكيد</button>
+        <p style="margin-top:10px;text-align:center"><a href="#" onclick="CRM.openRecoveryModal(); return false" style="font-size:12.5px">عندك كود استرجاع؟</a></p>
         <p style="margin-top:14px;text-align:center"><a href="#" onclick="CRM.signOut(); return false" style="font-size:12.5px;color:var(--muted)">تسجيل الخروج</a></p>
       </div>
     </div>
@@ -789,6 +873,8 @@ async function viewSecurity(){
     return;
   }
   const verified = factors.filter(f => f.status === 'verified');
+  let codesLeft = null;
+  try{ const { data } = await sb.rpc('recovery_codes_left'); codesLeft = data; }catch(e){}
   const rows = verified.map(f => `<div class="audit-row"><div class="audit-main"><b>${esc(f.friendly_name || 'تطبيق مصادقة')}</b> · مفعّل</div>
     <div class="audit-meta">اتضاف ${esc(fmtDate(f.created_at))} <button class="btn btn-sm btn-ghost" style="margin-inline-start:8px" onclick="CRM.mfaRemove('${esc(f.id)}')">إلغاء التفعيل</button></div></div>`).join('');
 
@@ -821,6 +907,11 @@ async function viewSecurity(){
         <h3 style="margin:0 0 6px">التحقق بخطوتين</h3>
         ${verified.length ? `<div class="audit-list">${rows}</div>` : `<p style="font-size:13px;color:var(--muted);margin:0 0 12px">مش مفعّل على حسابك.</p>`}
       </div>
+      ${verified.length ? `<div class="card" style="padding:18px; margin-bottom:14px">
+        <h3 style="margin:0 0 6px">أكواد الاسترجاع</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 12px">${codesLeft == null ? '—' : (codesLeft > 0 ? ('فاضل ' + num(codesLeft) + ' كود صالح — كل كود بيستخدم مرة واحدة وبيشيل التحقق لو التليفون ضاع.') : 'مفيش أكواد صالحة. اعمل أكواد جديدة واحفظها.')}</p>
+        <button class="btn btn-sm" onclick="CRM.newCodes()">أكواد استرجاع جديدة</button>
+      </div>` : ''}
       ${verified.length ? '' : enrollBox}
     </div>`, 'security');
   translateDom(app());
@@ -849,8 +940,20 @@ async function mfaConfirm(){
     if(error) throw error;
     MFA_PENDING = null;
     toast('التحقق بخطوتين اتفعّل');
+    let codes = null;
+    try{ const { data } = await sb.rpc('generate_recovery_codes', { p_count: 10 }); codes = data; }catch(e){}
     await viewSecurity();
+    if(codes && codes.length) showCodesModal(codes);
   }catch(e){ toast('الكود غلط أو حصلت مشكلة: ' + (e.message||'')); }
+}
+async function newCodes(){
+  if(!confirm('هنعمل ١٠ أكواد جديدة، والأكواد القديمة هتبطل. نكمل؟')) return;
+  try{
+    const { data, error } = await sb.rpc('generate_recovery_codes', { p_count: 10 });
+    if(error) throw error;
+    showCodesModal(data);
+    await viewSecurity();
+  }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
 }
 async function mfaRemove(factorId){
   if(!confirm('متأكد إنك عايز تلغي التحقق بخطوتين؟')) return;
@@ -861,4 +964,4 @@ async function mfaRemove(factorId){
   }catch(e){ toast('مش قادر ألغي: ' + (e.message||'')); }
 }
 
-Object.assign(window.CRM, { mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove });
+Object.assign(window.CRM, { mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove, newCodes, openRecoveryModal, redeemCode, downloadCodes, showCodesModal });
