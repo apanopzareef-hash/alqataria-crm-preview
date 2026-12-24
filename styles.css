@@ -266,6 +266,9 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
 
 .kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:759px){.kpis.k5>:last-child{grid-column:1/-1}}
 .kpi{
   position:relative; overflow:hidden; padding:15px 16px; border-radius:var(--r-md);
   background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-1);
