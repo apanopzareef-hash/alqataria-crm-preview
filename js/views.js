@@ -1,6 +1,6 @@
 /* Al Qataria CRM — views: dashboard, leads, lead detail */
 
-const LEAD_SELECT = 'id,name,phone,source,stage,next_follow_up,notes,assigned_to,plot_id,created_at,updated_at,profiles!leads_assigned_to_fkey(full_name),plots!leads_plot_id_fkey(code)';
+const LEAD_SELECT = 'id,name,phone,source,stage,next_follow_up,notes,assigned_to,plot_id,project_id,created_at,updated_at,profiles!leads_assigned_to_fkey(full_name),plots!leads_plot_id_fkey(code),projects(name_ar,name_en)';
 const isStaff = () => ['manager','admin','owner'].includes(state.me?.role);
 const isOwner = () => state.me?.role === 'owner';
 
@@ -143,8 +143,9 @@ async function viewHome(){
 
 /* ---------------- LEADS LIST ---------------- */
 async function viewLeads(){
-  app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل الليدز…</div></div>', 'leads');
-  const leads = await fetchLeads();
+  app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>الليدز</h1></div></div>'+skel(3)+'</div>', 'leads');
+  const [allLeads, projects] = await Promise.all([fetchLeads(), fetchProjects()]);
+  const leads = state.projFilter === 'all' ? allLeads : allLeads.filter(l=>String(l.project_id)===String(state.projFilter));
   state._leads = leads;
   const chips = [{k:'all', ar:'الكل'}].concat(STAGES.map(s=>({k:s.k, ar:s.ar})));
   const chipHtml = chips.map(c=>`<button class="fchip ${state.filter===c.k?'active':''}" onclick="CRM.setFilter('${c.k}')">${c.ar}${c.k!=='all' ? ' ('+leads.filter(l=>l.stage===c.k).length+')' : ''}</button>`).join('');
@@ -159,6 +160,10 @@ async function viewLeads(){
         <span class="mag" style="width:16px;height:16px">${IC.search}</span>
         <input class="input" id="lead-search" placeholder="ابحث بالاسم أو الرقم" value="${esc(state.q)}" oninput="CRM.search(this.value)">
       </div>
+      <select class="input proj-filter" onchange="CRM.setProjFilter(this.value)">
+        <option value="all" ${state.projFilter==='all'?'selected':''}>كل المشاريع</option>
+        ${projects.map(p=>`<option value="${p.id}" ${String(state.projFilter)===String(p.id)?'selected':''}>${esc(projName(p))}</option>`).join('')}
+      </select>
     </div>
     <div class="filters">${chipHtml}</div>
     <div class="card" id="leads-list">${leadsListHtml(leads)}</div>
@@ -201,6 +206,7 @@ function bindLeadCards(){ /* links are anchors; nothing needed */ }
 async function viewLead(id){
   app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل الليد…</div></div>', 'leads');
   const lead = await q(sb.from('leads').select(LEAD_SELECT).eq('id', id).single(), 'lead');
+  state._lead = lead;
   const acts = await q(sb.from('activities').select('id,kind,body,created_at,profiles!activities_author_id_fkey(full_name)').eq('lead_id', id).order('created_at',{ascending:false}), 'activities');
   const profiles = isStaff() ? await fetchProfiles() : [];
   const plots = await q(sb.from('plots').select('id,code,status'), 'plots');
@@ -218,6 +224,7 @@ async function viewLead(id){
       <button class="icon-btn" title="حذف" onclick="CRM.deleteFile(${f.id}, '${esc(f.path)}')">×</button>
     </div>`).join('') : `<div class="empty" style="padding:18px"><b>مفيش مرفقات</b>ارفع عقد أو صورة بطاقة أو أي ورقة على الليد</div>`;
 
+  const projLine = lead.projects ? (LANG==='ar' ? lead.projects.name_ar : (lead.projects.name_en||lead.projects.name_ar)) : '';
   const stepper = STAGES.map((s,i)=>{
     const cls = i < idx ? 'done' : (i===idx ? 'current' : '');
     return `<button class="step ${cls}" onclick="CRM.setStage(${lead.id},'${s.k}')">${s.ar}</button>`;
@@ -254,6 +261,7 @@ async function viewLead(id){
         <div style="flex:1;min-width:0">
           <h2 class="detail-name">${esc(lead.name)}</h2>
           <div class="detail-sub" dir="ltr" style="text-align:right">${esc(lead.phone)}</div>
+          ${projLine ? `<a class="proj-pill" href="#/project/${lead.project_id}">${esc(projLine)}</a>` : ''}
           <div style="margin-top:8px">${badge(lead.stage)}</div>
         </div>
       </div>
@@ -324,11 +332,22 @@ async function viewLead(id){
 }
 
 /* ---------------- actions ---------------- */
-async function patchLead(id, payload){
-  await q(sb.from('leads').update(payload).eq('id', id).select('id'), 'patch lead');
+async function patchLead(id, payload, seenUpdatedAt){
+  const guard = seenUpdatedAt || (state._lead && state._lead.updated_at);
+  let qq = sb.from('leads').update(payload).eq('id', id);
+  if(guard) qq = qq.eq('updated_at', guard);
+  const res = await qq.select('id');
+  if(res.error) throw res.error;
+  if(guard && (!res.data || res.data.length === 0)){
+    toast('الليد اتغيّر من حد تاني — بنحدّث الشاشة');
+    await render();
+    return false;
+  }
+  return true;
 }
 Object.assign(window.CRM, {
   setFilter(k){ state.filter = k; render(); },
+  setProjFilter(v){ state.projFilter = v; render(); },
   async uploadFile(leadId){
     const inp = document.getElementById('file-input');
     const f = inp && inp.files && inp.files[0];
@@ -372,7 +391,7 @@ Object.assign(window.CRM, {
   async addNote(id){
     const el = $('#quick-note'); const body = (el?.value||'').trim();
     if(!body){ toast('اكتب الملاحظة الأول', true); return; }
-    await q(sb.from('activities').insert({ lead_id:id, author_id:state.me.id, kind:'note', body }), 'add note');
+    await q(sb.from('activities').insert({ lead_id:id, author_id:state.me.id, kind:'note', body: body + ' — ' + state.me.full_name }), 'add note');
     el.value=''; toast('تمت الإضافة'); render();
   }
 });
