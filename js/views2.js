@@ -118,10 +118,11 @@ async function viewProject(id){
       <div class="head-actions"><a class="btn btn-sm btn-ghost" href="#/leads">كل الليدز</a></div>
     </div>
 
-    <div class="kpis">
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.plots}</span><span class="k-label">الوحدات</span></div><div class="k-value">${num(plots.length)}</div><div class="k-foot">${num(counts.available)} متاحة</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">مبيعة</span></div><div class="k-value">${num(counts.sold)}</div><div class="k-foot">${num(counts.reserved)} محجوزة</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">الليدز</span></div><div class="k-value">${num(mine.length)}</div><div class="k-foot">على المشروع ده</div></div>
+    <div class="kpis k5">
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.plots}</span><span class="k-label">الوحدات</span></div><div class="k-value">${num(plots.length)}</div><div class="k-foot">إجمالي المشروع</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">متاحة</span></div><div class="k-value">${num(counts.available)}</div><div class="k-foot">جاهزة للبيع</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">محجوزة</span></div><div class="k-value">${num(counts.reserved)}</div><div class="k-foot">قيد الحجز</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">مبيعة</span></div><div class="k-value">${num(counts.sold)}</div><div class="k-foot">اتقفلت بالبيع</div></div>
       <div class="kpi gold"><div class="k-top"><span class="k-ic">${IC.money}</span><span class="k-label">قيمة الوحدات</span></div><div class="k-value" style="font-size:19px">${money(plots.reduce((s2,p)=>s2+Number(p.price_egp),0))}</div><div class="k-foot">إجمالي</div></div>
     </div>
 
@@ -132,7 +133,7 @@ async function viewProject(id){
 
     <div class="section">
       <div class="card">
-        <div class="card-head"><h2>ليدز المشروع</h2><a class="link-more" href="#/leads">كل الليدز</a></div>
+        <div class="card-head"><h2>ليدز المشروع</h2><span class="muted-sm">${num(mine.length)} ليد</span><a class="link-more" href="#/leads">كل الليدز</a></div>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>الاسم</th><th>المرحلة</th><th>المندوب</th><th>متابعة</th></tr></thead>
           <tbody>${leadRows}</tbody>
