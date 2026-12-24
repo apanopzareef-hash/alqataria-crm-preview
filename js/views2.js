@@ -762,7 +762,8 @@ function forceEnrollNeeded(){
   if(!cfg.forceMfaEnroll) return false;
   const me = state.me;
   if(!me) return false;
-  if(!['admin','owner','superadmin'].includes(me.role)) return false;
+  /* superadmin مقصود إنه بره الإجبار: هو المسار الآمن اللي بيعمل إعفاء لغيره */
+  if(!['admin','owner'].includes(me.role)) return false;
   if(me.mfa_exempt) return false;
   return !me.mfa_verified;
 }
