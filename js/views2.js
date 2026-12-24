@@ -450,15 +450,6 @@ async function viewReports(){
     return { p, total: mine.length, active, won: w, overdue: od, conv: c };
   }).sort((a,b)=> b.total - a.total);
 
-  const srcEntries = Object.entries(sources || {}).sort((a,b)=>b[1]-a[1]);
-  REPORT_MODEL = {
-    period: REPORT_PERIOD,
-    generatedAt: new Date(),
-    kpis: { total: inPeriod.length, fresh: inPeriod.filter(l=>l.stage==='new').length, won, lost, conv, overdue: overdue.length },
-    reps: repRows.map(r=>({ name:r.p.full_name, total:r.total, active:r.active, won:r.won, conv:r.conv, overdue:r.overdue })),
-    stages: STAGES.map(st=>({ label: st.ar, n: inPeriod.filter(l=>l.stage===st.k).length })),
-    sources: srcEntries
-  };
   const maxTotal = Math.max(1, ...repRows.map(r=>r.total));
   const repTable = repRows.map(r=>`
     <tr>
@@ -494,6 +485,15 @@ async function viewReports(){
       </div>
     </a>`).join('') || `<div class="empty" style="padding:18px"><b>مفيش متابعات متأخرة</b>الفريق ملتزم</div>`;
 
+  const srcEntries = Object.entries(sources || {}).sort((a,b)=>b[1]-a[1]);
+  REPORT_MODEL = {
+    period: REPORT_PERIOD,
+    generatedAt: new Date(),
+    kpis: { total: inPeriod.length, fresh: inPeriod.filter(l=>l.stage==='new').length, won, lost, conv, overdue: overdue.length },
+    reps: repRows.map(r=>({ name:r.p.full_name, total:r.total, active:r.active, won:r.won, conv:r.conv, overdue:r.overdue })),
+    stages: STAGES.map(st=>({ label: st.ar, n: inPeriod.filter(l=>l.stage===st.k).length })),
+    sources: srcEntries
+  };
   const html = `
   <div class="page">
     <div class="page-head">
