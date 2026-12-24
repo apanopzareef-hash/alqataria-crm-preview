@@ -429,3 +429,6 @@ function _watch(){
   new MutationObserver(_scheduleTranslate).observe(document.body, { childList:true, subtree:true, characterData:true });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _watch); else _watch();
+
+/* public helper so other modules never shadow the translator */
+function translateText(msg){ try{ return t(String(msg)); }catch(e){ return String(msg); } }
