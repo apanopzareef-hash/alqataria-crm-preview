@@ -187,7 +187,7 @@ function leadsListHtml(leads){
   return list.map(l=>`
     <a class="lead-card" href="#/lead/${l.id}" data-lead="${l.id}">
       <div class="lead-top">
-        <div class="avatar" style="background:#EEF4F2;color:#12604F">${esc(initials(l.name))}</div>
+        <div class="avatar" style="background:var(--brand-soft);color:var(--brand)">${esc(initials(l.name))}</div>
         <div style="min-width:0;flex:1">
           <div class="lead-name">${esc(l.name)}</div>
           <div class="lead-meta">
@@ -261,7 +261,7 @@ async function viewLead(id){
 
     <div class="card detail-head">
       <div style="display:flex;align-items:flex-start;gap:12px">
-        <div class="avatar" style="width:46px;height:46px;font-size:15px;background:#EEF4F2;color:#12604F">${esc(initials(lead.name))}</div>
+        <div class="avatar" style="width:46px;height:46px;font-size:15px;background:var(--brand-soft);color:var(--brand)">${esc(initials(lead.name))}</div>
         <div style="flex:1;min-width:0">
           <h2 class="detail-name">${esc(lead.name)}</h2>
           <div class="detail-sub" dir="ltr" style="text-align:right">${esc(lead.phone)}</div>
