@@ -1,8 +1,9 @@
 /* Al Qataria CRM — views: dashboard, leads, lead detail */
 
 const LEAD_SELECT = 'id,name,phone,source,stage,next_follow_up,notes,assigned_to,plot_id,project_id,created_at,updated_at,profiles!leads_assigned_to_fkey(full_name),plots!leads_plot_id_fkey(code),projects(name_ar,name_en)';
-const isStaff = () => ['manager','admin','owner'].includes(state.me?.role);
-const isOwner = () => state.me?.role === 'owner';
+const isStaff = () => ['manager','admin','owner','superadmin'].includes(state.me?.role);
+const isOwner = () => ['owner','superadmin'].includes(state.me?.role);
+const isSuper = () => state.me?.role === 'superadmin';
 
 async function fetchLeads(){
   return await q(sb.from('leads').select(LEAD_SELECT).order('updated_at', { ascending:false }), 'leads');
@@ -66,7 +67,7 @@ async function viewHome(){
       const mine = leads.filter(l=>l.assigned_to===p.id);
       const mWon = mine.filter(l=>l.stage==='won').length;
       const mToday = mine.filter(l=>l.next_follow_up===t).length;
-      return `<tr><td><b>${esc(p.full_name)}</b></td><td class="num">${mine.length}</td><td class="num">${mine.filter(l=>!['won','lost'].includes(l.stage)).length}</td><td class="num">${mToday}</td><td class="num">${mWon}</td></tr>`;
+      return `<tr><td data-th="المندوب"><b>${esc(p.full_name)}</b></td><td class="num" data-th="إجمالي الليدز">${mine.length}</td><td class="num" data-th="شغال عليها">${mine.filter(l=>!['won','lost'].includes(l.stage)).length}</td><td class="num" data-th="متابعة اليوم">${mToday}</td><td class="num" data-th="تم البيع">${mWon}</td></tr>`;
     }).join('');
     teamHtml = `
       <section class="card">
