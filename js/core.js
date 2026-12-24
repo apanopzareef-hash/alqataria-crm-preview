@@ -218,7 +218,7 @@ function loginHtml(){
           <div class="art-fact"><b>7</b><span>مندوبين</span></div>
         </div>
       </div>
-      <div style="font-size:11.5px;color:#8FB0A7">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
+      <div style="font-size:11.5px;color:#B7A395">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
     </div>
     <div class="login-panel">
       <div class="login-card">
@@ -328,7 +328,7 @@ function resetHtml(){
         <h1>${invited ? 'أهلاً بيك في الفريق' : 'كلمة مرور جديدة'}</h1>
         <p>${invited ? 'اختار كلمة المرور بتاعتك وابدأ شغل.' : 'اكتب كلمة مرور جديدة لحسابك.'}</p>
       </div>
-      <div style="font-size:11.5px;color:#8FB0A7">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
+      <div style="font-size:11.5px;color:#B7A395">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
     </div>
     <div class="login-panel">
       <div class="login-card">
