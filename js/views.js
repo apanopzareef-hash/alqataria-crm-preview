@@ -29,8 +29,9 @@ async function viewHome(){
     moneyCard = `
       <div class="section">
         <div class="card-head"><h2>التعاقدات</h2><span class="muted-sm">للمالك فقط</span></div>
-        <div class="kpis">
-          <div class="kpi brand"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:20px">${money(total)}</div><div class="k-foot">${deals.length} تعاقد</div></div>
+        <div class="kpis k3">
+          <div class="kpi brand"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:20px">${money(total)}</div><div class="k-foot">إجمالي</div></div>
+          <div class="kpi"><div class="k-label">عدد التعاقدات</div><div class="k-value">${num(deals.length)}</div><div class="k-foot">تعاقد مقفول</div></div>
           <div class="kpi gold"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:20px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></div>
         </div>
       </div>`;
@@ -103,11 +104,13 @@ async function viewHome(){
       </div>
     </div>
 
-    <div class="kpis">
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">إجمالي الليدز</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">${num(open.length)} لسه شغالين</div></div>
+    <div class="kpis k6">
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">إجمالي الليدز</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">على كل المشاريع</div></div>
       <div class="kpi"><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">جديد</span></div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متابعة اليوم</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">${num(late.length)} متأخرة</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">تم البيع</span></div><div class="k-value">${num(won.length)}</div><div class="k-foot">${leads.length? Math.round(won.length/leads.length*100):0}% تحويل</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متابعة اليوم</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">مستنية النهاردة</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متأخرة</span></div><div class="k-value">${num(late.length)}</div><div class="k-foot">فات معادها</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">تم البيع</span></div><div class="k-value">${num(won.length)}</div><div class="k-foot">اتقفلوا بنجاح</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.reports}</span><span class="k-label">نسبة التحويل</span></div><div class="k-value">${leads.length? Math.round(won.length/leads.length*100):0}%</div><div class="k-foot">من إجمالي الليدز</div></div>
     </div>
 
     ${moneyCard}
