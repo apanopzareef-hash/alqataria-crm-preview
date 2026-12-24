@@ -388,6 +388,7 @@ Object.assign(DICT, {
   'مندوب مبيعات':'Sales rep','مدير مبيعات':'Sales manager','أدمن':'Admin','مالك':'Owner',
   'جديد':'New','تم التواصل':'Contacted','مؤهل':'Qualified','زيارة موقع':'Site visit','تفاوض':'Negotiation',
   'محجوز':'Reserved','تم البيع':'Won','خسرناه':'Lost',
+  'إجمالي المشروع':'Project total','جاهزة للبيع':'ready to sell','قيد الحجز':'on hold','اتقفلت بالبيع':'closed',
   'إجمالي':'total','المشاريع':'Projects','كل المشاريع':'All projects','مشروع':'Project','الوحدات':'Units','وحدة':'unit',
   'افتح المشروع':'Open project','ليدز المشروع':'Project leads','قيمة الوحدات':'Units value','على المشروع ده':'in this project',
   'كل مشروع ليه وحداته وليداته لوحده':'Every project has its own units and leads',
