@@ -254,7 +254,7 @@ async function openLeadModal(){
           ${isStaff()?`<div class="field"><label>مسند إلى</label><select class="input" id="nl-assign"><option value="">— أنا —</option>${profiles.filter(p=>p.role==='sales').map(p=>`<option value="${p.id}">${esc(p.full_name)}</option>`).join('')}</select></div>`:''}
           <div class="field"><label>الوحدة</label><select class="input" id="nl-plot"><option value="">—</option>${plots.map(p=>`<option value="${p.id}" data-proj="${p.project_id||''}">${esc(p.code)} — ${PLOT_STATUS[p.status].ar}</option>`).join('')}</select></div>
         </div>
-        <div class="field"><label>ميعاد المتابعة</label><input class="input" id="nl-follow" type="date" value="${todayISO()}"></div>
+        <div class="field"><label>ميعاد المتابعة</label><input class="input" id="nl-follow" type="date" lang="${LANG==='ar'?'ar-EG':'en-GB'}" value="${todayISO()}"></div>
         <div class="field"><label>ملاحظات</label><textarea class="input" id="nl-notes" placeholder="العميل بيسأل عن…"></textarea></div>
       </div>
       <div class="modal-foot">
