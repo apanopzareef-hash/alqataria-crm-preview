@@ -366,13 +366,14 @@ function fmtNum(n){ return new Intl.NumberFormat('en-US').format(Number(n || 0))
 function fmtDate(iso){
   if (!iso) return '—';
   const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso);
-  return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' }).format(d);
+  if (LANG === 'ar') return new Intl.DateTimeFormat('ar-EG', { day:'2-digit', month:'2-digit', year:'numeric' }).format(d);
+  return new Intl.DateTimeFormat('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' }).format(d);
 }
 function fmtDateTime(iso){
   if (!iso) return '—';
   const d = new Date(iso);
-  return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
-    { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
+  if (LANG === 'ar') return new Intl.DateTimeFormat('ar-EG', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }).format(d);
+  return new Intl.DateTimeFormat('en-GB', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }).format(d);
 }
 
 /* --------------------------------------------------- extra coverage (v2) */
