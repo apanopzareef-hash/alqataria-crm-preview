@@ -759,7 +759,7 @@ async function viewSecurity(){
     <div class="card" style="padding:18px">
       <h3 style="margin:0 0 8px">١) امسح الكود</h3>
       <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start">
-        <img src="${MFA_PENDING.qr}" alt="QR" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:10px">
+        <img src="${esc(MFA_PENDING.qr)}" alt="QR" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:10px">
         <div style="min-width:220px">
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 6px">أو اكتب المفتاح ده في التطبيق يدويًا:</p>
           <code dir="ltr" style="display:block;background:var(--surface-3);padding:8px 10px;border-radius:8px;font-size:12.5px;letter-spacing:.06em;word-break:break-all">${esc(MFA_PENDING.secret)}</code>
