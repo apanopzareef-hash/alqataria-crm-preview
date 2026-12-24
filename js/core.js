@@ -18,7 +18,7 @@ const ROLES = { sales:'مندوب مبيعات', manager:'مدير مبيعات'
 const PLOT_STATUS = { available:{ar:'متاحة', c:'#15803D', bg:'#E6F5EA'}, reserved:{ar:'محجوزة', c:'#0F766E', bg:'#E3F5F2'}, sold:{ar:'مبيعة', c:'#5C6B69', bg:'#EEF1F3'} };
 const SOURCES = ['فيسبوك','واتساب','معرض','إحالة','اتصال مباشر','أخرى'];
 
-const state = { me:null, view:'home', leadId:null, filter:'all', q:'', recovery:false };
+const state = { me:null, view:'home', leadId:null, projectId:null, filter:'all', projFilter:'all', q:'', recovery:false };
 
 /* ---------- helpers ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -109,7 +109,7 @@ function navItems(){
   const items = [
     { id:'home',  ar:'الرئيسية', ic:IC.home,  href:'#/' },
     { id:'leads', ar:'الليدز',   ic:IC.leads, href:'#/leads' },
-    { id:'plots', ar:'القطع',    ic:IC.plots, href:'#/plots' }
+    { id:'projects', ar:'المشاريع', ic:IC.plots, href:'#/projects' }
   ];
   if(r==='manager'||r==='admin'||r==='owner') items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(r==='manager'||r==='admin'||r==='owner') items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
@@ -164,6 +164,7 @@ function route(){
   const h = location.hash.replace(/^#\/?/, '');
   const parts = h.split('/').filter(Boolean);
   if(parts[0] === 'lead' && parts[1]) { state.view='lead'; state.leadId = parts[1]; return; }
+  if(parts[0] === 'project' && parts[1]) { state.view='project'; state.projectId = parts[1]; return; }
   state.view = parts[0] || 'home';
 }
 async function render(){
@@ -174,7 +175,9 @@ async function render(){
     if(state.view === 'home')       await viewHome();
     else if(state.view === 'leads') await viewLeads();
     else if(state.view === 'lead')  await viewLead(state.leadId);
-    else if(state.view === 'plots') await viewPlots();
+    else if(state.view === 'projects') await viewProjects();
+    else if(state.view === 'project')  await viewProject(state.projectId);
+    else if(state.view === 'plots')    await viewProjects();
     else if(state.view === 'reports') await viewReports();
     else if(state.view === 'team')  await viewTeam();
     else if(state.view === 'money') await viewMoney();
@@ -364,6 +367,27 @@ function bindReset(){
 }
 
 /* boot */
+let _rtTimer = null, _rtChannel = null;
+function scheduleRefresh(){
+  if(_rtTimer) return;
+  _rtTimer = setTimeout(async ()=>{
+    _rtTimer = null;
+    if(!state.me) return;
+    const ae = document.activeElement;
+    const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+    if(typing || document.querySelector('.modal-back')) { scheduleRefresh(); return; }
+    await render();
+  }, 900);
+}
+function subscribeRealtime(){
+  if(_rtChannel || !sb.channel) return;
+  try{
+    _rtChannel = sb.channel('crm-live-' + (state.me ? state.me.id : 'anon'))
+      .on('postgres_changes', { event:'*', schema:'public', table:'leads' }, scheduleRefresh)
+      .on('postgres_changes', { event:'*', schema:'public', table:'activities' }, scheduleRefresh)
+      .subscribe();
+  }catch(e){ _rtChannel = null; }
+}
 (async function boot(){
   applyTheme(THEME);
   applyLang(LANG);
@@ -371,7 +395,10 @@ function bindReset(){
   const { data:{ session } } = await sb.auth.getSession();
   if(session) { try { await loadMe(); } catch(e){} }
   render();
+  if(state.me) subscribeRealtime();
   bindLogin();
   window.addEventListener('hashchange', ()=>{ render(); bindLogin(); });
-  sb.auth.onAuthStateChange((evt)=>{ if(evt === 'SIGNED_OUT'){ state.me=null; render(); } if(evt === 'PASSWORD_RECOVERY'){ state.recovery = true; render(); } });
+  sb.auth.onAuthStateChange((evt)=>{
+    if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); }
+    if(evt === 'SIGNED_OUT'){ state.me=null; if(_rtChannel){ try{ sb.removeChannel(_rtChannel); }catch(e){} _rtChannel=null; } render(); } if(evt === 'PASSWORD_RECOVERY'){ state.recovery = true; render(); } });
 })();
