@@ -286,9 +286,9 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
 .kpi .k-foot{font-size:11.5px; color:var(--muted); margin-top:3px}
 .kpi.gold{background:linear-gradient(165deg, var(--accent-soft), var(--surface) 70%); border-color:color-mix(in srgb, var(--accent) 30%, var(--border))}
 .kpi.brand{background:linear-gradient(160deg, var(--brand), var(--brand-strong)); border-color:transparent; color:var(--on-brand)}
-[data-theme="dark"] .kpi.brand{color:#191512}
-.kpi.brand .k-label,.kpi.brand .k-value,.kpi.brand .k-foot{color:inherit}
-[data-theme="dark"] .kpi.brand .k-label,[data-theme="dark"] .kpi.brand .k-foot{color:color-mix(in srgb, #191512 72%, transparent)}
+[data-theme="dark"] .kpi.brand{background:linear-gradient(160deg,#7E3F19,#5E2A0D); color:#FBF3E9; border-color:transparent}
+.kpi.brand .k-value{color:inherit}
+[data-theme="dark"] .kpi.brand .k-label,[data-theme="dark"] .kpi.brand .k-foot{color:color-mix(in srgb, #FBF3E9 76%, transparent)}
 .kpi.brand .k-label,.kpi.brand .k-foot{color:color-mix(in srgb, var(--on-brand) 74%, transparent)}
 [data-theme="dark"] .kpi.brand .k-label,[data-theme="dark"] .kpi.brand .k-foot{color:color-mix(in srgb, var(--on-brand) 70%, transparent)}
 
