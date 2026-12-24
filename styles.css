@@ -108,6 +108,9 @@ a{color:inherit; text-decoration:none}
 .login-wrap{min-height:100dvh; display:grid; grid-template-columns:1fr; background:var(--bg)}
 @media(min-width:960px){.login-wrap{grid-template-columns:1.05fr .95fr}}
 
+@font-face{font-family:'Display Serif'; src:url('assets/fonts/serif-400.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap}
+@font-face{font-family:'Manrope'; src:url('assets/fonts/manrope-var.woff2') format('woff2'); font-weight:200 800; font-style:normal; font-display:swap}
+
 .login-art{
   position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
   padding:44px 40px; color:#F6EBE1;
@@ -117,7 +120,7 @@ a{color:inherit; text-decoration:none}
     linear-gradient(158deg,#171210 0%,#211813 52%,#2B1F17 100%);
 }
 .login-art::before,.login-art::after{
-  content:""; position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.09);
+  content:""; position:absolute; border-radius:50%; border:1px solid rgba(242,195,155,.13); pointer-events:none;
 }
 .login-art::before{width:520px;height:520px; inset:auto -180px -180px auto}
 .login-art::after{width:360px;height:360px; inset:auto -60px -40px auto; border-color:rgba(255,255,255,.06)}
@@ -129,15 +132,28 @@ a{color:inherit; text-decoration:none}
   box-shadow:0 6px 18px -6px rgba(168,94,43,.55);
 }
 .brand-name{font-weight:800; font-size:17px; letter-spacing:.1px; color:#fff}
-.brand-sub{font-size:12px; color:#9FBCB4; margin-top:-1px}
+.brand-sub{font-size:12px; color:rgba(251,243,233,.5); margin-top:-1px}
 html[lang="en"] .brand-name{letter-spacing:-.01em}
 
-.art-copy h1{font-size:31px; line-height:1.32; margin:0 0 12px; font-weight:800; letter-spacing:-.01em; color:#fff}
-.art-copy p{margin:0; color:#B7D0C8; font-size:14.5px; max-width:42ch}
+.art-copy h1{font-size:31px; line-height:1.32; margin:0 0 12px; font-weight:800; letter-spacing:-.01em; color:#FBF3E9}
+.hero{max-width:520px}
+.hero-eyebrow{font-family:'Manrope',system-ui,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.22em;
+  color:#E3B48A; text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:22px}
+.hero-eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(227,180,138,.45),transparent)}
+.hero-title{font-family:'Display Serif',Georgia,serif; font-weight:400; font-size:clamp(34px,4.4vw,58px); line-height:1.06;
+  letter-spacing:-.015em; color:#FBF3E9; margin:0 0 18px}
+.hero-sub{font-family:'Manrope',system-ui,sans-serif; font-size:15px; line-height:1.7; color:rgba(251,243,233,.66); max-width:44ch; margin:0}
+.hero .art-facts{margin-top:34px; gap:0; border-top:1px solid rgba(251,243,233,.14); padding-top:18px}
+.hero .art-fact{background:none; border:0; backdrop-filter:none; padding:0 26px 0 0; margin-right:26px;
+  border-right:1px solid rgba(251,243,233,.12)}
+.hero .art-fact:last-child{border-right:0; margin-right:0; padding-right:0}
+.hero .art-fact b{font-family:'Display Serif',Georgia,serif; font-weight:400; font-size:26px; color:#F2C39B; line-height:1.1}
+.hero .art-fact span{font-family:'Manrope',system-ui,sans-serif; font-size:11px; letter-spacing:.02em; color:rgba(251,243,233,.55)}
+.art-copy p{margin:0; color:rgba(251,243,233,.66); font-size:14.5px; max-width:42ch}
 .art-facts{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
-.art-fact{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.11); border-radius:14px; padding:11px 15px; backdrop-filter:blur(4px)}
+.art-fact{background:rgba(255,255,255,.05); border:1px solid rgba(251,243,233,.10); border-radius:14px; padding:11px 15px}
 .art-fact b{display:block; font-size:17px; color:#fff; font-variant-numeric:tabular-nums}
-.art-fact span{font-size:11.5px; color:#9FBCB4}
+.art-fact span{font-size:11.5px; color:rgba(251,243,233,.6)}
 
 .login-panel{display:flex; align-items:center; justify-content:center; padding:32px 20px}
 .login-card{width:100%; max-width:400px}
@@ -457,7 +473,10 @@ table.tbl tbody tr:hover{background:var(--surface-2)}
 @media(max-width:959px){
   .login-wrap{background:var(--bg)}
   .login-art{padding:26px 20px 24px; border-radius:0 0 26px 26px}
-  .art-copy h1{font-size:22px}
+  .art-copy h1{font-size:26px}
+  .hero-title{font-size:30px; line-height:1.1}
+  .hero-eyebrow{margin-bottom:14px}
+  .hero-sub{font-size:13.5px; line-height:1.6}
   .art-facts{display:none}
   .login-tools{inset-block-start:12px; inset-inline-end:12px}
 }
