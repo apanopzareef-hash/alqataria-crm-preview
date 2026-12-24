@@ -438,3 +438,65 @@ table.tbl tbody tr:hover{background:var(--surface-2)}
   .login-tools{inset-block-start:12px; inset-inline-end:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ============================ v2 polish ============================ */
+/* darker, greener dark theme that matches the brand */
+[data-theme="dark"]{
+  --bg:#0A1210;
+  --bg-grad:radial-gradient(1100px 560px at 100% -12%, rgba(57,211,163,.10) 0%, transparent 62%);
+  --surface:#101A18;
+  --surface-2:#14201D;
+  --surface-3:#1A2725;
+  --border:#1E2C29;
+  --border-strong:#2A3A36;
+}
+[data-theme="dark"] .sidebar{background:#0D1614}
+[data-theme="dark"] .card,[data-theme="dark"] .kpi{box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 1px 2px rgba(0,0,0,.5)}
+
+/* page rhythm */
+.page{padding-top:22px}
+@media(min-width:960px){.page{padding-top:30px; max-width:1180px}}
+.eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+.page-head h1{font-size:25px}
+@media(min-width:960px){.page-head h1{font-size:28px}}
+.page-head p{font-size:13.5px}
+
+/* KPI with icon */
+.k-top{display:flex; align-items:center; gap:8px; justify-content:space-between}
+.k-ic{width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); flex:0 0 auto}
+.k-ic svg{width:15px; height:15px}
+.kpi{padding:14px 16px 15px}
+.kpi .k-value{font-size:29px; margin-top:6px; letter-spacing:-.035em}
+.kpi .k-label{font-size:12px; letter-spacing:.005em; text-transform:none}
+
+/* cards with headers */
+.card-head{display:flex; align-items:center; gap:9px; padding:14px 16px; border-bottom:1px solid var(--border)}
+.card-head h2{margin:0; font-size:14px; font-weight:800; letter-spacing:-.01em}
+.card-body{padding:16px}
+.count-pill{min-width:22px; height:22px; padding:0 7px; border-radius:var(--r-pill); display:inline-grid; place-items:center;
+  background:var(--brand-soft); color:var(--brand); font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums}
+.link-more{margin-inline-start:auto; font-size:12.5px; font-weight:700; color:var(--brand)}
+.link-more:hover{text-decoration:underline}
+.muted-sm{font-size:11.5px; color:var(--muted); margin-inline-start:auto}
+.section .card-head{padding:0 0 10px; border:0}
+
+/* dashboard grid */
+.dash{display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:18px}
+@media(min-width:1080px){.dash{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.stack{display:flex; flex-direction:column; gap:16px; min-width:0}
+.section{margin-top:18px}
+.section h2{font-size:14px}
+
+/* pipeline bars a bit tighter */
+.bars{gap:13px}
+.bar-row{grid-template-columns:118px 1fr 34px}
+.bar-track{height:8px}
+.bar-fill{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+[data-theme="dark"] .bar-track{background:var(--surface-3)}
+
+/* sidebar polish */
+.sidebar{padding:18px 12px}
+.sidebar .brand-line{padding:2px 8px 16px; border-bottom:1px solid var(--border); margin-bottom:10px}
+.nav-item{padding:10px 12px; font-size:13.5px; border-radius:11px}
+.nav-item.active{box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.sidebar .me{padding:14px 8px 0}
