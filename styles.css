@@ -676,3 +676,21 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
   .tbl td:empty{display:none}
   .card .tbl-wrap .tbl tr:last-child{margin-bottom:0}
 }
+
+/* mobile polish pass */
+@media(max-width:959px){
+  .topbar{gap:8px; padding-inline:10px}
+  .topbar .switch-group{display:none}
+  .topbar .brand-logo{width:30px; height:30px}
+  .topbar .title{font-size:13px; line-height:1.25}
+  .topbar .sub{font-size:10.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw}
+  .topbar .avatar{width:44px; height:44px; min-width:44px; font-size:12.5px}
+  .btn{min-height:46px}
+  .btn-sm{min-height:42px}
+  .seg button{min-height:44px; padding:10px 15px; font-size:12px}
+  .switch{min-height:44px; padding:10px 13px}
+  .link-more{min-height:44px; display:inline-flex; align-items:center; padding-inline:6px}
+  .sidebar .icon-ghost{min-height:44px}
+  .fchip{min-height:42px}
+  .lead-card{min-height:64px}
+}
