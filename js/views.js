@@ -39,7 +39,7 @@ async function viewHome(){
   const stageBars = STAGES.map(s=>{
     const c = leads.filter(l=>l.stage===s.k).length;
     const pct = leads.length ? Math.round(c/leads.length*100) : 0;
-    return `<div class="bar-row"><div>${s.ar}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${s.c}"></div></div><div class="bar-num">${c}</div></div>`;
+    return `<div class="bar-row"><div>${s.ar}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;--c:${s.c}"></div></div><div class="bar-num">${c}</div></div>`;
   }).join('');
 
   const followList = (todayFollow.length ? todayFollow : []).concat(late).slice(0,6);
@@ -104,10 +104,10 @@ async function viewHome(){
     </div>
 
     <div class="kpis">
-      <div class="kpi"><div class="k-top"><span class="k-label">إجمالي الليدز</span><span class="k-ic">${IC.users}</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">${num(open.length)} لسه شغالين</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-label">جديد</span><span class="k-ic">${IC.spark}</span></div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-label">متابعة اليوم</span><span class="k-ic">${IC.clock}</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">${num(late.length)} متأخرة</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-label">تم البيع</span><span class="k-ic">${IC.check}</span></div><div class="k-value">${num(won.length)}</div><div class="k-foot">${leads.length? Math.round(won.length/leads.length*100):0}% تحويل</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">إجمالي الليدز</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">${num(open.length)} لسه شغالين</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">جديد</span></div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متابعة اليوم</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">${num(late.length)} متأخرة</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">تم البيع</span></div><div class="k-value">${num(won.length)}</div><div class="k-foot">${leads.length? Math.round(won.length/leads.length*100):0}% تحويل</div></div>
     </div>
 
     ${moneyCard}
