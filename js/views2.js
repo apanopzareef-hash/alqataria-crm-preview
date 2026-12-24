@@ -101,10 +101,10 @@ async function viewProject(id){
 
   const leadRows = mine.slice(0,12).map(l=>`
     <tr onclick="location.hash='#/lead/${l.id}'" style="cursor:pointer">
-      <td><b>${esc(l.name)}</b></td>
-      <td>${badge(l.stage)}</td>
-      <td>${esc(l.profiles?.full_name || '—')}</td>
-      <td class="num">${l.next_follow_up ? fmtDate(l.next_follow_up) : '—'}</td>
+      <td data-th="الاسم"><b>${esc(l.name)}</b></td>
+      <td data-th="المرحلة">${badge(l.stage)}</td>
+      <td data-th="المندوب">${esc(l.profiles?.full_name || '—')}</td>
+      <td class="num" data-th="متابعة">${l.next_follow_up ? fmtDate(l.next_follow_up) : '—'}</td>
     </tr>`).join('') || `<tr><td colspan="4" class="empty">مفيش ليدز على المشروع ده</td></tr>`;
 
   const html = `
@@ -151,25 +151,25 @@ async function viewTeam(){
   app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل الفريق…</div></div>', 'team');
   const profiles = await fetchProfiles();
   const leads = await fetchLeads();
-  const canEdit = ['admin','owner'].includes(state.me.role);
+  const canEdit = ['admin','owner','superadmin'].includes(state.me.role);
 
   const rows = profiles.map(p=>{
     const mine = leads.filter(l=>l.assigned_to===p.id);
     const roleCell = canEdit
       ? `<select class="input" style="padding:6px 8px;font-size:12.5px" onchange="CRM.setRole('${p.id}', this.value)">
-           ${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${p.role===k?'selected':''}>${v}</option>`).join('')}
+           ${Object.entries(ROLES).filter(([k])=> k!=='superadmin' || isSuper()).map(([k,v])=>`<option value="${k}" ${p.role===k?'selected':''}>${v}</option>`).join('')}
          </select>`
       : (ROLES[p.role]||p.role);
     const activeCell = canEdit
       ? `<input type="checkbox" ${p.active?'checked':''} onchange="CRM.setActive('${p.id}', this.checked)" style="width:18px;height:18px">`
       : (p.active?'نشط':'موقوف');
     return `<tr>
-      <td><b>${esc(p.full_name)}</b><div class="plot-meta" dir="ltr" style="text-align:right">${esc(p.email||'')}</div></td>
-      <td>${roleCell}</td>
-      <td class="num">${mine.length}</td>
-      <td class="num">${mine.filter(l=>l.next_follow_up===todayISO()).length}</td>
-      <td>${activeCell}</td>
-      <td>${canEdit ? `<button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>` : '—'}</td>
+      <td data-th="الاسم"><b>${esc(p.full_name)}</b><div class="plot-meta" dir="ltr" style="text-align:right">${esc(p.email||'')}</div></td>
+      <td data-th="الدور">${roleCell}</td>
+      <td class="num" data-th="ليدز">${mine.length}</td>
+      <td class="num" data-th="متابعة اليوم">${mine.filter(l=>l.next_follow_up===todayISO()).length}</td>
+      <td data-th="نشط">${activeCell}</td>
+      <td data-th="رابط الدخول">${canEdit ? `<button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>` : '—'}</td>
     </tr>`;
   }).join('');
 
@@ -201,12 +201,12 @@ async function viewMoney(){
 
   const rows = deals.map(d=>`
     <tr>
-      <td><b>${esc(d.leads?.name || '—')}</b></td>
-      <td>${esc(d.plots?.code || '—')}</td>
-      <td class="num">${money(d.agreed_price_egp)}</td>
-      <td>${esc(d.payment_plan || '—')}</td>
-      <td class="num">${money(d.commission_egp)}</td>
-      <td>${fmtDate(d.created_at)}</td>
+      <td data-th="العميل"><b>${esc(d.leads?.name || '—')}</b></td>
+      <td data-th="الوحدة">${esc(d.plots?.code || '—')}</td>
+      <td class="num" data-th="قيمة التعاقد">${money(d.agreed_price_egp)}</td>
+      <td data-th="طريقة السداد">${esc(d.payment_plan || '—')}</td>
+      <td class="num" data-th="العمولة">${money(d.commission_egp)}</td>
+      <td data-th="التاريخ">${fmtDate(d.created_at)}</td>
     </tr>`).join('');
 
   const html = `
@@ -284,7 +284,7 @@ Object.assign(window.CRM, {
           <div class="field"><label>الإيميل *</label><input class="input" id="inv-email" dir="ltr" placeholder="name@example.com"></div>
           <div class="field"><label>الاسم</label><input class="input" id="inv-name" placeholder="اسم المندوب"></div>
           <div class="field"><label>الدور</label><select class="input" id="inv-role">
-            ${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+            ${Object.entries(ROLES).filter(([k])=> k!=='superadmin' || isSuper()).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
           </select></div>
           <div id="inv-err"></div>
         </div>
@@ -426,6 +426,7 @@ Object.assign(window.CRM, {
 
 /* ---------------- REPORTS ---------------- */
 let REPORT_PERIOD = 30; // days; 0 = all time
+let REPORT_MODEL = null;
 async function viewReports(){
   if(!isStaff()){ app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>التقارير للمدير والمالك بس.</div></div>`, 'home'); return; }
   app().innerHTML = shell('<div class="page"><div class="spinner">بنجهز التقارير…</div></div>', 'reports');
@@ -449,15 +450,24 @@ async function viewReports(){
     return { p, total: mine.length, active, won: w, overdue: od, conv: c };
   }).sort((a,b)=> b.total - a.total);
 
+  const srcEntries = Object.entries(sources || {}).sort((a,b)=>b[1]-a[1]);
+  REPORT_MODEL = {
+    period: REPORT_PERIOD,
+    generatedAt: new Date(),
+    kpis: { total: inPeriod.length, fresh: inPeriod.filter(l=>l.stage==='new').length, won, lost, conv, overdue: overdue.length },
+    reps: repRows.map(r=>({ name:r.p.full_name, total:r.total, active:r.active, won:r.won, conv:r.conv, overdue:r.overdue })),
+    stages: STAGES.map(st=>({ label: st.ar, n: inPeriod.filter(l=>l.stage===st.k).length })),
+    sources: srcEntries
+  };
   const maxTotal = Math.max(1, ...repRows.map(r=>r.total));
   const repTable = repRows.map(r=>`
     <tr>
-      <td><b>${esc(r.p.full_name)}</b></td>
-      <td class="num">${r.total}</td>
-      <td class="num">${r.active}</td>
-      <td class="num">${r.won}</td>
-      <td class="num">${r.conv}%</td>
-      <td class="num" style="color:${r.overdue?'#B91C1C':'inherit'};font-weight:${r.overdue?'700':'400'}">${r.overdue}</td>
+      <td data-th="المندوب"><b>${esc(r.p.full_name)}</b></td>
+      <td class="num" data-th="ليدز">${r.total}</td>
+      <td class="num" data-th="شغال عليها">${r.active}</td>
+      <td class="num" data-th="تم البيع">${r.won}</td>
+      <td class="num" data-th="التحويل">${r.conv}%</td>
+      <td class="num" data-th="متأخرة" style="color:${r.overdue?'#B91C1C':'inherit'};font-weight:${r.overdue?'700':'400'}">${r.overdue}</td>
     </tr>`).join('');
 
   const stageBars = STAGES.map(s=>{
@@ -488,10 +498,18 @@ async function viewReports(){
   <div class="page">
     <div class="page-head">
       <div><h1>التقارير</h1><p>${REPORT_PERIOD? 'آخر '+REPORT_PERIOD+' يوم' : 'كل الفترة'} · ${num(inPeriod.length)} ليد</p></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="fchip ${REPORT_PERIOD===30?'active':''}" onclick="CRM.setPeriod(30)">٣٠ يوم</button>
         <button class="fchip ${REPORT_PERIOD===90?'active':''}" onclick="CRM.setPeriod(90)">٩٠ يوم</button>
         <button class="fchip ${REPORT_PERIOD===0?'active':''}" onclick="CRM.setPeriod(0)">الكل</button>
+        <span class="export-row">
+          <button class="btn-export" onclick="CRM.exportXlsx()" title="تصدير Excel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></svg>
+            Excel</button>
+          <button class="btn-export" onclick="CRM.exportPdf()" title="تصدير PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg>
+            PDF</button>
+        </span>
       </div>
     </div>
 
@@ -529,6 +547,117 @@ async function viewReports(){
   </div>`;
   app().innerHTML = shell(html, 'reports');
 }
+/* ---------------- REPORT EXPORT ---------------- */
+function reportLabels(){
+  const ar = LANG === 'ar';
+  return {
+    ar,
+    title: ar ? 'تقرير المبيعات — القطرية للتطوير العقاري' : 'Sales report — Al Qataria Development',
+    period: (p) => ar ? (p ? `آخر ${p} يوم` : 'كل الفترة') : (p ? `Last ${p} days` : 'All time'),
+    generated: ar ? 'تاريخ التصدير' : 'Generated',
+    kpiHead: ar ? ['المؤشر','القيمة'] : ['Metric','Value'],
+    kpiLabels: ar ? ['إجمالي الليدز','جديد','تم البيع','خسرناهم','نسبة التحويل','متابعات متأخرة']
+                  : ['Total leads','New','Won','Lost','Conversion','Overdue follow-ups'],
+    repHead: ar ? ['المندوب','ليدز','شغال عليها','تم البيع','التحويل %','متأخرة']
+                : ['Rep','Leads','In progress','Won','Conversion %','Overdue'],
+    stageHead: ar ? ['المرحلة','عدد الليدز'] : ['Stage','Leads'],
+    sourceHead: ar ? ['المصدر','عدد الليدز'] : ['Source','Leads'],
+    sheet: ar ? 'التقرير' : 'Report',
+    file: (ext) => {
+      const d = new Date();
+      const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const per = REPORT_PERIOD ? `${REPORT_PERIOD}d` : 'all';
+      return `AlQataria-Report-${iso}-${per}.${ext}`;
+    }
+  };
+}
+function reportKpiValues(m){
+  return [m.kpis.total, m.kpis.fresh, m.kpis.won, m.kpis.lost, `${m.kpis.conv}%`, m.kpis.overdue];
+}
 Object.assign(window.CRM, {
-  setPeriod(d){ REPORT_PERIOD = d; render(); }
+  setPeriod(d){ REPORT_PERIOD = d; render(); },
+
+  exportXlsx(){
+    if(!REPORT_MODEL) return toast(LANG==='ar' ? 'افتح التقارير الأول' : 'Open reports first', true);
+    const L = reportLabels(), m = REPORT_MODEL, k = reportKpiValues(m);
+    const rows = [];
+    rows.push({cells:[L.title], style:1});
+    rows.push([L.period(m.period)]);
+    rows.push([`${L.generated}: ${fmtDate(new Date().toISOString())}`]);
+    rows.push([]);
+    rows.push({cells:L.kpiHead, style:2});
+    L.kpiLabels.forEach((label, i) => rows.push([label, k[i]]));
+    rows.push([]);
+    rows.push({cells:L.repHead, style:2});
+    m.reps.forEach(r => rows.push([r.name, r.total, r.active, r.won, `${r.conv}%`, r.overdue]));
+    rows.push([]);
+    rows.push({cells:L.stageHead, style:2});
+    m.stages.forEach(st => rows.push([st.label, st.n]));
+    rows.push([]);
+    rows.push({cells:L.sourceHead, style:2});
+    m.sources.forEach(([name, n]) => rows.push([name, n]));
+
+    const bytes = CRMX.buildXlsx(L.sheet, rows, [26, 12, 14, 12, 14, 12]);
+    CRMX.download(bytes, L.file('xlsx'));
+    toast(LANG==='ar' ? 'ملف Excel اتنزل' : 'Excel file downloaded');
+  },
+
+  exportPdf(){
+    if(!REPORT_MODEL) return toast(LANG==='ar' ? 'افتح التقارير الأول' : 'Open reports first', true);
+    const L = reportLabels(), m = REPORT_MODEL, k = reportKpiValues(m);
+    const dir = L.ar ? 'rtl' : 'ltr';
+    const font = new URL('assets/fonts/plex-ar-400.woff2', location.href).href;
+    const font6 = new URL('assets/fonts/plex-ar-600.woff2', location.href).href;
+    const logo = new URL('assets/logo-mark.png', location.href).href;
+    const kpiCells = L.kpiLabels.map((label, i) =>
+      `<div class="kpi"><div class="kl">${esc(label)}</div><div class="kv">${esc(String(k[i]))}</div></div>`).join('');
+    const repRows = m.reps.map(r =>
+      `<tr><td class="name">${esc(r.name)}</td><td>${r.total}</td><td>${r.active}</td><td>${r.won}</td><td>${r.conv}%</td><td>${r.overdue}</td></tr>`).join('');
+    const stageRows = m.stages.map(st => `<tr><td class="name">${esc(st.label)}</td><td>${st.n}</td></tr>`).join('');
+    const srcRows = m.sources.map(([name, n]) => `<tr><td class="name">${esc(name)}</td><td>${n}</td></tr>`).join('');
+    const filename = L.file('pdf');
+
+    const doc = `<!DOCTYPE html><html lang="${L.ar?'ar':'en'}" dir="${dir}"><head><meta charset="utf-8">
+<title>${esc(filename)}</title>
+<style>
+@font-face{font-family:'Plex AR';src:url('${font}') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Plex AR';src:url('${font6}') format('woff2');font-weight:600 900;font-display:swap}
+@page{size:A4; margin:14mm 12mm}
+*{box-sizing:border-box}
+body{margin:0; font-family:'Plex AR',system-ui,sans-serif; color:#1C1712; font-size:11.5pt; line-height:1.55}
+.head{display:flex; align-items:center; gap:12px; border-bottom:2px solid #A85E2B; padding-bottom:10px; margin-bottom:14px}
+.head img{width:44px; height:44px}
+.head h1{font-size:15pt; margin:0; font-weight:600}
+.head .sub{color:#6E6259; font-size:9.5pt; margin-top:2px}
+.kpis{display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:12px 0 16px}
+.kpi{border:1px solid #EBE1D5; border-radius:8px; padding:7px 8px}
+.kpi .kl{font-size:8.5pt; color:#6E6259}
+.kpi .kv{font-size:15pt; font-weight:600; font-variant-numeric:tabular-nums}
+h2{font-size:11.5pt; margin:16px 0 6px; font-weight:600}
+table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+th,td{padding:5px 7px; border-bottom:1px solid #EBE1D5; text-align:start; font-size:10pt}
+th{background:#F9EDE1; font-weight:600}
+td.name{font-weight:600}
+.foot{margin-top:14px; color:#6E6259; font-size:8.5pt}
+</style></head><body>
+<div class="head">
+  <img src="${logo}" alt="">
+  <div><h1>${esc(L.title)}</h1><div class="sub">${esc(L.period(m.period))} · ${esc(L.generated)}: ${esc(fmtDate(new Date().toISOString()))}</div></div>
+</div>
+<div class="kpis">${kpiCells}</div>
+<h2>${esc(L.repHead[0])}</h2>
+<table><thead><tr>${L.repHead.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${repRows}</tbody></table>
+<h2>${esc(L.stageHead[0])}</h2>
+<table><thead><tr>${L.stageHead.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${stageRows}</tbody></table>
+<h2>${esc(L.sourceHead[0])}</h2>
+<table><thead><tr>${L.sourceHead.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${srcRows}</tbody></table>
+<div class="foot">${esc(L.title)} · ${esc(filename)}</div>
+</body></html>`;
+
+    const w = window.open('', '_blank');
+    if(!w) return toast(LANG==='ar' ? 'المتصفح منع النافذة — اسمح بالـpopup' : 'Popup blocked', true);
+    w.document.open(); w.document.write(doc); w.document.close();
+    w.focus();
+    setTimeout(() => { try { w.print(); } catch(e){} }, 700);
+  }
 });
