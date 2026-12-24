@@ -348,6 +348,9 @@ function translateDom(root){
 }
 
 /* ------------------------------------------------------- formatting by lang */
+/* aliases used across views */
+const money = (n) => fmtMoney(n);
+const num   = (n) => fmtNum(n);
 function fmtMoney(n){
   const v = new Intl.NumberFormat(LANG === 'ar' ? 'en-US' : 'en-US').format(Math.round(Number(n || 0)));
   return LANG === 'ar' ? `${v} ج.م` : `EGP ${v}`;
