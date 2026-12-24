@@ -19,7 +19,7 @@ async function viewPlots(){
     <div class="card plot">
       <div class="plot-top">
         <div class="plot-code">${esc(p.code)}</div>
-        <span class="badge" style="color:${st.c};background:${st.bg}"><i class="dot"></i>${st.ar}</span>
+        <span class="badge" style="--c:${st.c}"><i class="dot"></i>${st.ar}</span>
       </div>
       <div class="plot-price num">${money(p.price_egp)}</div>
       <div class="plot-meta">${num(p.area_m2)} م² · سعر المتر ${num(Number(p.price_egp)/Number(p.area_m2))} ج.م</div>
