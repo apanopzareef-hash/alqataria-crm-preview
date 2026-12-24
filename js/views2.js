@@ -2,9 +2,12 @@
 
 /* ---------------- PROJECTS ---------------- */
 async function fetchProjects(){
-  return await q(sb.from('projects').select('id,code,name_ar,name_en,city,area_label,description,status,sort_order').order('sort_order'), 'projects');
+  return await q(sb.from('projects').select('id,code,name_ar,name_en,city,city_en,area_label,area_label_en,description,description_en,status,sort_order').order('sort_order'), 'projects');
 }
 function projName(p){ return LANG === 'ar' ? p.name_ar : (p.name_en || p.name_ar); }
+function projDesc(p){ return LANG === 'ar' ? (p.description||'') : (p.description_en || p.description || ''); }
+function projCity(p){ return LANG === 'ar' ? (p.city||'') : (p.city_en || p.city || ''); }
+function projArea(p){ return LANG === 'ar' ? (p.area_label||'') : (p.area_label_en || p.area_label || ''); }
 function skel(n){
   return `<div class="skel-wrap">${Array.from({length:n}).map(()=>`<div class="skel-card"><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>`).join('')}</div>`;
 }
@@ -28,7 +31,7 @@ async function viewProjects(){
       <div class="proj-top">
         <div>
           <div class="proj-name">${esc(projName(p))}</div>
-          <div class="proj-sub">${esc(p.city||'')}${p.area_label ? ' · ' + esc(p.area_label) : ''}</div>
+          <div class="proj-sub">${esc(projCity(p))}${projArea(p) ? ' · ' + esc(projArea(p)) : ''}</div>
         </div>
         <span class="proj-code">${esc(p.code)}</span>
       </div>
@@ -110,7 +113,7 @@ async function viewProject(id){
       <div>
         <a class="crumb" href="#/projects">المشاريع</a>
         <h1>${esc(projName(proj))}</h1>
-        <p>${esc(proj.city||'')}${proj.area_label ? ' · ' + esc(proj.area_label) : ''}${proj.description ? ' · ' + esc(proj.description) : ''}</p>
+        <p>${esc(projCity(proj))}${projArea(proj) ? ' · ' + esc(projArea(proj)) : ''}${projDesc(proj) ? ' · ' + esc(projDesc(proj)) : ''}</p>
       </div>
       <div class="head-actions"><a class="btn btn-sm btn-ghost" href="#/leads">كل الليدز</a></div>
     </div>
