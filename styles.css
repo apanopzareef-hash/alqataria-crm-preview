@@ -632,7 +632,7 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
     width:min(86vw, 312px); transform:translateX(-103%); transition:transform .22s ease;
     box-shadow:var(--shadow-3); overflow-y:auto; -webkit-overflow-scrolling:touch}
   html[dir="rtl"] .sidebar{transform:translateX(103%)}
-  .sidebar.open{transform:translateX(0)}
+  .sidebar.open, html[dir="rtl"] .sidebar.open{transform:translateX(0)}
   .drawer-bg{position:fixed; inset:0; z-index:65; background:rgba(24,14,6,.45);
     opacity:0; pointer-events:none; transition:opacity .2s ease}
   .drawer-bg.on{opacity:1; pointer-events:auto}
