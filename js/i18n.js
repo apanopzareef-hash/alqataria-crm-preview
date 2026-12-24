@@ -402,6 +402,10 @@ Object.assign(DICT, {
   'تسجيل الخروج':'Sign out','القطرية للتطوير العقاري':'Al Qataria Development'
 });
 PATTERNS.unshift(
+  [/^(\d+) محجوزة$/, (m) => `${m[1]} reserved`],
+  [/^(\d+) وحدة$/, (m) => `${m[1]} units`],
+  [/^(\d+) مشروع · (\d+) وحدة$/, (m) => `${m[1]} projects · ${m[2]} units`],
+  [/^(\d+) مبيعة$/, (m) => `${m[1]} sold`],
   [/^(\d+) مستخدم — (\d+) مندوب مبيعات$/, (m) => `${m[1]} users — ${m[2]} sales reps`],
   [/^(\d+) ليد — كل الفريق$/, (m) => `${m[1]} leads — whole team`],
   [/^(\d+) ليد — الخاصين بيك$/, (m) => `${m[1]} leads — assigned to you`],
