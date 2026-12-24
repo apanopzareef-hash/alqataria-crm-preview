@@ -705,3 +705,12 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
 .audit-main{font-size:13.5px; font-weight:600; color:var(--text)}
 .audit-id{color:var(--muted); font-weight:500; font-size:12px}
 .audit-meta{font-size:11.5px; color:var(--muted); margin-top:3px}
+
+/* idle session warning */
+.idle-warn{position:fixed; inset-inline:16px; bottom:16px; z-index:200; display:flex; gap:14px; align-items:center;
+  justify-content:space-between; padding:14px 16px; border-radius:var(--r-md); background:var(--surface);
+  border:1px solid color-mix(in srgb, var(--warn) 40%, var(--border)); box-shadow:var(--shadow-3); max-width:560px; margin-inline:auto}
+.idle-warn-txt{display:flex; flex-direction:column; gap:2px}
+.idle-warn-txt b{font-size:14px; color:var(--text)}
+.idle-warn-txt span{font-size:12px; color:var(--muted)}
+.login-note{margin:16px; padding:12px 14px; border-radius:var(--r-sm); background:var(--brand-soft); color:var(--brand-strong); font-size:13px; font-weight:600}
