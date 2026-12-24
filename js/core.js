@@ -116,6 +116,7 @@ function navItems(){
   const bossRole  = ['owner','superadmin'].includes(r);
   if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
+  if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.reports, href:'#/audit' });
   if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
 }
@@ -188,6 +189,7 @@ async function render(){
     else if(state.view === 'reports') await viewReports();
     else if(state.view === 'team')  await viewTeam();
     else if(state.view === 'money') await viewMoney();
+    else if(state.view === 'audit') await viewAudit();
     else await viewHome();
     translateDom(app());
     return;
