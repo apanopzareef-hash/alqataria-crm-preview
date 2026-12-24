@@ -696,3 +696,5 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
   .fchip{min-height:42px}
   .lead-card{min-height:64px}
 }
+
+.hint{font-size:11.5px; color:var(--muted); margin-top:5px}
