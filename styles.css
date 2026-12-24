@@ -500,3 +500,18 @@ table.tbl tbody tr:hover{background:var(--surface-2)}
 .nav-item{padding:10px 12px; font-size:13.5px; border-radius:11px}
 .nav-item.active{box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
 .sidebar .me{padding:14px 8px 0}
+
+/* theme-aware badges + bars (color comes from --c set inline) */
+.badge{color:var(--c,#6E807C); background:color-mix(in srgb, var(--c,#6E807C) 11%, transparent);
+  border:1px solid color-mix(in srgb, var(--c,#6E807C) 20%, transparent)}
+[data-theme="dark"] .badge{color:color-mix(in srgb, var(--c,#9AA9A6) 55%, #fff);
+  background:color-mix(in srgb, var(--c,#9AA9A6) 18%, transparent);
+  border-color:color-mix(in srgb, var(--c,#9AA9A6) 30%, transparent)}
+.bar-fill{background:var(--c,#0B6B57)}
+[data-theme="dark"] .bar-fill{background:color-mix(in srgb, var(--c,#39D3A3) 72%, #fff)}
+[data-theme="dark"] .bar-track{background:#223330}
+[data-theme="dark"] .k-ic{background:color-mix(in srgb, var(--brand) 16%, transparent); color:var(--brand)}
+[data-theme="dark"] .kpi .k-value{color:#F2F7F5}
+[data-theme="dark"] .count-pill{background:color-mix(in srgb, var(--brand) 20%, transparent); color:var(--brand)}
+[data-theme="dark"] .card-head{border-color:var(--border)}
+[data-theme="dark"] .lead-card:hover{background:#16221F}
