@@ -661,3 +661,37 @@ td.name{font-weight:600}
     setTimeout(() => { try { w.print(); } catch(e){} }, 700);
   }
 });
+
+
+/* ------------------------------------------------ audit log (admin / system admin) */
+const AUDIT_LABELS = { INSERT:'إنشاء', UPDATE:'تعديل', DELETE:'حذف' };
+const AUDIT_TABLES = { leads:'ليدز', deals:'تعاقدات', plots:'قطع', profiles:'مستخدمين', lead_files:'مرفقات' };
+
+async function viewAudit(){
+  const r = state.me?.role;
+  if(!['admin','superadmin'].includes(r)){
+    app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>سجل العمليات للأدمن ومدير النظام بس.</div></div>`, 'home');
+    return;
+  }
+  app().innerHTML = shell('<div class="page"><div class="spinner">بنجيب السجل…</div></div>', 'audit');
+  let rows = [];
+  try{
+    const res = await sb.from('audit_log').select('id,at,actor_email,table_name,op,row_id').order('id', { ascending:false }).limit(200);
+    if(res.error) throw res.error;
+    rows = res.data || [];
+  }catch(e){
+    app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش قادر أقرأ السجل</b>${esc(e.message||'')}</div></div>`, 'audit');
+    return;
+  }
+  const cards = rows.length ? rows.map(x=>`
+    <div class="audit-row">
+      <div class="audit-main"><b>${esc(AUDIT_LABELS[x.op]||x.op)}</b> · ${esc(AUDIT_TABLES[x.table_name]||x.table_name)} <span class="audit-id">#${esc(String(x.row_id||''))}</span></div>
+      <div class="audit-meta">${esc(x.actor_email||'—')} · ${esc(fmtDateTime(x.at))}</div>
+    </div>`).join('') : `<div class="empty"><b>السجل فاضي</b>أول ما حد يعدل ليد أو تعاقد هيظهر هنا</div>`;
+  app().innerHTML = shell(`
+    <div class="page">
+      <div class="page-head"><div><h1>سجل العمليات</h1><p class="page-sub">آخر ٢٠٠ عملية على الليدز والتعاقدات والقطع والمستخدمين. مين عمل إيه وامتى.</p></div></div>
+      <div class="card audit-list">${cards}</div>
+    </div>`, 'audit');
+  translateDom(app());
+}
