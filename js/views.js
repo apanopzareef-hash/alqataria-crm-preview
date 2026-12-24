@@ -103,7 +103,7 @@ async function viewHome(){
     </div>
 
     <div class="section">
-      <h2>خط البيع <span>(Pipeline)</span></h2>
+      <h2>خط البيع</h2>
       <div class="card card-pad"><div class="bars">${stageBars}</div></div>
     </div>
 
