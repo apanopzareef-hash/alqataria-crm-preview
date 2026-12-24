@@ -8,24 +8,24 @@
 
 :root{
   /* brand — copper, taken from the Al Qataria logo */
-  --brand:#A85E2B;
-  --brand-strong:#8C4B1F;
-  --brand-soft:#FAEFE4;
-  --accent:#C6855A;
-  --accent-soft:#F9EDE1;
+  --brand:#7E3F19;
+  --brand-strong:#6E3210;
+  --brand-soft:#FBEEDF;
+  --accent:#C08050;
+  --accent-soft:#F7E6D3;
   --on-brand:#FFFFFF;
 
   /* surfaces */
   --bg:#FAF6F1;
-  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(198,133,90,.12) 0%, transparent 60%);
+  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(192,128,80,.12) 0%, transparent 60%);
   --surface:#FFFFFF;
   --surface-2:#FDFAF7;
-  --surface-3:#F5EEE7;
-  --border:#EBE1D5;
-  --border-strong:#DCCEBD;
+  --surface-3:#F4ECE3;
+  --border:#E7DCCD;
+  --border-strong:#D6C6B2;
 
   /* text */
-  --text:#1C1712;
+  --text:#191512;
   --text-2:#4A4038;
   --muted:#746A60;
 
@@ -45,7 +45,7 @@
   --shadow-1:0 1px 2px rgba(64,40,18,.06);
   --shadow-2:0 2px 4px rgba(64,40,18,.06), 0 12px 28px -12px rgba(64,40,18,.18);
   --shadow-3:0 24px 60px -20px rgba(48,28,12,.32);
-  --ring:0 0 0 3px rgba(168,94,43,.24);
+  --ring:0 0 0 3px rgba(126,63,25,.24);
 
   --font-ar:'Plex AR','SF Arabic','Segoe UI','Noto Sans Arabic',Tahoma,system-ui,sans-serif;
   --font-en:'Plex AR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -54,20 +54,20 @@
 }
 
 [data-theme="dark"]{
-  --brand:#D89464;
-  --brand-strong:#E8A87C;
-  --brand-soft:rgba(216,148,100,.14);
-  --accent:#E7B98C;
-  --accent-soft:rgba(231,185,140,.12);
-  --on-brand:#1A1006;
+  --brand:#F2C39B;
+  --brand-strong:#FBE3C4;
+  --brand-soft:rgba(242,195,155,.14);
+  --accent:#DCA173;
+  --accent-soft:rgba(220,161,115,.12);
+  --on-brand:#191512;
 
-  --bg:#14110E;
-  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(216,148,100,.10) 0%, transparent 60%);
-  --surface:#1C1815;
-  --surface-2:#221D19;
-  --surface-3:#2A231D;
-  --border:#332C25;
-  --border-strong:#453A31;
+  --bg:#191512;
+  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(242,195,155,.09) 0%, transparent 60%);
+  --surface:#201B17;
+  --surface-2:#262019;
+  --surface-3:#2C241D;
+  --border:#362C24;
+  --border-strong:#493C31;
 
   --text:#F4ECE3;
   --text-2:#C4B7A9;
@@ -83,7 +83,7 @@
   --shadow-1:0 1px 2px rgba(0,0,0,.4);
   --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 16px 32px -16px rgba(0,0,0,.6);
   --shadow-3:0 30px 70px -24px rgba(0,0,0,.75);
-  --ring:0 0 0 3px rgba(216,148,100,.28);
+  --ring:0 0 0 3px rgba(242,195,155,.28);
 }
 
 *{box-sizing:border-box}
@@ -455,16 +455,7 @@ table.tbl tbody tr:hover{background:var(--surface-2)}
 
 /* ============================ v2 polish ============================ */
 /* darker, greener dark theme that matches the brand */
-[data-theme="dark"]{
-  --bg:#0A1210;
-  --bg-grad:radial-gradient(1100px 560px at 100% -12%, rgba(57,211,163,.10) 0%, transparent 62%);
-  --surface:#101A18;
-  --surface-2:#14201D;
-  --surface-3:#1A2725;
-  --border:#1E2C29;
-  --border-strong:#2A3A36;
-}
-[data-theme="dark"] .sidebar{background:#191512}
+[data-theme="dark"] .sidebar{background:#141110}
 [data-theme="dark"] .card,[data-theme="dark"] .kpi{box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 1px 2px rgba(0,0,0,.5)}
 
 /* page rhythm */
