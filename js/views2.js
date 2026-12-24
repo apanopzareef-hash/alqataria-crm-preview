@@ -715,17 +715,27 @@ async function mfaGate(){
 }
 function mfaScreen(){
   return `<div class="login-wrap">
-    <div class="login-art"><div class="art-copy">
-      <h1>كود التحقق</h1>
-      <p>حسابك عليه تحقق بخطوتين. افتح تطبيق المصادقة واكتب الكود الست أرقام.</p>
-    </div></div>
-    <div class="login-form">
-      <h2>تحقق بخطوتين</h2>
-      <div class="field"><label for="mfa-code">الكود</label>
-        <input class="input" id="mfa-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" autocomplete="one-time-code"></div>
-      <button class="btn btn-block" id="mfa-btn" onclick="CRM.mfaVerifyLogin()">تأكيد</button>
-      <p style="margin-top:12px"><a href="#" onclick="CRM.signOut(); return false" style="font-size:12.5px;color:var(--muted)">تسجيل الخروج</a></p>
-    </div></div>`;
+    <div class="login-art">
+      <div class="brand-line">
+        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
+        <div><div class="brand-name">القطرية للتطوير العقاري</div></div>
+      </div>
+      <div class="art-copy">
+        <h1>كود التحقق</h1>
+        <p>حسابك عليه تحقق بخطوتين. افتح تطبيق المصادقة واكتب الكود الست أرقام.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <h2>تحقق بخطوتين</h2>
+        <p class="lead">الكود بيتغير كل ٣٠ ثانية.</p>
+        <div class="field"><label for="mfa-code">الكود</label>
+          <input class="input" id="mfa-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="123456" autocomplete="one-time-code"></div>
+        <button class="btn btn-block" id="mfa-btn" onclick="CRM.mfaVerifyLogin()">تأكيد</button>
+        <p style="margin-top:14px;text-align:center"><a href="#" onclick="CRM.signOut(); return false" style="font-size:12.5px;color:var(--muted)">تسجيل الخروج</a></p>
+      </div>
+    </div>
+  </div>`;
 }
 async function mfaVerifyLogin(){
   const el = document.getElementById('mfa-code');
