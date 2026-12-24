@@ -95,6 +95,7 @@ async function signIn(email, password){
   await loadMe();
   location.hash = '#/';
   render();
+  subscribeRealtime();
 }
 async function signOut(){
   await sb.auth.signOut();
