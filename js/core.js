@@ -10,12 +10,12 @@ const STAGES = [
   { k:'qualified',   ar:'مؤهل',        c:'#6D5BD0', bg:'#EFEBFE' },
   { k:'visit',       ar:'زيارة موقع',  c:'#A9761C', bg:'#FEF3E2' },
   { k:'negotiation', ar:'تفاوض',       c:'#A8552A', bg:'#FDECE4' },
-  { k:'reserved',    ar:'محجوز',       c:'#0F766E', bg:'#E3F5F2' },
+  { k:'reserved',    ar:'محجوز',       c:'#A85E2B', bg:'#FAEFE4' },
   { k:'won',         ar:'تم البيع',    c:'#15803D', bg:'#E6F5EA' },
   { k:'lost',        ar:'خسرناه',      c:'#B23B3B', bg:'#FDECEC' }
 ];
 const ROLES = { sales:'مندوب مبيعات', manager:'مدير مبيعات', admin:'أدمن', owner:'مالك', superadmin:'مدير النظام' };
-const PLOT_STATUS = { available:{ar:'متاحة', c:'#15803D', bg:'#E6F5EA'}, reserved:{ar:'محجوزة', c:'#0F766E', bg:'#E3F5F2'}, sold:{ar:'مبيعة', c:'#5C6B69', bg:'#EEF1F3'} };
+const PLOT_STATUS = { available:{ar:'متاحة', c:'#15803D', bg:'#E6F5EA'}, reserved:{ar:'محجوزة', c:'#A85E2B', bg:'#FAEFE4'}, sold:{ar:'مبيعة', c:'#5C6B69', bg:'#EEF1F3'} };
 const SOURCES = ['فيسبوك','واتساب','معرض','إحالة','اتصال مباشر','أخرى'];
 
 const state = { me:null, view:'home', leadId:null, projectId:null, filter:'all', projFilter:'all', q:'', recovery:false };
