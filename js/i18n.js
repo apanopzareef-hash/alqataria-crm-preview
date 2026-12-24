@@ -14,7 +14,7 @@ function applyTheme(t){
   document.documentElement.setAttribute('data-theme', THEME);
   localStorage.setItem(THEME_KEY, THEME);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME === 'dark' ? '#080D14' : '#0B6B57');
+  if (meta) meta.setAttribute('content', THEME === 'dark' ? '#14110E' : '#A85E2B');
 }
 function toggleTheme(){ applyTheme(THEME === 'dark' ? 'light' : 'dark'); }
 
