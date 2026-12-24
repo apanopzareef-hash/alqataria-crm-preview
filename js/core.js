@@ -44,12 +44,12 @@ function followLabel(d){
   return fmtDate(d);
 }
 function toast(msg, isErr){
-  const t = $('#toast');
-  t.textContent = t(msg);
-  t.className = 'toast' + (isErr ? ' err' : '');
-  t.hidden = false;
+  const el = $('#toast');
+  el.textContent = translateText(msg);
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.hidden = false;
   clearTimeout(toast._t);
-  toast._t = setTimeout(()=>{ t.hidden = true; }, 2600);
+  toast._t = setTimeout(()=>{ el.hidden = true; }, 2600);
 }
 async function q(promise, label){
   const { data, error } = await promise;
