@@ -376,7 +376,7 @@ function langSwitch(){
   </div>`;
 }
 
-window.CRM = { signOut, render, mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove, idleStay: () => { idleMark(true); idleHideWarn(); }, idleLeft: () => Math.round((IDLE_LIMIT_MIN*60000 - (Date.now()-idleLast()))/1000),
+window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn(); }, idleLeft: () => Math.round((IDLE_LIMIT_MIN*60000 - (Date.now()-idleLast()))/1000),
   openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
   toggleTheme(){ toggleTheme(); render(); },
