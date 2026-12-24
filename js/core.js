@@ -288,7 +288,6 @@ function loginHtml(){
     if(r === 'idle'){ why = `<div class="login-note">قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.</div>`; sessionStorage.removeItem('crm.logoutReason'); }
   }catch(e){}
   return `
-  ${why}
   <div class="login-wrap">
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
