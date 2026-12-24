@@ -480,7 +480,7 @@ async function viewReports(){
   inPeriod.forEach(l=>{ sources[l.source||'أخرى'] = (sources[l.source||'أخرى']||0)+1; });
   const sourceRows = Object.entries(sources).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{
     const pct = Math.round(v/inPeriod.length*100);
-    return `<div class="bar-row"><div>${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:#12604F"></div></div><div class="bar-num">${v}</div></div>`;
+    return `<div class="bar-row"><div>${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--brand)"></div></div><div class="bar-num">${v}</div></div>`;
   }).join('');
 
   const overdueList = overdue.slice(0,8).map(l=>`
