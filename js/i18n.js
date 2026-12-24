@@ -387,6 +387,9 @@ Object.assign(DICT, {
   'مندوب مبيعات':'Sales rep','مدير مبيعات':'Sales manager','أدمن':'Admin','مالك':'Owner',
   'جديد':'New','تم التواصل':'Contacted','مؤهل':'Qualified','زيارة موقع':'Site visit','تفاوض':'Negotiation',
   'محجوز':'Reserved','تم البيع':'Won','خسرناه':'Lost',
+  'آخر الليدز':'Recent leads','كل الليدز':'All leads','الكل':'All','بدون متابعة':'No follow-up',
+  'أداء الفريق':'Team performance','كل المندوبين':'All reps','التعاقدات':'Deals','للمالك فقط':'Owner only',
+  'إجمالي قيمة التعاقدات':'Total deal value','إجمالي العمولات':'Total commission','لكل تعاقد':'per deal',
   'القطرية':'Al Qataria','للتطوير العقاري':'Development','الرئيسية':'Home','الليدز':'Leads','القطع':'Plots',
   'تسجيل الخروج':'Sign out','القطرية للتطوير العقاري':'Al Qataria Development'
 });
