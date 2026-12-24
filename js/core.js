@@ -197,6 +197,8 @@ async function render(){
 }
 
 /* login screen */
+const DEMO_MODE = (typeof window !== "undefined" && window.DEMO_MODE !== undefined) ? !!window.DEMO_MODE : true;
+
 function loginHtml(){
   return `
   <div class="login-wrap">
@@ -206,7 +208,6 @@ function loginHtml(){
         <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
-          <div class="brand-sub">Al Qataria Development</div>
         </div>
       </div>
       <div class="art-copy">
@@ -214,7 +215,7 @@ function loginHtml(){
         <p>الليدز، مراحل البيع، القطع، والمتابعات — كلها في مكان واحد، وكل مندوب بيشوف شغله هو بس.</p>
         <div class="art-facts">
           <div class="art-fact"><b>10</b><span>قطع — مطروح</span></div>
-          <div class="art-fact"><b>411 م²</b><span>مساحة القطعة</span></div>
+          <div class="art-fact"><b><span dir="ltr">411 م²</span></b><span>مساحة القطعة</span></div>
           <div class="art-fact"><b>7</b><span>مندوبين</span></div>
         </div>
       </div>
@@ -246,7 +247,7 @@ function loginHtml(){
           </div>
           <button class="btn btn-ghost btn-block" id="forgot-btn" onclick="CRM.sendReset()">ابعت رابط الاستعادة</button>
         </div>
-        <div class="quick-logins">
+        ${DEMO_MODE ? `<div class="quick-logins">
           <p>دخول سريع للعرض:</p>
           <div class="quick-row">
             <button class="chip-btn" onclick="CRM.quick('sales1@alqataria.dev','Sales#2027')">مندوب مبيعات</button>
@@ -255,7 +256,7 @@ function loginHtml(){
             <button class="chip-btn" onclick="CRM.quick('admin@alqataria.dev','Admin#2027')">أدمن</button>
           </div>
         </div>
-        <p class="demo-note">نسخة تجريبية ببيانات وهمية — مبنية على قاعدة بيانات حقيقية بصلاحيات على مستوى الصفوف.</p>
+        <p class="demo-note">نسخة تجريبية ببيانات وهمية — مبنية على قاعدة بيانات حقيقية بصلاحيات على مستوى الصفوف.</p>` : ''}
       </div>
     </div>
   </div>`;
@@ -321,7 +322,6 @@ function resetHtml(){
         <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="brand-name">القطرية للتطوير العقاري</div>
-          <div class="brand-sub">Al Qataria Development</div>
         </div>
       </div>
       <div class="art-copy">
