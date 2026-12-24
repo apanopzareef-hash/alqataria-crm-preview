@@ -1,18 +1,80 @@
 /* Al Qataria CRM — views: plots, team, money + new lead modal */
 
-/* ---------------- PLOTS ---------------- */
-async function viewPlots(){
-  app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل القطع…</div></div>', 'plots');
-  const plots = await q(sb.from('plots').select('id,code,area_m2,price_egp,status,notes').order('code'), 'plots');
-  const leads = await fetchLeads();
-  const byPlot = {};
-  leads.forEach(l=>{ if(l.plot_id) byPlot[l.plot_id] = l; });
-  const staff = isStaff();
+/* ---------------- PROJECTS ---------------- */
+async function fetchProjects(){
+  return await q(sb.from('projects').select('id,code,name_ar,name_en,city,area_label,description,status,sort_order').order('sort_order'), 'projects');
+}
+function projName(p){ return LANG === 'ar' ? p.name_ar : (p.name_en || p.name_ar); }
+function skel(n){
+  return `<div class="skel-wrap">${Array.from({length:n}).map(()=>`<div class="skel-card"><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>`).join('')}</div>`;
+}
 
+async function viewProjects(){
+  app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>المشاريع</h1></div></div>'+skel(3)+'</div>', 'projects');
+  const [projects, plots, leads] = await Promise.all([
+    fetchProjects(),
+    q(sb.from('plots').select('id,code,area_m2,price_egp,status,project_id,notes'), 'plots'),
+    fetchLeads()
+  ]);
+  const cards = projects.map(p=>{
+    const units = plots.filter(u=>String(u.project_id)===String(p.id));
+    const avail = units.filter(u=>u.status==='available').length;
+    const res   = units.filter(u=>u.status==='reserved').length;
+    const sold  = units.filter(u=>u.status==='sold').length;
+    const pl    = leads.filter(l=>String(l.project_id)===String(p.id));
+    const value = units.reduce((s2,u)=>s2+Number(u.price_egp),0);
+    return `
+    <a class="card proj" href="#/project/${p.id}">
+      <div class="proj-top">
+        <div>
+          <div class="proj-name">${esc(projName(p))}</div>
+          <div class="proj-sub">${esc(p.city||'')}${p.area_label ? ' · ' + esc(p.area_label) : ''}</div>
+        </div>
+        <span class="proj-code">${esc(p.code)}</span>
+      </div>
+      <div class="proj-stats">
+        <div><b>${num(units.length)}</b><span>وحدة</span></div>
+        <div><b>${num(avail)}</b><span>متاحة</span></div>
+        <div><b>${num(res)}</b><span>محجوزة</span></div>
+        <div><b>${num(sold)}</b><span>مبيعة</span></div>
+        <div><b>${num(pl.length)}</b><span>ليد</span></div>
+      </div>
+      <div class="proj-foot">
+        <span class="proj-value num">${money(value)}</span>
+        <span class="proj-cta">افتح المشروع</span>
+      </div>
+    </a>`;
+  }).join('') || `<div class="card empty"><b>مفيش مشاريع لسه</b>الأدمن يضيف أول مشروع</div>`;
+
+  const html = `
+  <div class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">${num(projects.length)} مشروع · ${num(plots.length)} وحدة</div>
+        <h1>المشاريع</h1>
+        <p>كل مشروع ليه وحداته وليداته لوحده</p>
+      </div>
+    </div>
+    <div class="projs">${cards}</div>
+  </div>`;
+  app().innerHTML = shell(html, 'projects');
+}
+
+async function viewProject(id){
+  app().innerHTML = shell('<div class="page">'+skel(2)+'</div>', 'projects');
+  const proj = await q(sb.from('projects').select('*').eq('id', id).single(), 'project');
+  const [plots, leads] = await Promise.all([
+    q(sb.from('plots').select('id,code,area_m2,price_egp,status,notes,project_id').eq('project_id', id).order('code'), 'plots'),
+    fetchLeads()
+  ]);
+  const mine = leads.filter(l=>String(l.project_id)===String(id));
   const counts = { available:0, reserved:0, sold:0 };
-  plots.forEach(p=>counts[p.status]++);
+  plots.forEach(p=>{ counts[p.status] = (counts[p.status]||0) + 1; });
+  const staff = isStaff();
+  const byPlot = {};
+  mine.forEach(l=>{ if(l.plot_id) byPlot[l.plot_id] = l; });
 
-  const cards = plots.map(p=>{
+  const unitCards = plots.map(p=>{
     const st = PLOT_STATUS[p.status] || PLOT_STATUS.available;
     const lead = byPlot[p.id];
     return `
@@ -23,7 +85,7 @@ async function viewPlots(){
       </div>
       <div class="plot-price num">${money(p.price_egp)}</div>
       <div class="plot-meta">${num(p.area_m2)} م² · سعر المتر ${num(Number(p.price_egp)/Number(p.area_m2))} ج.م</div>
-      ${lead ? `<div class="plot-meta" style="margin-top:6px">العميل: <a href="#/lead/${lead.id}" style="color:#12604F;font-weight:700">${esc(lead.name)}</a></div>` : ''}
+      ${lead ? `<div class="plot-meta" style="margin-top:6px">العميل: <a href="#/lead/${lead.id}" style="color:var(--brand);font-weight:600">${esc(lead.name)}</a></div>` : ''}
       ${p.notes ? `<div class="plot-meta" style="margin-top:6px">${esc(p.notes)}</div>` : ''}
       ${staff ? `
         <select onchange="CRM.setPlotStatus(${p.id}, this.value)">
@@ -32,24 +94,52 @@ async function viewPlots(){
           <option value="sold" ${p.status==='sold'?'selected':''}>مبيعة</option>
         </select>` : ''}
     </div>`;
-  }).join('');
+  }).join('') || `<div class="card empty"><b>مفيش وحدات في المشروع ده</b>الأدمن يضيف الوحدات</div>`;
+
+  const leadRows = mine.slice(0,12).map(l=>`
+    <tr onclick="location.hash='#/lead/${l.id}'" style="cursor:pointer">
+      <td><b>${esc(l.name)}</b></td>
+      <td>${badge(l.stage)}</td>
+      <td>${esc(l.profiles?.full_name || '—')}</td>
+      <td class="num">${l.next_follow_up ? fmtDate(l.next_follow_up) : '—'}</td>
+    </tr>`).join('') || `<tr><td colspan="4" class="empty">مفيش ليدز على المشروع ده</td></tr>`;
 
   const html = `
   <div class="page">
     <div class="page-head">
-      <div><h1>القطع</h1><p>مشروع مطروح — ${num(plots.length)} قطعة على النيو كورنيش</p></div>
+      <div>
+        <a class="crumb" href="#/projects">المشاريع</a>
+        <h1>${esc(projName(proj))}</h1>
+        <p>${esc(proj.city||'')}${proj.area_label ? ' · ' + esc(proj.area_label) : ''}${proj.description ? ' · ' + esc(proj.description) : ''}</p>
+      </div>
+      <div class="head-actions"><a class="btn btn-sm btn-ghost" href="#/leads">كل الليدز</a></div>
     </div>
-    <div class="kpis" style="margin-bottom:14px">
-      <div class="kpi"><div class="k-label">متاحة</div><div class="k-value">${counts.available}</div></div>
-      <div class="kpi"><div class="k-label">محجوزة</div><div class="k-value">${counts.reserved}</div></div>
-      <div class="kpi"><div class="k-label">مبيعة</div><div class="k-value">${counts.sold}</div></div>
-      <div class="kpi gold"><div class="k-label">إجمالي قيمة البلوك</div><div class="k-value" style="font-size:17px">${money(plots.reduce((s,p)=>s+Number(p.price_egp),0))}</div></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.plots}</span><span class="k-label">الوحدات</span></div><div class="k-value">${num(plots.length)}</div><div class="k-foot">${num(counts.available)} متاحة</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">مبيعة</span></div><div class="k-value">${num(counts.sold)}</div><div class="k-foot">${num(counts.reserved)} محجوزة</div></div>
+      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">الليدز</span></div><div class="k-value">${num(mine.length)}</div><div class="k-foot">على المشروع ده</div></div>
+      <div class="kpi gold"><div class="k-top"><span class="k-ic">${IC.money}</span><span class="k-label">قيمة الوحدات</span></div><div class="k-value" style="font-size:19px">${money(plots.reduce((s2,p)=>s2+Number(p.price_egp),0))}</div><div class="k-foot">إجمالي</div></div>
     </div>
-    <div class="plots">${cards}</div>
-    ${staff?'':`<p class="demo-note" style="padding:0 4px">تغيير حالة القطع متاح لمدير المبيعات والمالك فقط.</p>`}
+
+    <div class="section">
+      <div class="card-head"><h2>الوحدات</h2><span class="muted-sm">${num(plots.length)} وحدة</span></div>
+      <div class="plots">${unitCards}</div>
+    </div>
+
+    <div class="section">
+      <div class="card">
+        <div class="card-head"><h2>ليدز المشروع</h2><a class="link-more" href="#/leads">كل الليدز</a></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>الاسم</th><th>المرحلة</th><th>المندوب</th><th>متابعة</th></tr></thead>
+          <tbody>${leadRows}</tbody>
+        </table></div>
+      </div>
+    </div>
   </div>`;
-  app().innerHTML = shell(html, 'plots');
+  app().innerHTML = shell(html, 'projects');
 }
+const viewPlots = viewProjects;
 
 /* ---------------- TEAM ---------------- */
 async function viewTeam(){
@@ -136,7 +226,8 @@ async function viewMoney(){
 /* ---------------- NEW LEAD MODAL ---------------- */
 async function openLeadModal(){
   const profiles = isStaff() ? await fetchProfiles() : [];
-  const plots = await q(sb.from('plots').select('id,code,status').order('code'), 'plots');
+  const projects = await fetchProjects();
+  const plots = await q(sb.from('plots').select('id,code,status,project_id').order('code'), 'plots');
   const back = document.createElement('div');
   back.className = 'modal-back';
   back.innerHTML = `
@@ -152,9 +243,12 @@ async function openLeadModal(){
           <div class="field"><label>المصدر</label><select class="input" id="nl-source">${SOURCES.map(s=>`<option>${s}</option>`).join('')}</select></div>
           <div class="field"><label>المرحلة</label><select class="input" id="nl-stage">${STAGES.map(s=>`<option value="${s.k}">${s.ar}</option>`).join('')}</select></div>
         </div>
+        <div class="field"><label>المشروع *</label><select class="input" id="nl-project" onchange="CRM.filterModalPlots()">
+          ${projects.map(p=>`<option value="${p.id}" ${String(p.id)===String(projects[0].id)?'selected':''}>${esc(projName(p))}</option>`).join('')}
+        </select></div>
         <div class="form-row">
           ${isStaff()?`<div class="field"><label>مسند إلى</label><select class="input" id="nl-assign"><option value="">— أنا —</option>${profiles.filter(p=>p.role==='sales').map(p=>`<option value="${p.id}">${esc(p.full_name)}</option>`).join('')}</select></div>`:''}
-          <div class="field"><label>القطعة</label><select class="input" id="nl-plot"><option value="">—</option>${plots.map(p=>`<option value="${p.id}">${esc(p.code)} — ${PLOT_STATUS[p.status].ar}</option>`).join('')}</select></div>
+          <div class="field"><label>الوحدة</label><select class="input" id="nl-plot"><option value="">—</option>${plots.map(p=>`<option value="${p.id}" data-proj="${p.project_id||''}">${esc(p.code)} — ${PLOT_STATUS[p.status].ar}</option>`).join('')}</select></div>
         </div>
         <div class="field"><label>ميعاد المتابعة</label><input class="input" id="nl-follow" type="date" value="${todayISO()}"></div>
         <div class="field"><label>ملاحظات</label><textarea class="input" id="nl-notes" placeholder="العميل بيسأل عن…"></textarea></div>
@@ -233,6 +327,18 @@ Object.assign(window.CRM, {
       showLinkModal('لينك دخول ' + esc(name||email), data.link, 'ابعت اللينك ده للمستخدم. أول ما يفتحه هيختار باسورد جديد.');
     }catch(e){ toast(e.message||'حصل خطأ', true); }
   },
+  filterModalPlots(){
+    const sel = $('#nl-project'); const plot = $('#nl-plot');
+    if(!sel || !plot) return;
+    const pid = sel.value;
+    [...plot.options].forEach(o=>{
+      if(!o.value) return;
+      const match = String(o.dataset.proj||'') === String(pid);
+      o.hidden = !match; o.disabled = !match;
+    });
+    const first = [...plot.options].find(o=>o.value && !o.disabled);
+    plot.value = first ? first.value : '';
+  },
   async createLead(){
     const name = ($('#nl-name').value||'').trim();
     const phone = ($('#nl-phone').value||'').trim();
@@ -243,6 +349,7 @@ Object.assign(window.CRM, {
       source: $('#nl-source').value,
       stage: $('#nl-stage').value,
       assigned_to: assignEl && assignEl.value ? assignEl.value : state.me.id,
+      project_id: ($('#nl-project') && $('#nl-project').value) || null,
       plot_id: $('#nl-plot').value || null,
       next_follow_up: $('#nl-follow').value || null,
       notes: ($('#nl-notes').value||'').trim() || null,
