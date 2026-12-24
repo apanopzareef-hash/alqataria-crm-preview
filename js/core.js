@@ -96,12 +96,89 @@ async function signIn(email, password){
   location.hash = '#/';
   render();
   subscribeRealtime();
+  idleStart();
 }
 async function signOut(){
+  idleStop();
+  try{ localStorage.removeItem(IDLE_KEY); }catch(e){}
   await sb.auth.signOut();
   state.me = null;
   location.hash = '#/';
   render();
+}
+
+
+/* ---------- idle session lock (in-app, free plan) ----------
+   30 دقيقة خمول = خروج حقيقي (signOut بيبطّل الريفريش توكن على السيرفر).
+   معايرة: ?idle=1 لجعل الحد دقيقة واحدة أثناء الاختبار. */
+const IDLE_LIMIT_MIN = Math.max(1, Number(new URLSearchParams(location.search).get('idle')) || 30);
+const IDLE_WARN_MIN  = Math.max(0.5, IDLE_LIMIT_MIN - (IDLE_LIMIT_MIN >= 5 ? 5 : IDLE_LIMIT_MIN / 2));
+const IDLE_KEY = 'crm.lastActivity';
+const IDLE_TICK = 5000;
+let idleTick = null, idleWarned = false, lastBeat = 0;
+
+function idleMark(force){
+  if(!state.me) return;
+  const now = Date.now();
+  if(!force && now - lastBeat < 3000) return;
+  lastBeat = now;
+  try{ localStorage.setItem(IDLE_KEY, String(now)); }catch(e){}
+  if(idleWarned) idleHideWarn();
+}
+function idleLast(){
+  try{ return Number(localStorage.getItem(IDLE_KEY)) || Date.now(); }catch(e){ return Date.now(); }
+}
+function idleCheck(){
+  if(!state.me){ idleStop(); return; }
+  const idleMs = Date.now() - idleLast();
+  const limitMs = IDLE_LIMIT_MIN * 60000;
+  const warnMs = IDLE_WARN_MIN * 60000;
+  if(idleMs >= limitMs){ idleLock(); return; }
+  if(idleMs >= warnMs) idleShowWarn(Math.max(0, Math.ceil((limitMs - idleMs)/1000)));
+  else if(idleWarned) idleHideWarn();
+}
+function idleShowWarn(secs){
+  idleWarned = true;
+  let el = document.getElementById('idle-warn');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'idle-warn';
+    el.className = 'idle-warn';
+    document.body.appendChild(el);
+  }
+  const modalOpen = !!document.querySelector('.modal, .sheet, [role="dialog"], .modal-card');
+  const mm = String(Math.floor(secs/60)), ss = String(secs%60).padStart(2,'0');
+  el.innerHTML = `<div class="idle-warn-txt">
+      <b>الجلسة هتقفل بعد ${mm}:${ss}</b>
+      <span>${modalOpen ? 'فيه فورم مفتوح لسه متحفظش — احفظه دلوقتي أو اضغط «أنا موجود».' : 'لو مش شغال، سجّل خروج تلقائي.'}</span>
+    </div>
+    <button class="btn btn-sm" onclick="CRM.idleStay()">أنا موجود</button>`;
+}
+function idleHideWarn(){
+  idleWarned = false;
+  const el = document.getElementById('idle-warn');
+  if(el) el.remove();
+}
+async function idleLock(){
+  idleStop(); idleHideWarn();
+  try{ sessionStorage.setItem('crm.logoutReason','idle'); }catch(e){}
+  try{ await sb.auth.signOut(); }catch(e){}
+  state.me = null;
+  location.hash = '#/';
+  render();
+}
+function idleStart(){
+  if(idleTick) return;
+  idleMark(true);
+  const evs = ['mousemove','mousedown','keydown','touchstart','scroll','wheel','focus'];
+  evs.forEach(e => window.addEventListener(e, () => idleMark(false), { passive:true }));
+  window.addEventListener('storage', (ev) => { if(ev.key === IDLE_KEY) idleCheck(); });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) idleCheck(); });
+  idleTick = setInterval(idleCheck, IDLE_TICK);
+}
+function idleStop(){
+  if(idleTick){ clearInterval(idleTick); idleTick = null; }
+  idleHideWarn();
 }
 
 /* ---------- shell ---------- */
@@ -117,6 +194,7 @@ function navItems(){
   if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
   if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.reports, href:'#/audit' });
+  items.push({ id:'security', ar:'الأمان', ic:IC.lock || IC.home, href:'#/security' });
   if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
 }
@@ -178,6 +256,7 @@ function route(){
 async function render(){
   if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); return; }
   if(!state.me){ app().innerHTML = loginHtml(); return; }
+  if(await mfaGate()){ app().innerHTML = mfaScreen(); return; }
   route();
   try{
     if(state.view === 'home')       await viewHome();
@@ -190,6 +269,7 @@ async function render(){
     else if(state.view === 'team')  await viewTeam();
     else if(state.view === 'money') await viewMoney();
     else if(state.view === 'audit') await viewAudit();
+    else if(state.view === 'security') await viewSecurity();
     else await viewHome();
     translateDom(app());
     return;
@@ -202,7 +282,13 @@ async function render(){
 const DEMO_MODE = (typeof window !== "undefined" && window.DEMO_MODE !== undefined) ? !!window.DEMO_MODE : true;
 
 function loginHtml(){
+  let why = '';
+  try{
+    const r = sessionStorage.getItem('crm.logoutReason');
+    if(r === 'idle'){ why = `<div class="login-note">قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.</div>`; sessionStorage.removeItem('crm.logoutReason'); }
+  }catch(e){}
   return `
+  ${why}
   <div class="login-wrap">
     <div class="login-art">
       <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
@@ -290,7 +376,7 @@ function langSwitch(){
   </div>`;
 }
 
-window.CRM = { signOut, render,
+window.CRM = { signOut, render, mfaVerifyLogin, mfaStart, mfaConfirm, mfaCancel, mfaRemove, idleStay: () => { idleMark(true); idleHideWarn(); }, idleLeft: () => Math.round((IDLE_LIMIT_MIN*60000 - (Date.now()-idleLast()))/1000),
   openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
   toggleTheme(){ toggleTheme(); render(); },
