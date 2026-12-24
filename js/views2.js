@@ -169,7 +169,10 @@ async function viewTeam(){
       <td class="num" data-th="ليدز">${mine.length}</td>
       <td class="num" data-th="متابعة اليوم">${mine.filter(l=>l.next_follow_up===todayISO()).length}</td>
       <td data-th="نشط">${activeCell}</td>
-      <td data-th="رابط الدخول">${canEdit ? `<button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>` : '—'}</td>
+      <td data-th="رابط الدخول">${canEdit ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-ghost" onclick="CRM.resetLink('${esc(p.email||'')}', '${esc(p.full_name||'')}')">لينك دخول</button>
+        <button class="btn btn-sm btn-ghost" onclick="CRM.resetPasswordByEmail('${esc(p.id)}','${esc(p.email||'')}','${esc(p.full_name||'')}')">إيميل إعادة تعيين</button>
+      </div>` : '—'}</td>
     </tr>`;
   }).join('');
 
@@ -183,7 +186,7 @@ async function viewTeam(){
       <thead><tr><th>الاسم</th><th>الدور</th><th>ليدز</th><th>متابعة اليوم</th><th>نشط</th><th>رابط الدخول</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div></div>
-    ${canEdit?'<p class="demo-note" style="padding:0 4px">«أضف مستخدم» بيعمل لينك دعوة جاهز تبعته للمندوب على واتساب، وهو يختار باسورده بنفسه. و«لينك دخول» بيعمل لينك جديد لأي حد نسى باسورده. مفيش إيميلات بتتبعت من النظام.</p>':'<p class="demo-note" style="padding:0 4px">تعديل الأدوار متاح للأدمن والمالك فقط.</p>'}
+    ${canEdit?'<p class="demo-note" style="padding:0 4px">«أضف مستخدم» بيعمل لينك دعوة جاهز تبعته للمندوب على واتساب، وهو يختار باسورده بنفسه. و«لينك دخول» بيعمل لينك جديد لأي حد نسى باسورده. و«إيميل إعادة تعيين» بيبعت إيميل من Supabase للمستخدم نفسه — الباسورد مش بيتعرض ولا بيتغير غير لما هو يكتبه.</p>':'<p class="demo-note" style="padding:0 4px">تعديل الأدوار متاح للأدمن والمالك فقط.</p>'}
   </div>`;
   app().innerHTML = shell(html, 'team');
 }
@@ -330,6 +333,20 @@ Object.assign(window.CRM, {
       if(!data || data.error) throw new Error(data?.error || 'فشل إنشاء اللينك');
       showLinkModal('لينك دخول ' + esc(name||email), data.link, 'ابعت اللينك ده للمستخدم. أول ما يفتحه هيختار باسورد جديد.');
     }catch(e){ toast(e.message||'حصل خطأ', true); }
+  },
+  async resetPasswordByEmail(userId, email, name){
+    if(!email){ toast('المستخدم ده مش عليه إيميل', true); return; }
+    const ok = confirm('هنبعت إيميل إعادة تعيين كلمة المرور لـ ' + (name||email) + '. الباسورد نفسه مش هيتغير ولا هيتعرض لحد. نكمل؟');
+    if(!ok) return;
+    try{
+      const redirectTo = location.origin + location.pathname + '?v=' + Date.now();
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+      if(error) throw error;
+      try{ await sb.rpc('log_event', { p_action:'password_reset_email', p_target_table:'profiles', p_target_id:String(userId||''), p_details:{ email } }); }catch(e){}
+      toast('إيميل إعادة التعيين اتبعت لـ ' + email);
+    }catch(e){
+      toast('مش قادر أبعت الإيميل: ' + (e.message||''), true);
+    }
   },
   filterModalPlots(){
     const sel = $('#nl-project'); const plot = $('#nl-plot');
