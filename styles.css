@@ -162,7 +162,7 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
   transition:transform .06s ease, background-color .15s, box-shadow .15s, border-color .15s;
   box-shadow:var(--shadow-1);
 }
-[data-theme="dark"] .btn{color:#062018}
+[data-theme="dark"] .btn{color:#191512}
 .btn:hover{background:var(--brand-strong)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.55; cursor:default; transform:none}
@@ -286,7 +286,9 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
 .kpi .k-foot{font-size:11.5px; color:var(--muted); margin-top:3px}
 .kpi.gold{background:linear-gradient(165deg, var(--accent-soft), var(--surface) 70%); border-color:color-mix(in srgb, var(--accent) 30%, var(--border))}
 .kpi.brand{background:linear-gradient(160deg, var(--brand), var(--brand-strong)); border-color:transparent; color:var(--on-brand)}
-[data-theme="dark"] .kpi.brand{color:#04211A}
+[data-theme="dark"] .kpi.brand{color:#191512}
+.kpi.brand .k-label,.kpi.brand .k-value,.kpi.brand .k-foot{color:inherit}
+[data-theme="dark"] .kpi.brand .k-label,[data-theme="dark"] .kpi.brand .k-foot{color:color-mix(in srgb, #191512 72%, transparent)}
 .kpi.brand .k-label,.kpi.brand .k-foot{color:color-mix(in srgb, var(--on-brand) 74%, transparent)}
 [data-theme="dark"] .kpi.brand .k-label,[data-theme="dark"] .kpi.brand .k-foot{color:color-mix(in srgb, var(--on-brand) 70%, transparent)}
 
@@ -634,6 +636,7 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
 
 @media(max-width:959px){
   .btn{min-height:44px; padding-block:10px}
+  .head-actions .btn, .btn.primary{min-height:44px}
   .btn-sm{min-height:40px}
   .btn-export{min-height:42px; padding:8px 13px}
   .fchip{min-height:40px; padding:0 14px; display:inline-flex; align-items:center}
