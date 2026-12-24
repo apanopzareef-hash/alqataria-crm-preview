@@ -6,13 +6,13 @@ const sb = supabase.createClient(window.CRM_CONFIG.url, window.CRM_CONFIG.anonKe
 
 const STAGES = [
   { k:'new',         ar:'جديد',        c:'#6B7A88', bg:'#EEF1F3' },
-  { k:'contacted',   ar:'تم التواصل',  c:'#2D6CDF', bg:'#E8F0FE' },
-  { k:'qualified',   ar:'مؤهل',        c:'#7A5AF8', bg:'#EFEBFE' },
-  { k:'visit',       ar:'زيارة موقع',  c:'#B45309', bg:'#FEF3E2' },
-  { k:'negotiation', ar:'تفاوض',       c:'#C2410C', bg:'#FDECE4' },
+  { k:'contacted',   ar:'تم التواصل',  c:'#3E6EA8', bg:'#E8F0FE' },
+  { k:'qualified',   ar:'مؤهل',        c:'#6D5BD0', bg:'#EFEBFE' },
+  { k:'visit',       ar:'زيارة موقع',  c:'#A9761C', bg:'#FEF3E2' },
+  { k:'negotiation', ar:'تفاوض',       c:'#A8552A', bg:'#FDECE4' },
   { k:'reserved',    ar:'محجوز',       c:'#0F766E', bg:'#E3F5F2' },
   { k:'won',         ar:'تم البيع',    c:'#15803D', bg:'#E6F5EA' },
-  { k:'lost',        ar:'خسرناه',      c:'#B91C1C', bg:'#FDECEC' }
+  { k:'lost',        ar:'خسرناه',      c:'#B23B3B', bg:'#FDECEC' }
 ];
 const ROLES = { sales:'مندوب مبيعات', manager:'مدير مبيعات', admin:'أدمن', owner:'مالك' };
 const PLOT_STATUS = { available:{ar:'متاحة', c:'#15803D', bg:'#E6F5EA'}, reserved:{ar:'محجوزة', c:'#0F766E', bg:'#E3F5F2'}, sold:{ar:'مبيعة', c:'#5C6B69', bg:'#EEF1F3'} };
@@ -68,6 +68,18 @@ const IC = {
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
 };
+
+Object.assign(IC, {
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 17.4V19"/><circle cx="9.5" cy="8" r="3.2"/><path d="M21 19v-1.6a3.4 3.4 0 0 0-2.6-3.3M15.5 5.2a3.2 3.2 0 0 1 0 5.6"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6.2 6.2l2.1 2.1M15.7 15.7l2.1 2.1M17.8 6.2l-2.1 2.1M8.3 15.7l-2.1 2.1"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.5 2.5 4.7-4.9"/></svg>'
+});
+function todayLabel(){
+  const d = new Date();
+  try{ return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', {weekday:'long', day:'numeric', month:'long'}).format(d); }
+  catch(e){ return ''; }
+}
 
 /* ---------- auth ---------- */
 async function loadMe(){
