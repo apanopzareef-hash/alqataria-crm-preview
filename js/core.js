@@ -298,13 +298,14 @@ function loginHtml(){
           <div class="brand-name">القطرية للتطوير العقاري</div>
         </div>
       </div>
-      <div class="art-copy">
-        <h1>نظام إدارة المبيعات<br>والليدز</h1>
-        <p>الليدز، مراحل البيع، القطع، والمتابعات — كلها في مكان واحد، وكل مندوب بيشوف شغله هو بس.</p>
+      <div class="art-copy hero">
+        <div class="hero-eyebrow">AL QATARIA DEVELOPMENT</div>
+        <h1 class="hero-title">Every plot. Every lead.<br>One clear line.</h1>
+        <p class="hero-sub">A quiet, precise workspace for the Matrouh land sales team — from the first call to the signed contract.</p>
         <div class="art-facts">
-          <div class="art-fact"><b>10</b><span>قطع — مطروح</span></div>
-          <div class="art-fact"><b><span dir="ltr">411 م²</span></b><span>مساحة القطعة</span></div>
-          <div class="art-fact"><b>7</b><span>مندوبين</span></div>
+          <div class="art-fact"><b>10</b><span>Plots · Matrouh</span></div>
+          <div class="art-fact"><b>411</b><span>Feddan</span></div>
+          <div class="art-fact"><b>7</b><span>Sales reps</span></div>
         </div>
       </div>
       <div style="font-size:11.5px;color:#B7A395">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
