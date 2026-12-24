@@ -378,10 +378,10 @@ Object.assign(window.CRM, {
     render();
   },
   search(v){ state.q = v; const box = $('#leads-list'); if(box) box.innerHTML = leadsListHtml(state._leads || []); },
-  async setStage(id, stage){ await patchLead(id, { stage }); toast('تم تحديث المرحلة'); render(); },
-  async setFollowUp(id, date){ await patchLead(id, { next_follow_up: date || null }); toast('تم تحديث المتابعة'); },
-  async assign(id, userId){ await patchLead(id, { assigned_to: userId || null }); toast('تم إسناد الليد'); render(); },
-  async saveNotes(id){ const v = $('#lead-notes').value; await patchLead(id, { notes: v }); toast('تم حفظ الملاحظات'); },
+  async setStage(id, stage){ const ok = await patchLead(id, { stage }); if(ok === false) return; toast('تم تحديث المرحلة'); render(); },
+  async setFollowUp(id, date){ const ok = await patchLead(id, { next_follow_up: date || null }); if(ok === false) return; toast('تم تحديث المتابعة'); },
+  async assign(id, userId){ const ok = await patchLead(id, { assigned_to: userId || null }); if(ok === false) return; toast('تم إسناد الليد'); render(); },
+  async saveNotes(id){ const v = $('#lead-notes').value; const ok = await patchLead(id, { notes: v }); if(ok === false) return; toast('تم حفظ الملاحظات'); },
   focusNote(){ const el = $('#quick-note'); if(el) el.focus(); },
   async logAct(id, kind){
     const label = { call:'مكالمة', whatsapp:'رسالة واتساب', meeting:'مقابلة' }[kind];
