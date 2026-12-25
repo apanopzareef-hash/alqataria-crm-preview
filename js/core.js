@@ -285,8 +285,10 @@ function openMore(){
   const r = btn.getBoundingClientRect();
   const left = (r.left + r.width / 2) < (window.innerWidth / 2);
   st.dataset.anchor = left ? 'l' : 'r';
-  st.style.left  = left ? Math.max(14, Math.round(r.left)) + 'px' : 'auto';
-  st.style.right = left ? 'auto' : Math.max(14, Math.round(window.innerWidth - r.right)) + 'px';
+  /* centre the 56px icon on the button it comes out of */
+  const cx = r.left + r.width / 2;
+  st.style.left  = left ? Math.max(12, Math.round(cx - 28)) + 'px' : 'auto';
+  st.style.right = left ? 'auto' : Math.max(12, Math.round(window.innerWidth - cx - 28)) + 'px';
   st.style.bottom = Math.round(window.innerHeight - r.top + 14) + 'px';
   st.setAttribute('aria-hidden', 'false');
   btn.setAttribute('aria-expanded', 'true');
