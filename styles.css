@@ -957,24 +957,22 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
 @media(min-width:960px){
   .login-art{
     background:
-      /* vignette: keeps the hairlines from cutting across the logo and the footer note */
-      linear-gradient(180deg, rgba(20,15,12,.62) 0%, rgba(20,15,12,0) 24%, rgba(20,15,12,0) 68%, rgba(20,15,12,.58) 100%),
-      /* fine copper hairlines */
-      repeating-linear-gradient(118deg, rgba(242,195,155,.075) 0 1px, transparent 1px 30px),
-      /* the warm wash that sits behind the hero phrase */
-      radial-gradient(780px 540px at 32% 47%, rgba(216,140,86,.24), transparent 66%),
-      radial-gradient(900px 460px at 88% -12%, rgba(226,160,110,.30), transparent 62%),
+      linear-gradient(180deg, rgba(20,15,12,.60) 0%, rgba(20,15,12,0) 22%, rgba(20,15,12,0) 70%, rgba(20,15,12,.56) 100%),
+      repeating-linear-gradient(118deg, rgba(242,195,155,.085) 0 1px, transparent 1px 29px),
+      radial-gradient(820px 560px at 62% 46%, rgba(219,143,88,.30), transparent 68%),
+      radial-gradient(620px 420px at 14% 82%, rgba(176,102,50,.30), transparent 70%),
+      radial-gradient(900px 460px at 88% -12%, rgba(226,160,110,.34), transparent 62%),
       radial-gradient(720px 420px at -8% 108%, rgba(168,94,43,.55), transparent 62%),
       linear-gradient(158deg,#171210 0%,#211813 52%,#2B1F17 100%);
   }
 }
-/* same texture, tuned for the dark theme so the panel does not go flat there */
 [data-theme="dark"] .login-art{
   background:
-    linear-gradient(180deg, rgba(12,9,7,.66) 0%, rgba(12,9,7,0) 24%, rgba(12,9,7,0) 68%, rgba(12,9,7,.62) 100%),
-    repeating-linear-gradient(118deg, rgba(242,195,155,.085) 0 1px, transparent 1px 30px),
-    radial-gradient(780px 540px at 32% 47%, rgba(196,120,68,.26), transparent 66%),
-    radial-gradient(900px 460px at 88% -12%, rgba(214,144,94,.26), transparent 62%),
+    linear-gradient(180deg, rgba(12,9,7,.64) 0%, rgba(12,9,7,0) 22%, rgba(12,9,7,0) 70%, rgba(12,9,7,.60) 100%),
+    repeating-linear-gradient(118deg, rgba(242,195,155,.09) 0 1px, transparent 1px 29px),
+    radial-gradient(820px 560px at 62% 46%, rgba(198,122,70,.30), transparent 68%),
+    radial-gradient(620px 420px at 14% 82%, rgba(158,88,42,.28), transparent 70%),
+    radial-gradient(900px 460px at 88% -12%, rgba(214,144,94,.28), transparent 62%),
     radial-gradient(720px 420px at -8% 108%, rgba(146,78,34,.52), transparent 62%),
     linear-gradient(158deg,#120E0C 0%,#1A130F 52%,#221810 100%);
 }
