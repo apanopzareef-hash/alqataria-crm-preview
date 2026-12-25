@@ -223,9 +223,15 @@ function shell(inner, active){
   const primary = items.filter(i=>i.primary);
   const overflow = items.filter(i=>!i.primary);
   const inMore = overflow.some(i=>i.id === active);
-  const bottomHtml = primary.map(i=>`<button class="slot ${active===i.id?'active':''}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="slot-lbl">${i.ar}</span></button>`).join('');
-  const moreBtnHtml = `<button class="slot more ${inMore?'active':''}" id="more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="more-stack" onclick="CRM.toggleMore()"><span class="ic">${IC.grid}</span><span class="slot-lbl">المزيد</span></button>`;
-  const flyHtml = overflow.map((i,idx)=>`<button class="fly ${active===i.id?'on':''}" style="--i:${idx}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="lbl">${i.ar}</span></button>`).join('');
+  /* one overflow item is not a menu: it takes the fourth slot itself and there is
+     no «المزيد» at all (the sales rep's bar). Two or more and the button is back. */
+  const promote = overflow.length <= 1;
+  const barItems = promote ? primary.concat(overflow) : primary;
+  const slotHtml = i=>`<button class="slot ${active===i.id?'active':''}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="slot-lbl">${i.ar}</span></button>`;
+  const bottomHtml = barItems.map(slotHtml).join('');
+  const moreBtnHtml = promote ? '' : `<button class="slot more ${inMore?'active':''}" id="more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="more-stack" onclick="CRM.toggleMore()"><span class="ic">${IC.grid}</span><span class="slot-lbl">المزيد</span></button>`;
+  const flyHtml = promote ? '' : overflow.map((i,idx)=>`<button class="fly ${active===i.id?'on':''}" style="--i:${idx}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="lbl">${i.ar}</span></button>`).join('');
+  const slotsN = barItems.length + (promote ? 0 : 1);
   return `
   <div class="drawer-bg" id="drawer-bg" onclick="CRM.closeDrawer()"></div>
   <div class="shell">
@@ -263,10 +269,10 @@ function shell(inner, active){
         <button class="avatar" onclick="CRM.signOut()" title="${t('تسجيل الخروج')}">${esc(initials(me.full_name))}</button>
       </div>
       ${inner}
-      <div class="moreveil" id="more-veil" onclick="CRM.closeMore()"></div>
-      <div class="morestack" id="more-stack" aria-hidden="true">${flyHtml}</div>
+      ${promote ? '' : `<div class="moreveil" id="more-veil" onclick="CRM.closeMore()"></div>
+      <div class="morestack" id="more-stack" aria-hidden="true">${flyHtml}</div>`}
       <nav class="bottomnav" id="bottomnav" aria-label="${t('القائمة')}">
-        <div class="slots">${bottomHtml}${moreBtnHtml}</div>
+        <div class="slots" style="--slots:${slotsN}">${bottomHtml}${moreBtnHtml}</div>
       </nav>
     </div>
   </div>`;
