@@ -456,14 +456,15 @@ function heroHtml(){
           <div class="poster-txt">
             <span class="pl pl-a">${ar ? 'حوّل كل' : 'Turn every'}</span>
             <span class="pl pl-b"><span class="bar">${ar ? 'فرصة' : 'opportunity'}</span></span>
-            <span class="pl pl-c">${ar ? '<em>لنجاح.</em>' : 'into <em>success.</em>'}</span>
-            <svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+            <span class="pl pl-c">${ar ? '<em>لنجاح.</em>' : 'into <em>success.</em>'}
+              <svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
               <defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#E9A56E" stop-opacity="0"/><stop offset=".25" stop-color="#E9A56E"/>
                 <stop offset=".8" stop-color="#C8813F"/><stop offset="1" stop-color="#C8813F" stop-opacity=".2"/>
               </linearGradient></defs>
               <path d="M6 21C70 7 168 2 294 13" stroke="url(#swg)" stroke-width="3.4" stroke-linecap="round"/>
-            </svg>
+              </svg>
+            </span>
           </div>
           <div class="poster-door">${doorSvg()}</div>
         </div>
