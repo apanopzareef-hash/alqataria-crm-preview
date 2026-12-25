@@ -1243,37 +1243,40 @@ html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFD
 .seg{border-color:var(--glass-line)}
 .seg button.on{color:var(--brand)}
 
-/* ---- the login panel: the city at dusk behind the poster ---- */
+/* ---- the login panel: the city at dusk, skyline sitting on the horizon ---- */
 .login-art{
   background:
-    linear-gradient(180deg, rgba(4,7,13,.80) 0%, rgba(4,7,13,.26) 26%, rgba(4,7,13,.58) 68%, rgba(4,7,13,.94) 100%),
-    radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.16), transparent 64%),
-    url(assets/city-dusk.svg) center 42%/cover no-repeat,
-    linear-gradient(158deg,#070B14 0%,#0B1424 55%,#101B2E 100%);
+    linear-gradient(180deg, rgba(4,7,13,.74) 0%, rgba(4,7,13,.20) 24%, rgba(4,7,13,.40) 56%, rgba(4,7,13,.86) 88%, rgba(4,7,13,.95) 100%),
+    radial-gradient(560px 340px at 50% 78%, rgba(212,175,55,.16), transparent 68%),
+    url(assets/city-dusk.svg) center bottom/112% auto no-repeat,
+    linear-gradient(180deg,#070B14 0%,#0A1220 52%,#101B2E 100%);
   color:#F3F6FB;
 }
 [data-theme="dark"] .login-art{
   background:
-    linear-gradient(180deg, rgba(3,6,11,.84) 0%, rgba(3,6,11,.30) 26%, rgba(3,6,11,.62) 68%, rgba(3,6,11,.95) 100%),
-    radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.14), transparent 64%),
-    url(assets/city-dusk.svg) center 42%/cover no-repeat,
-    linear-gradient(158deg,#05090F 0%,#080F1B 55%,#0C1424 100%);
+    linear-gradient(180deg, rgba(3,6,11,.78) 0%, rgba(3,6,11,.24) 24%, rgba(3,6,11,.44) 56%, rgba(3,6,11,.88) 88%, rgba(3,6,11,.96) 100%),
+    radial-gradient(560px 340px at 50% 78%, rgba(212,175,55,.14), transparent 68%),
+    url(assets/city-dusk.svg) center bottom/112% auto no-repeat,
+    linear-gradient(180deg,#05090F 0%,#080F1B 52%,#0C1424 100%);
 }
 @media(min-width:960px){
   .login-art{
     background:
-      linear-gradient(180deg, rgba(4,7,13,.80) 0%, rgba(4,7,13,.26) 26%, rgba(4,7,13,.58) 68%, rgba(4,7,13,.94) 100%),
-      radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.16), transparent 64%),
-      url(assets/city-dusk.svg) center 42%/cover no-repeat,
-      linear-gradient(158deg,#070B14 0%,#0B1424 55%,#101B2E 100%);
+      linear-gradient(180deg, rgba(4,7,13,.72) 0%, rgba(4,7,13,.18) 22%, rgba(4,7,13,.38) 54%, rgba(4,7,13,.84) 86%, rgba(4,7,13,.94) 100%),
+      radial-gradient(620px 380px at 50% 76%, rgba(212,175,55,.17), transparent 68%),
+      url(assets/city-dusk.svg) center bottom/104% auto no-repeat,
+      linear-gradient(180deg,#070B14 0%,#0A1220 52%,#101B2E 100%);
   }
   [data-theme="dark"] .login-art{
     background:
-      linear-gradient(180deg, rgba(3,6,11,.84) 0%, rgba(3,6,11,.30) 26%, rgba(3,6,11,.62) 68%, rgba(3,6,11,.95) 100%),
-      radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.14), transparent 64%),
-      url(assets/city-dusk.svg) center 42%/cover no-repeat,
-      linear-gradient(158deg,#05090F 0%,#080F1B 55%,#0C1424 100%);
+      linear-gradient(180deg, rgba(3,6,11,.76) 0%, rgba(3,6,11,.22) 22%, rgba(3,6,11,.42) 54%, rgba(3,6,11,.86) 86%, rgba(3,6,11,.95) 100%),
+      radial-gradient(620px 380px at 50% 76%, rgba(212,175,55,.15), transparent 68%),
+      url(assets/city-dusk.svg) center bottom/104% auto no-repeat,
+      linear-gradient(180deg,#05090F 0%,#080F1B 52%,#0C1424 100%);
   }
+  /* the poster keeps the room: a slightly smaller door, a little more type */
+  .poster-door{width:clamp(124px,17vw,206px)}
+  .hero.poster{max-width:600px}
 }
 .login-art .brand-name, .login-art h1{color:#FBF7EF}
 .login-tools .switch, .login-tools .switch-group .switch{
