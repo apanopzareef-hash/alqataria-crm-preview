@@ -1441,3 +1441,14 @@ html:not([data-theme="dark"]) .auth::before{opacity:.55}
   .auth-col{max-width:420px; gap:20px}
   .auth-door{width:240px}
 }
+
+/* auth secondary button: explicit ink, it must read as an outline in both themes */
+html[data-skin="gold"] .auth .auth-secondary{
+  color:#F1E6CE; background:transparent; border:1px solid rgba(185,138,46,.44);
+  box-shadow:none;
+}
+html[data-skin="gold"] .auth .auth-secondary:hover{color:#F4D69A; border-color:rgba(212,175,55,.75)}
+html[data-skin="gold"]:not([data-theme="dark"]) .auth .auth-secondary{
+  color:#3A2A0A; background:rgba(255,255,255,.55); border-color:rgba(184,134,47,.42);
+}
+html[data-skin="gold"] .auth .auth-primary{color:#241A06; background:linear-gradient(160deg,#F3DEB0 0%,#DEBB6E 52%,#C89C48 100%)}
