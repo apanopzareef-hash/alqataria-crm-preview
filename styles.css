@@ -1779,3 +1779,10 @@ html[data-skin="gold"] .auth .auth-primary{
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.001ms !important; transition-duration:.001ms !important }
 }
+
+/* v99 — the nav and the topbar are the only two glass surfaces on touch; their
+   children must not each get their own blur layer (that was 30+ extra layers) */
+@media (pointer: coarse){
+  .bottomnav, .topbar{ -webkit-backdrop-filter:blur(16px) saturate(140%) !important; backdrop-filter:blur(16px) saturate(140%) !important; }
+  .bottomnav *, .topbar *, .sidebar, .sidebar *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+}
