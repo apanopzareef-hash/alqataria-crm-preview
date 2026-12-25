@@ -994,7 +994,7 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
 .pl-c{position:relative; display:inline-block}
 .pl-c em{font-style:normal; color:#EDA96F}
 .swoosh{position:absolute; inset-inline-start:-4%; bottom:-.34em; width:104%; height:15px; overflow:visible; opacity:.95}
-.poster-door{flex:0 0 auto; width:clamp(104px,19vw,215px); position:relative; display:flex; align-items:center; justify-content:center}
+.poster-door{flex:0 0 auto; width:clamp(124px,23vw,262px); position:relative; display:flex; align-items:center; justify-content:center}
 .poster-door::before{content:""; position:absolute; inset:-14% -18% -10% -18%; border-radius:50%;
   background:radial-gradient(closest-side, rgba(226,160,110,.30), transparent 72%); pointer-events:none}
 .poster-door .door{width:100%; height:auto; display:block; position:relative;
@@ -1005,6 +1005,6 @@ html[dir="rtl"] .swoosh{transform:scaleX(-1)}
   .poster-grid{gap:10px}
   .pl{font-size:clamp(24px,6.6vw,34px)}
   html[lang="ar"] .pl{font-size:clamp(23px,6.2vw,32px)}
-  .poster-door{width:clamp(88px,27vw,126px)}
+  .poster-door{width:clamp(104px,32vw,150px)}
   .swoosh{height:12px}
 }
