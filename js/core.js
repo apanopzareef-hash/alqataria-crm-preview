@@ -632,64 +632,73 @@ function heroHtml(){
 
 
 function loginHtml(){
+  const ar = LANG === 'ar';
   let why = '';
   try{
     const r = sessionStorage.getItem('crm.logoutReason');
     if(r === 'idle'){ why = `<div class="login-note">قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.</div>`; }
   }catch(e){}
+  const phrase = ar
+    ? `<span class="ap-a">حوّل كل</span><span class="ap-b"><span class="bar">فرصة</span></span><span class="ap-c"><em>لنجاح.</em>${swooshSvg()}</span>`
+    : `<span class="ap-a">Turn every</span><span class="ap-b"><span class="bar">opportunity</span></span><span class="ap-c"><em>into success.</em>${swooshSvg()}</span>`;
   return `
-  <div class="login-wrap">
-    <div class="login-art">
-      <div class="login-tools">${themeSwitch()}${langSwitch()}</div>
-      <div class="brand-line">
-        <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
-        <div>
-          <div class="brand-name">القطرية للتطوير العقاري</div>
-        </div>
+  <div class="auth">
+    <div class="auth-tools">${themeSwitch()}${langSwitch()}</div>
+    <div class="auth-col">
+      <div class="auth-brand">
+        <img class="auth-logo" src="assets/logo-mark.svg" alt="Al Qataria">
+        <div class="auth-name">${ar ? 'القطرية للتطوير العقاري' : 'Al Qataria Development'}</div>
       </div>
-      ${heroHtml()}
-      <div style="font-size:11.5px;color:#93A0B4">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
-    </div>
-    <div class="login-panel">
-      <div class="login-card">
-        ${why}
-        <h2>تسجيل الدخول</h2>
-        <p class="lead">ادخل بإيميل الشركة والباسورد.</p>
+      <div class="auth-phrase">${phrase}</div>
+      ${why}
+      <div class="auth-actions">
+        <button class="btn auth-primary" type="button" onclick="CRM.authForm()">${ar ? 'تسجيل الدخول' : 'Sign in'}</button>
+        ${DEMO_MODE ? `<button class="btn auth-secondary" type="button" onclick="CRM.authQuick()">
+          <span class="auth-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8.5 6.5 12 3l3.5 3.5"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9A2.5 2.5 0 0 0 19 18.5V14"/></svg></span>
+          ${ar ? 'دخول سريع للعرض' : 'Quick demo access'}</button>` : ''}
+      </div>
+      <div class="auth-form hidden" id="auth-form">
         <div id="login-err"></div>
         <form id="login-form">
           <div class="field">
-            <label for="email">البريد الإلكتروني</label>
+            <label for="email">${ar ? 'البريد الإلكتروني' : 'Email'}</label>
             <input class="input" id="email" type="email" dir="ltr" autocomplete="username" placeholder="name@alqataria.dev" required>
           </div>
           <div class="field">
-            <label for="password">كلمة المرور</label>
+            <label for="password">${ar ? 'كلمة المرور' : 'Password'}</label>
             <input class="input" id="password" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••" required>
           </div>
-          <button class="btn btn-block" id="login-btn" type="submit">دخول</button>
+          <button class="btn btn-block" id="login-btn" type="submit">${ar ? 'دخول' : 'Sign in'}</button>
         </form>
         <div style="text-align:center;margin-top:10px">
-          <a href="#" onclick="CRM.toggleForgot(); return false" style="font-size:12.5px;color:var(--brand2);font-weight:600">نسيت كلمة المرور؟</a>
+          <a href="#" onclick="CRM.toggleForgot(); return false" style="font-size:12.5px;color:var(--brand2);font-weight:600">${ar ? 'نسيت كلمة المرور؟' : 'Forgot password?'}</a>
         </div>
         <div id="forgot-box" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
           <div class="field">
-            <label for="forgot-email">إيميلك عشان نبعتلك رابط الاستعادة</label>
+            <label for="forgot-email">${ar ? 'إيميلك عشان نبعتلك رابط الاستعادة' : 'Your email for the reset link'}</label>
             <input class="input" id="forgot-email" type="email" dir="ltr" placeholder="name@alqataria.dev">
           </div>
-          <button class="btn btn-ghost btn-block" id="forgot-btn" onclick="CRM.sendReset()">ابعت رابط الاستعادة</button>
+          <button class="btn btn-ghost btn-block" id="forgot-btn" onclick="CRM.sendReset()">${ar ? 'ابعت رابط الاستعادة' : 'Send reset link'}</button>
         </div>
-        ${DEMO_MODE ? `<div class="quick-logins">
-          <p>دخول سريع للعرض:</p>
-          <div class="quick-row">
-            <button class="chip-btn" onclick="CRM.quick('sales1@alqataria.dev','Sales#2027')">مندوب مبيعات</button>
-            <button class="chip-btn" onclick="CRM.quick('manager@alqataria.dev','Manager#2027')">مدير مبيعات</button>
-            <button class="chip-btn" onclick="CRM.quick('owner@alqataria.dev','Owner#2027')">المالك</button>
-            <button class="chip-btn" onclick="CRM.quick('admin@alqataria.dev','Admin#2027')">أدمن</button>
-          </div>
-        </div>
-        <p class="demo-note">نسخة تجريبية ببيانات وهمية — مبنية على قاعدة بيانات حقيقية بصلاحيات على مستوى الصفوف.</p>` : ''}
       </div>
+      ${DEMO_MODE ? `<div class="auth-quick hidden" id="auth-quick">
+        <button class="chip-btn" onclick="CRM.quick('sales1@alqataria.dev','Sales#2027')">${ar ? 'مندوب مبيعات' : 'Sales rep'}</button>
+        <button class="chip-btn" onclick="CRM.quick('manager@alqataria.dev','Manager#2027')">${ar ? 'مدير مبيعات' : 'Sales manager'}</button>
+        <button class="chip-btn" onclick="CRM.quick('owner@alqataria.dev','Owner#2027')">${ar ? 'المالك' : 'Owner'}</button>
+        <button class="chip-btn" onclick="CRM.quick('admin@alqataria.dev','Admin#2027')">${ar ? 'أدمن' : 'Admin'}</button>
+      </div>` : ''}
+      <div class="auth-door">${doorSvg()}</div>
+      <div class="auth-note">${ar ? 'نسخة تجريبية — بيانات وهمية للعرض فقط' : 'Demo build — sample data only'}</div>
     </div>
   </div>`;
+}
+function swooshSvg(){
+  return `<svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="swg2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E6C27A" stop-opacity="0"/><stop offset=".25" stop-color="#E6C27A"/>
+      <stop offset=".8" stop-color="#B98A2E"/><stop offset="1" stop-color="#B98A2E" stop-opacity=".2"/>
+    </linearGradient></defs>
+    <path d="M6 21C70 7 168 2 294 13" stroke="url(#swg2)" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 }
 function bindLogin(){
   const f = $('#login-form');
@@ -730,6 +739,8 @@ window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn()
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
   setLang(l){ if(l === LANG) return; applyLang(l); render(); },
   toggleForgot(){ const b = $('#forgot-box'); if(b) b.classList.toggle('hidden'); },
+  authForm(){ const f = $('#auth-form'); if(!f) return; f.classList.remove('hidden'); const e = $('#email'); if(e) setTimeout(()=>e.focus(), 60); },
+  authQuick(){ const q2 = $('#auth-quick'); if(!q2) return; q2.classList.toggle('hidden'); },
   async sendReset(){
     const email = ($('#forgot-email')?.value || '').trim();
     if(!email) return toast('اكتب إيميلك الأول', true);
