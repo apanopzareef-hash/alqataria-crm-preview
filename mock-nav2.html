@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Qataria — flying tab deck mock</title>
+<link rel="stylesheet" href="styles.css?v=63">
+<style>
+  html,body{margin:0}
+  body{background:#EFE7DC; font-family:var(--font-ar); padding:22px 0 40px}
+  .lead{max-width:900px; margin:0 auto 18px; padding:0 22px; color:#4A3A2C; font-size:13px; line-height:1.7}
+  .lead b{color:#7E3F19}
+  .stage{display:flex; gap:30px; padding:0 22px; justify-content:center; align-items:flex-start; flex-wrap:wrap}
+
+  .frame{width:390px; height:844px; position:relative; border-radius:44px; overflow:hidden; background:var(--bg);
+    box-shadow:0 30px 70px -30px rgba(40,24,10,.45), 0 0 0 10px #14100D, 0 0 0 12px #2B2119;
+    isolation:isolate; -webkit-tap-highlight-color:transparent}
+  .cap{position:absolute; inset-block-start:0; inset-inline:0; padding:10px 18px 0; font-size:11px; font-weight:700;
+    color:var(--muted); z-index:3; display:flex; justify-content:space-between; pointer-events:none}
+  .cap span:last-child{opacity:.6; font-weight:600}
+
+  /* ---------- screens ---------- */
+  .scr{position:absolute; inset:0; padding:44px 18px 0; overflow:hidden}
+  .scr-h{font-size:23px; font-weight:800; letter-spacing:-.02em; margin:4px 0 3px}
+  .scr-s{font-size:12.5px; color:var(--muted); margin:0 0 16px}
+  .c{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px;
+    box-shadow:var(--shadow-1); display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .c b{font-size:13.5px}
+  .c span{display:block; font-size:11.5px; color:var(--muted); margin-top:3px}
+  .c em{font-style:normal; font-weight:800; font-size:13px; color:var(--brand-strong)}
+  .mini{height:6px; border-radius:99px; background:var(--surface-3); overflow:hidden; margin-top:8px}
+  .mini i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--brand-strong))}
+
+  /* ---------- the glass veil behind the flying tabs ---------- */
+  .veil{position:absolute; inset:0; z-index:4; opacity:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(247,240,232,.30), rgba(240,229,216,.46));
+    -webkit-backdrop-filter:blur(0px) saturate(100%); backdrop-filter:blur(0px) saturate(100%);
+    transition:opacity .26s ease, backdrop-filter .34s ease, -webkit-backdrop-filter .34s ease}
+  .frame.open .veil{opacity:1; pointer-events:auto;
+    -webkit-backdrop-filter:blur(15px) saturate(126%); backdrop-filter:blur(15px) saturate(126%)}
+
+  /* ---------- flying pills ---------- */
+  .fly{position:absolute; z-index:6; inset-inline:0; margin:auto; width:302px; height:58px;
+    bottom:calc(var(--dock-y) + 46px + var(--i) * 41px);
+    display:flex; align-items:center; gap:11px; padding:0 12px; border-radius:19px;
+    background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.82));
+    border:1px solid rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%);
+    box-shadow:0 18px 34px -20px rgba(40,24,10,.5), inset 0 1px 0 rgba(255,255,255,.95);
+    transform-origin:50% 120%; will-change:transform, opacity;
+    opacity:0; transform:translateY(26px) scale(.86) rotate(0deg);
+    transition:transform .42s cubic-bezier(.32,1.28,.38,1), opacity .26s ease;
+    transition-delay:0ms}
+  .frame.open .fly{
+    opacity:1; transform:translate(var(--tx),0) scale(1) rotate(var(--rot));
+    transition-delay:calc(var(--i) * 38ms);
+    transition-duration:.52s,.3s}
+  .fly .ic{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex:0 0 auto;
+    background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--brand-strong)}
+  .fly .ic svg{width:19px; height:19px}
+  .fly .lbl{font-size:13.5px; font-weight:700; color:var(--text)}
+  .fly .go{margin-inline-start:auto; color:var(--muted); opacity:.5; display:grid; place-items:center}
+  .fly .go svg{width:15px; height:15px}
+  .fly.on{background:linear-gradient(180deg, rgba(255,246,236,.98), rgba(252,235,220,.9));
+    border-color:color-mix(in srgb, var(--accent) 45%, #fff)}
+  .fly.on .ic{background:linear-gradient(150deg,var(--accent),var(--brand-strong)); color:#fff}
+  .fly.on .lbl{color:var(--brand-strong)}
+  .fly.sel{transform:translate(var(--tx),0) scale(1.04) rotate(0deg); box-shadow:0 22px 40px -18px rgba(126,63,25,.55), inset 0 1px 0 #fff}
+
+  /* ---------- the resting deck ---------- */
+  .deck{position:absolute; z-index:7; inset-inline:0; margin:auto; bottom:var(--dock-y); width:250px; height:62px}
+  .deck .plate{position:absolute; inset-inline:0; margin:auto; height:58px; border-radius:999px;
+    background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 10px 24px -16px rgba(40,24,10,.5); transition:transform .4s cubic-bezier(.32,1.2,.4,1), opacity .3s}
+  .deck .plate.p1{transform:translateY(-7px) scale(.955); opacity:.85}
+  .deck .plate.p2{transform:translateY(-14px) scale(.91); opacity:.55}
+  .frame.open .deck .plate{opacity:0; transform:translateY(0) scale(.9)}
+  .dock{position:absolute; inset:0; display:flex; align-items:center; gap:11px; padding:0 14px; border-radius:999px;
+    background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,255,255,.86));
+    border:1px solid rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 20px 44px -20px rgba(40,24,10,.6), inset 0 1px 0 rgba(255,255,255,.95);
+    cursor:pointer; transition:transform .34s cubic-bezier(.32,1.2,.4,1), opacity .22s}
+  .dock:active{transform:scale(.97)}
+  .frame.open .dock{transform:translateY(10px) scale(.94); opacity:.96}
+  .dock .ic{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto;
+    background:linear-gradient(150deg,var(--accent),var(--brand-strong)); color:#fff;
+    box-shadow:0 8px 18px -10px rgba(126,63,25,.9)}
+  .dock .ic svg{width:20px; height:20px}
+  .dock .lbl{font-size:14px; font-weight:800; color:var(--text); letter-spacing:-.01em}
+  .dock .sub{font-size:10.5px; color:var(--muted); font-weight:600; margin-top:1px}
+  .dock .caret{margin-inline-start:auto; width:30px; height:30px; border-radius:99px; display:grid; place-items:center;
+    background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--brand-strong);
+    transition:transform .34s cubic-bezier(.32,1.2,.4,1)}
+  .dock .caret svg{width:15px; height:15px}
+  .frame.open .dock .caret{transform:rotate(180deg)}
+
+  /* ---------- the tab-pick sweep (same family as the theme switch, faster) ---------- */
+  @property --sw-r{syntax:'<length>'; inherits:false; initial-value:0px}
+  .sweep{position:absolute; inset:0; z-index:9; pointer-events:none; display:none;
+    -webkit-mask-image:radial-gradient(circle at var(--sw-x,50%) var(--sw-y,50%), #000 calc(var(--sw-r) - 90px), transparent var(--sw-r));
+    mask-image:radial-gradient(circle at var(--sw-x,50%) var(--sw-y,50%), #000 calc(var(--sw-r) - 90px), transparent var(--sw-r));
+    will-change:mask-image}
+  .sweep.run{display:block; animation:nav-sweep 430ms cubic-bezier(.45,.02,.25,1) forwards}
+  @keyframes nav-sweep{from{--sw-r:0px} to{--sw-r:var(--sw-max,900px)}}
+
+  .hint{position:absolute; z-index:10; inset-inline:0; bottom:6px; text-align:center; font-size:10px; color:var(--muted); opacity:.65}
+  @media(prefers-reduced-motion:reduce){
+    .fly,.dock,.deck .plate,.veil{transition:none!important}
+    .sweep.run{animation-duration:1ms}
+  }
+</style>
+</head>
+<body>
+<p class="lead">
+  <b>موك ٢ — التابات الطايرة.</b> مفيش شريط تحت ومفيش «المزيد». في مكانهم كبسولة واحدة واقفة تحت (التاب اللي انت فيه)،
+  وراها طبقين رفيعين مبينين إن في حاجة مترصوصة تحتها. تدوس عليها → التابات كلها تطير لفوق وتترص فوق بعضها،
+  والشاشة اللي وراها تتبلور بلوي خفيف. تدوس على أي تاب → يطلع بنفس مسحة تبديل الوايت/الدارك من مكان التاب نفسه، بس أسرع.
+</p>
+<div class="stage" id="stage"></div>
+
+<script>
+const IC = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+  leads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+  plots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>',
+  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M18 20a5.5 5.5 0 0 0-2-4.3"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  audit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h9l3 3v13H8z"/><path d="M8 4H5v16h3"/><path d="M11 11h6M11 15h6"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>'
+};
+
+const TABS = [
+  {k:'home',    l:'الرئيسية',   s:'٣٢ ليد · ٨ مستنية'},
+  {k:'leads',   l:'الليدز',     s:'٣٢ ليد'},
+  {k:'plots',   l:'المشاريع',   s:'٤ مشاريع'},
+  {k:'team',    l:'الفريق',     s:'٧ مندوبين'},
+  {k:'reports', l:'التقارير',   s:'يونيو'},
+  {k:'money',   l:'المال',      s:'تحصيل'},
+  {k:'lock',    l:'الأمان',     s:'الجلسات'},
+  {k:'audit',   l:'سجل العمليات', s:'آخر ٥٠'}
+];
+
+/* a small, distinct body per destination so the sweep visibly changes the screen */
+const BODY = {
+  home:  {h:'أهلاً كريم', s:'الجمعة، ٢٥ ديسمبر · كل الفريق',
+    rows:[['إجمالي الليدز','٣٢ ليد على كل المشاريع','٣٢'],['متابعة اليوم','٨ مستنية النهاردة','٨'],['متأخرة','٩ فات معادها','٩']]},
+  leads: {h:'الليدز', s:'٣٢ ليد · مرتبين بالأحدث',
+    rows:[['أحمد سمير','القطرية جاردنز · مكالمة','جديد'],['منى فؤاد','النخيل · زيارة','متابعة'],['كريم عادل','القطرية جاردنز · عرض','عرض'],['هدى لطفي','الواحة · مكالمة','جديد']]},
+  plots: {h:'المشاريع', s:'٤ مشاريع شغالة',
+    rows:[['القطرية جاردنز','١٢٨ وحدة · ١٨٨ فدان','٦٤٪'],['النخيل','٩٦ وحدة · ١٢٠ فدان','٤١٪'],['الواحة','٧٢ وحدة · ١٠٣ فدان','٢٨٪']]},
+  team:  {h:'الفريق', s:'٧ مندوبين · ٣ فرق',
+    rows:[['كريم مصطفى','فريق أ · ١٢ ليد','١٢'],['سارة حسن','فريق ب · ٩ ليد','٩'],['طارق فؤاد','فريق أ · ٧ ليد','٧']]},
+  reports:{h:'التقارير', s:'يونيو ٢٠٢٦',
+    rows:[['التحويل','من ليد لتعاقد','٢٤٪'],['متوسط الرد','أول مكالمة','٣ س'],['الزيارات','الشهر ده','٤٧']]},
+  money: {h:'المال', s:'تحصيل يونيو',
+    rows:[['محصّل','من ١٤ تعاقد','٢.٤م'],['متأخر','٣ عملاء','١٨٠ألف'],['مستحق','الشهر الجاي','٧٤٠ألف']]},
+  lock:  {h:'الأمان', s:'الجلسات والصلاحيات',
+    rows:[['جهازك','كروم · القاهرة','دلوقتي'],['جلسة تانية','سفاري · الجيزة','أمس'],['التحقق بخطوتين','مفعّل','مفعّل']]},
+  audit: {h:'سجل العمليات', s:'آخر ٥٠ عملية',
+    rows:[['كريم عدّل ليد','أحمد سمير · الحالة','٩:٤١ م'],['سارة أضافت ليد','منى فؤاد','٩:٢٠ م'],['هبة سجّلت دخول','كروم','٨:٥٥ م']]}
+};
+
+function body(t){
+  const b = BODY[t] || BODY.home;
+  return `<div class="scr" data-scr="${t}">
+    <div class="scr-h">${b.h}</div>
+    <p class="scr-s">${b.s}</p>
+    ${b.rows.map(r=>`<div class="c"><div><b>${r[0]}</b><span>${r[1]}</span></div><em>${r[2]}</em></div>`).join('')}
+  </div>`;
+}
+
+function frameHTML(id, opts){
+  const active = opts.active || 'home';
+  const at = TABS.findIndex(t=>t.k===active);
+  return `<div class="frame${opts.open?' open':''}${opts.dark?' dark':''}" id="${id}" data-active="${active}" ${opts.dark?'data-theme="dark"':''} style="--dock-y:${opts.dockY||22}px">
+    <div class="cap"><span>Al Qataria CRM</span><span>${opts.cap||''}</span></div>
+    <div class="scr-host">${body(active)}</div>
+    <div class="veil"></div>
+    ${TABS.map((t,i)=>`
+      <button class="fly${i===at?' on':''}" style="--i:${TABS.length-1-i}; --tx:${(i%2?9:-9)}px; --rot:${(i%2?1.6:-1.6)}deg" data-k="${t.k}">
+        <span class="ic">${IC[t.k]}</span>
+        <span class="lbl">${t.l}</span>
+        <span class="go">${IC.arrow}</span>
+      </button>`).join('')}
+    <div class="deck">
+      <div class="plate p1"></div><div class="plate p2"></div>
+      <div class="dock" role="button" tabindex="0">
+        <span class="ic" id="${id}-ic">${IC[active]}</span>
+        <div><div class="lbl" id="${id}-lbl">${TABS[at].l}</div><div class="sub" id="${id}-sub">${TABS[at].s}</div></div>
+        <span class="caret">${IC.up}</span>
+      </div>
+    </div>
+    <div class="sweep"></div>
+    <div class="hint">${opts.hint||''}</div>
+  </div>`;
+}
+
+const stage = document.getElementById('stage');
+stage.innerHTML = [
+  frameHTML('f1', {cap:'مقفول', hint:'اضغط الكبسولة'}),
+  frameHTML('f2', {open:true, cap:'مفتوح', hint:'اضغط أي تاب'}),
+  frameHTML('f3', {open:true, dark:true, active:'leads', cap:'دارك', hint:'نفس الشكل في الدارك'})
+].join('');
+
+/* ---- interaction: open/close the deck ---- */
+function wire(id){
+  const f = document.getElementById(id);
+  const dock = f.querySelector('.dock');
+  const toggle = ()=>{ f.classList.toggle('open'); };
+  dock.addEventListener('click', toggle);
+  dock.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  f.querySelector('.veil').addEventListener('click', ()=>f.classList.remove('open'));
+  f.querySelectorAll('.fly').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const k = btn.dataset.k;
+      const tab = TABS.find(t=>t.k===k);
+      btn.classList.add('sel');
+      /* the new screen is drawn on from the pill itself — the theme-sweep motion, faster */
+      const fr = f.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      const sw = f.querySelector('.sweep');
+      const x = br.left - fr.left + br.width/2, y = br.top - fr.top + br.height/2;
+      const max = Math.ceil(Math.hypot(Math.max(x, fr.width-x), Math.max(y, fr.height-y)) + 120);
+      sw.style.setProperty('--sw-x', x+'px');
+      sw.style.setProperty('--sw-y', y+'px');
+      sw.style.setProperty('--sw-max', max+'px');
+      const host = f.querySelector('.scr-host');
+      const next = document.createElement('div');
+      next.innerHTML = body(k).replace('class="scr"','class="scr" style="position:absolute;inset:0"');
+      sw.innerHTML = '';
+      sw.appendChild(next.firstElementChild);
+      sw.classList.remove('run'); void sw.offsetWidth; sw.classList.add('run');
+      setTimeout(()=>{
+        host.innerHTML = body(k);
+        sw.classList.remove('run'); sw.innerHTML = '';
+        f.classList.remove('open');
+        f.dataset.active = TABS.findIndex(t=>t.k===k);
+        f.querySelectorAll('.fly').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
+        f.querySelector('#'+id+'-ic').innerHTML = IC[k];
+        f.querySelector('#'+id+'-lbl').textContent = tab.l;
+        f.querySelector('#'+id+'-sub').textContent = tab.s;
+        btn.classList.remove('sel');
+      }, 470);
+    });
+  });
+}
+['f1','f2','f3'].forEach(wire);
+
+/* screenshot helpers: ?state=open|rest|sweep */
+const st = new URLSearchParams(location.search).get('state');
+if(st === 'open'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.add('open')); }
+if(st === 'rest'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.remove('open')); }
+if(st === 'sweep'){
+  const f = document.getElementById('f2');
+  f.querySelector('.fly[data-k="leads"]').click();
+}
+</script>
+</body>
+</html>
