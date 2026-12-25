@@ -1248,7 +1248,7 @@ html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFD
   background:
     linear-gradient(180deg, rgba(4,7,13,.78) 0%, rgba(4,7,13,.16) 22%, rgba(4,7,13,.26) 52%, rgba(4,7,13,.50) 82%, rgba(4,7,13,.70) 100%),
     radial-gradient(560px 340px at 50% 78%, rgba(212,175,55,.16), transparent 68%),
-    url("assets/city-dusk.svg?v=3") center bottom/112% auto no-repeat,
+    url("assets/city-dusk.svg?v=4") center bottom/112% auto no-repeat,
     linear-gradient(180deg,#070B14 0%,#0A1220 52%,#101B2E 100%);
   color:#F3F6FB;
 }
@@ -1256,7 +1256,7 @@ html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFD
   background:
     linear-gradient(180deg, rgba(3,6,11,.82) 0%, rgba(3,6,11,.20) 22%, rgba(3,6,11,.30) 52%, rgba(3,6,11,.54) 82%, rgba(3,6,11,.74) 100%),
     radial-gradient(560px 340px at 50% 78%, rgba(212,175,55,.14), transparent 68%),
-    url("assets/city-dusk.svg?v=3") center bottom/112% auto no-repeat,
+    url("assets/city-dusk.svg?v=4") center bottom/112% auto no-repeat,
     linear-gradient(180deg,#05090F 0%,#080F1B 52%,#0C1424 100%);
 }
 @media(min-width:960px){
@@ -1264,14 +1264,14 @@ html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFD
     background:
       linear-gradient(180deg, rgba(4,7,13,.76) 0%, rgba(4,7,13,.14) 20%, rgba(4,7,13,.24) 50%, rgba(4,7,13,.46) 80%, rgba(4,7,13,.66) 100%),
       radial-gradient(620px 380px at 50% 76%, rgba(212,175,55,.17), transparent 68%),
-      url("assets/city-dusk.svg?v=3") center bottom/104% auto no-repeat,
+      url("assets/city-dusk.svg?v=4") center bottom/104% auto no-repeat,
       linear-gradient(180deg,#070B14 0%,#0A1220 52%,#101B2E 100%);
   }
   [data-theme="dark"] .login-art{
     background:
       linear-gradient(180deg, rgba(3,6,11,.80) 0%, rgba(3,6,11,.18) 20%, rgba(3,6,11,.28) 50%, rgba(3,6,11,.50) 80%, rgba(3,6,11,.70) 100%),
       radial-gradient(620px 380px at 50% 76%, rgba(212,175,55,.15), transparent 68%),
-      url("assets/city-dusk.svg?v=3") center bottom/104% auto no-repeat,
+      url("assets/city-dusk.svg?v=4") center bottom/104% auto no-repeat,
       linear-gradient(180deg,#05090F 0%,#080F1B 52%,#0C1424 100%);
   }
   /* the poster keeps the room: a slightly smaller door, a little more type */
