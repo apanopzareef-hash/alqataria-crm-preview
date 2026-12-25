@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="City skyline at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#04070D"/>
+      <stop offset=".42" stop-color="#0A1322"/>
+      <stop offset=".74" stop-color="#16233A"/>
+      <stop offset="1" stop-color="#22314E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".66" cy=".78" r=".62">
+      <stop offset="0" stop-color="#F4D69A" stop-opacity=".30"/>
+      <stop offset=".48" stop-color="#C79A47" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#122036"/><stop offset="1" stop-color="#0B1526"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1626"/><stop offset="1" stop-color="#070E1A"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16233A"/><stop offset=".55" stop-color="#0D1626"/><stop offset="1" stop-color="#080F1C"/>
+    </linearGradient>
+    <linearGradient id="towerEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2D6A0" stop-opacity=".55"/><stop offset="1" stop-color="#F2D6A0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0CE8E" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#F0CE8E" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#F0CE8E" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="winS" width="16" height="20" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5" width="7" height="9" rx="1" fill="#F6DCA6" opacity=".42"/>
+    </pattern>
+    <pattern id="winM" width="24" height="28" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="13" height="14" rx="1.4" fill="#F8DFAE" opacity=".34"/>
+    </pattern>
+    <pattern id="winL" width="34" height="40" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="21" height="22" rx="2" fill="#FBEDD0" opacity=".26"/>
+    </pattern>
+    <pattern id="winGrid" width="30" height="34" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5" width="22" height="24" rx="2" fill="#FFE9C0" opacity=".30"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- far skyline -->
+  <g fill="url(#far)" opacity=".85">
+    <rect x="60" y="560" width="120" height="440"/>
+    <rect x="196" y="610" width="86" height="390"/>
+    <rect x="300" y="520" width="140" height="480"/>
+    <rect x="458" y="585" width="96" height="415"/>
+    <rect x="570" y="470" width="110" height="530"/>
+    <rect x="700" y="545" width="128" height="455"/>
+    <rect x="846" y="500" width="92" height="500"/>
+    <rect x="956" y="575" width="140" height="425"/>
+    <rect x="1114" y="505" width="104" height="495"/>
+    <rect x="1236" y="560" width="130" height="440"/>
+    <rect x="1384" y="495" width="96" height="505"/>
+    <rect x="1496" y="580" width="120" height="420"/>
+  </g>
+
+  <!-- mid skyline with lit windows -->
+  <g>
+    <rect x="20" y="690" width="150" height="310" fill="url(#mid)"/>
+    <rect x="20" y="690" width="150" height="310" fill="url(#winS)"/>
+    <rect x="188" y="650" width="104" height="350" fill="url(#mid)"/>
+    <rect x="188" y="650" width="104" height="350" fill="url(#winS)"/>
+    <rect x="310" y="706" width="132" height="294" fill="url(#mid)"/>
+    <rect x="310" y="706" width="132" height="294" fill="url(#winM)"/>
+    <rect x="470" y="632" width="118" height="368" fill="url(#mid)"/>
+    <rect x="470" y="632" width="118" height="368" fill="url(#winS)"/>
+    <rect x="604" y="690" width="150" height="310" fill="url(#mid)"/>
+    <rect x="604" y="690" width="150" height="310" fill="url(#winM)"/>
+    <rect x="778" y="648" width="108" height="352" fill="url(#mid)"/>
+    <rect x="778" y="648" width="108" height="352" fill="url(#winS)"/>
+    <rect x="906" y="700" width="140" height="300" fill="url(#mid)"/>
+    <rect x="906" y="700" width="140" height="300" fill="url(#winM)"/>
+    <rect x="1066" y="660" width="116" height="340" fill="url(#mid)"/>
+    <rect x="1066" y="660" width="116" height="340" fill="url(#winS)"/>
+    <rect x="1202" y="712" width="146" height="288" fill="url(#mid)"/>
+    <rect x="1202" y="712" width="146" height="288" fill="url(#winM)"/>
+    <rect x="1368" y="656" width="112" height="344" fill="url(#mid)"/>
+    <rect x="1368" y="656" width="112" height="344" fill="url(#winS)"/>
+    <rect x="1500" y="700" width="100" height="300" fill="url(#mid)"/>
+    <rect x="1500" y="700" width="100" height="300" fill="url(#winM)"/>
+  </g>
+
+  <rect x="0" y="620" width="1600" height="220" fill="url(#haze)"/>
+
+  <!-- the lit tower (foreground) -->
+  <g>
+    <rect x="236" y="300" width="250" height="700" fill="url(#tower)"/>
+    <rect x="236" y="300" width="250" height="700" fill="url(#winGrid)"/>
+    <rect x="236" y="300" width="3" height="700" fill="url(#towerEdge)"/>
+    <rect x="486" y="380" width="46" height="620" fill="url(#tower)"/>
+    <rect x="486" y="380" width="46" height="620" fill="url(#winL)"/>
+    <rect x="236" y="300" width="296" height="7" fill="#E9C98C" opacity=".28"/>
+    <rect x="152" y="742" width="330" height="258" fill="url(#tower)"/>
+    <rect x="152" y="742" width="330" height="258" fill="url(#winM)"/>
+    <rect x="152" y="742" width="330" height="4" fill="#F2D6A0" opacity=".30"/>
+  </g>
+
+  <!-- foreground podium -->
+  <g>
+    <rect x="700" y="880" width="900" height="120" fill="#060C17"/>
+    <rect x="700" y="880" width="900" height="3" fill="#F2D6A0" opacity=".22"/>
+  </g>
+
+  <!-- palms -->
+  <g fill="#050A13" opacity=".92">
+    <path d="M92 1000c0-120 6-210 10-268l14 2c-8 60-12 148-10 266z"/>
+    <path d="M106 734c-30-30-62-42-92-40 26-18 62-14 92 14z"/>
+    <path d="M108 732c-8-40-30-70-58-88 34 6 60 32 72 82z"/>
+    <path d="M110 734c26-34 58-50 92-50-24-20-64-14-94 18z"/>
+    <path d="M112 730c14-40 42-64 74-70-32-8-66 14-84 62z"/>
+    <path d="M1640 1000c0-110 4-196 8-252l12 2c-6 58-8 140-8 250z"/>
+    <path d="M1652 752c-26-26-54-36-80-34 22-16 54-12 80 12z"/>
+    <path d="M1654 750c-6-34-26-60-50-76 30 6 52 28 62 72z"/>
+    <path d="M1656 752c22-30 50-44 80-44-20-18-56-12-82 16z"/>
+  </g>
+
+  <!-- overall scrim so text stays legible -->
+  <rect width="1600" height="1000" fill="#05080F" opacity=".34"/>
+</svg>
