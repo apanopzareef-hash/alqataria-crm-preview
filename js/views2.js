@@ -478,6 +478,19 @@ Object.assign(window.CRM, {
 });
 
 /* ---------------- REPORTS ---------------- */
+/* the user reads dd/mm/yyyy; the app stores yyyy-mm-dd */
+function fmtDmy(iso){ const p=String(iso||'').split('-'); return p.length===3 ? `${p[2]}/${p[1]}/${p[0]}` : ''; }
+function parseDmy(v){
+  const s0=String(v||'').trim(); if(!s0) return '';
+  let m=s0.match(/^(\d{4})-(\d{2})-(\d{2})$/); if(m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m=s0.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/); if(!m) return '';
+  let d=+m[1], mo=+m[2], y=+m[3]; if(y<100) y+=2000;
+  if(mo>12 && d<=12){ const t=d; d=mo; mo=t; }
+  if(mo<1||mo>12||d<1||d>31) return '';
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d) return '';
+  return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
 let REPORT_PERIOD = 30; // days; 0 = all time
 let REPORT_RANGE = null; // {from:'YYYY-MM-DD', to:'YYYY-MM-DD'} — a custom range beats the presets
 let REPORT_MODEL = null;
@@ -565,10 +578,10 @@ async function viewReports(){
         <button class="fchip ${REPORT_PERIOD===90?'active':''}" onclick="CRM.setPeriod(90)">٩٠ يوم</button>
         <button class="fchip ${REPORT_PERIOD===0?'active':''}" onclick="CRM.setPeriod(0)">الكل</button>
         <span class="range-pick">
-          <input class="input fdate" id="rep-from" type="date" aria-label="من تاريخ" value="${REPORT_RANGE?REPORT_RANGE.from:''}">
+          <input class="input fdate" id="rep-from" type="text" inputmode="numeric" autocomplete="off" placeholder="${LANG==='ar'?'يوم/شهر/سنة':'dd/mm/yyyy'}" aria-label="${LANG==='ar'?'من تاريخ':'From date'}" value="${REPORT_RANGE?fmtDmy(REPORT_RANGE.from):''}">
           <span class="range-sep">→</span>
-          <input class="input fdate" id="rep-to" type="date" aria-label="إلى تاريخ" value="${REPORT_RANGE?REPORT_RANGE.to:''}">
-          <button class="fchip ${REPORT_RANGE?'active':''}" onclick="CRM.setRange()">تطبيق</button>
+          <input class="input fdate" id="rep-to" type="text" inputmode="numeric" autocomplete="off" placeholder="${LANG==='ar'?'يوم/شهر/سنة':'dd/mm/yyyy'}" aria-label="${LANG==='ar'?'إلى تاريخ':'To date'}" value="${REPORT_RANGE?fmtDmy(REPORT_RANGE.to):''}">
+          <button class="fchip ${REPORT_RANGE?'active':''}" onclick="CRM.setRange()">${LANG==='ar'?'تطبيق':'Apply'}</button>
         </span>
         <span class="export-row">
           <button class="btn-export" onclick="CRM.exportXlsx()" title="تصدير Excel">
@@ -646,9 +659,9 @@ Object.assign(window.CRM, {
   setPeriod(d){ REPORT_PERIOD = d; REPORT_RANGE = null; render(); },
   setRange(){
     const f = $('#rep-from'), tt = $('#rep-to');
-    const from = f && f.value, to = tt && tt.value;
-    if(!from || !to) return toast('اختار تاريخ البداية والنهاية', true);
-    if(from > to) return toast('تاريخ البداية بعد النهاية', true);
+    const from = parseDmy(f && f.value), to = parseDmy(tt && tt.value);
+    if(!from || !to) return toast(LANG==='ar' ? 'اكتب التاريخ بالشكل يوم/شهر/سنة' : 'Use dd/mm/yyyy', true);
+    if(from > to) return toast(LANG==='ar' ? 'تاريخ البداية بعد النهاية' : 'Start date is after the end date', true);
     REPORT_RANGE = { from, to }; render();
   },
 
