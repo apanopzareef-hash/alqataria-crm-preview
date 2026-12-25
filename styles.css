@@ -958,7 +958,7 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
   .login-art{
     background:
       linear-gradient(180deg, rgba(20,15,12,.60) 0%, rgba(20,15,12,0) 22%, rgba(20,15,12,0) 70%, rgba(20,15,12,.56) 100%),
-      repeating-linear-gradient(118deg, rgba(242,195,155,.085) 0 1px, transparent 1px 29px),
+      repeating-linear-gradient(118deg, rgba(242,195,155,.045) 0 1px, transparent 1px 96px),
       radial-gradient(820px 560px at 62% 46%, rgba(219,143,88,.30), transparent 68%),
       radial-gradient(620px 420px at 14% 82%, rgba(176,102,50,.30), transparent 70%),
       radial-gradient(900px 460px at 88% -12%, rgba(226,160,110,.34), transparent 62%),
@@ -969,7 +969,7 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
 [data-theme="dark"] .login-art{
   background:
     linear-gradient(180deg, rgba(12,9,7,.64) 0%, rgba(12,9,7,0) 22%, rgba(12,9,7,0) 70%, rgba(12,9,7,.60) 100%),
-    repeating-linear-gradient(118deg, rgba(242,195,155,.09) 0 1px, transparent 1px 29px),
+    repeating-linear-gradient(118deg, rgba(242,195,155,.05) 0 1px, transparent 1px 96px),
     radial-gradient(820px 560px at 62% 46%, rgba(198,122,70,.30), transparent 68%),
     radial-gradient(620px 420px at 14% 82%, rgba(158,88,42,.28), transparent 70%),
     radial-gradient(900px 460px at 88% -12%, rgba(214,144,94,.28), transparent 62%),
