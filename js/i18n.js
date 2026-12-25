@@ -22,28 +22,68 @@ function applyTheme(t){
 }
 function toggleTheme(){ applyTheme(THEME === 'dark' ? 'light' : 'dark'); }
 
-/* the switch button carries both icons; CSS shows the right one, we only relabel it */
+/* the switch carries both icons; CSS shows the right one, we only relabel it */
+function themeLabel(){ const dark = THEME === 'dark';
+  return LANG === 'ar' ? (dark ? 'فاتح' : 'غامق') : (dark ? 'Light' : 'Dark'); }
+function themeTitle(){ const dark = THEME === 'dark';
+  return LANG === 'ar' ? (dark ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الغامق')
+                       : (dark ? 'Switch to light mode' : 'Switch to dark mode'); }
 function syncThemeSwitches(){
-  const dark = THEME === 'dark';
   document.querySelectorAll('.switch').forEach(b=>{
-    b.title = dark ? 'Light mode' : 'Dark mode';
-    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    b.title = themeTitle();
+    b.setAttribute('aria-label', themeTitle());
     const lbl = b.querySelector('.lbl');
-    if (lbl) lbl.textContent = dark ? 'Light' : 'Dark';
+    if (lbl) lbl.textContent = themeLabel();
   });
 }
 
-/* whole-page crossfade on the compositor (View Transitions API), instant when the user
-   asks for reduced motion or the browser has no support */
-function swapThemeAnimated(){
+/* ------------------------------------------------------------ theme sweep
+   The new theme is drawn on from the toggle: a soft-edged circle of the new
+   snapshot grows over the old one. View Transitions keep it off the layout, so
+   nothing reflows. A watchdog plus skip-on-scroll mean an overlay can never be
+   left behind: if the animation is interrupted the theme is already applied and
+   the transition is skipped, never frozen.                                        */
+const THEME_SWEEP_MS = 600;
+function swapThemeAnimated(originEl){
   const next = THEME === 'dark' ? 'light' : 'dark';
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || typeof document.startViewTransition !== 'function'){ applyTheme(next); return; }
-  root.classList.add('theme-swapping');
-  const vt = document.startViewTransition(() => { applyTheme(next); });
-  const done = () => root.classList.remove('theme-swapping');
-  if (vt && vt.finished) vt.finished.then(done, done); else setTimeout(done, 400);
+
+  let x = Math.round(window.innerWidth / 2), y = 90;
+  try{
+    const r = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+    if (r && r.width) { x = Math.round(r.left + r.width / 2); y = Math.round(r.top + r.height / 2); }
+  }catch(e){}
+  root.style.setProperty('--wipe-x', x + 'px');
+  root.style.setProperty('--wipe-y', y + 'px');
+  const far = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 160);
+  root.style.setProperty('--wipe-r-max', far + 'px');
+  const soft = !!(window.CSS && typeof CSS.registerProperty === 'function');
+  root.classList.add('theme-swapping', soft ? 'wipe-mask' : 'wipe-clip');
+
+  let vt = null, finished = false, watchdog = null;
+  function cleanup(){
+    if (finished) return; finished = true;
+    root.classList.remove('theme-swapping', 'wipe-mask', 'wipe-clip');
+    root.style.removeProperty('--wipe-x');
+    root.style.removeProperty('--wipe-y');
+    root.style.removeProperty('--wipe-r-max');
+    if (watchdog) clearTimeout(watchdog);
+    document.removeEventListener('scroll', abort, true);
+  }
+  function abort(){
+    try{ if (vt && vt.skipTransition) vt.skipTransition(); }catch(e){}
+    cleanup();
+  }
+  try{
+    vt = document.startViewTransition(() => { applyTheme(next); });
+    if (vt && vt.finished) vt.finished.then(cleanup, cleanup);
+    else setTimeout(cleanup, THEME_SWEEP_MS + 150);
+  }catch(e){ applyTheme(next); cleanup(); return; }
+  watchdog = setTimeout(abort, THEME_SWEEP_MS + 500);
+  document.addEventListener('scroll', abort, { capture:true, passive:true });
+  window.addEventListener('pagehide', cleanup, { once:true });
 }
 
 /* --------------------------------------------------------------- language */
@@ -52,6 +92,9 @@ function applyLang(l){
   localStorage.setItem(LANG_KEY, LANG);
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  try{ document.title = LANG === 'en'
+    ? 'Al Qataria Development — Sales & leads'
+    : 'القطرية للتطوير العقاري — نظام إدارة المبيعات'; }catch(e){}
   /* make sure whatever is already rendered follows the switch */
   try{ if (typeof translateDom === 'function' && document.body) translateDom(document.body); }catch(e){}
 }
@@ -351,11 +394,17 @@ function t(s){
     const m = key.match(re);
     if (m) return fn(m);
   }
+  if (/[\u0600-\u06FF]/.test(key)){
+    MISSES.set(key, (MISSES.get(key) || 0) + 1);
+  }
   return s;
 }
+/* anything that stayed Arabic in English mode — the audit reads this */
+const MISSES = new Map();
+function i18nMisses(){ return [...MISSES.entries()].sort((a,b)=>b[1]-a[1]).map(([s,n])=>({s,n})); }
 
 /* translate everything inside a rendered subtree */
-const ATTRS = ['placeholder', 'title', 'aria-label'];
+const ATTRS = ['placeholder', 'title', 'aria-label', 'data-th', 'alt'];
 function translateDom(root){
   if (LANG === 'ar' || !root) return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -478,3 +527,153 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* public helper so other modules never shadow the translator */
 function translateText(msg){ try{ return t(String(msg)); }catch(e){ return String(msg); } }
+
+/* ---------------------------------------------------------------- v57 sweep
+   Full English coverage: nav, security, team, audit, reports, exports.        */
+Object.assign(DICT, {
+  /* shell + nav */
+  'الأمان':'Security',
+  'سجل العمليات':'Audit log',
+  'القائمة':'Menu',
+  'اللغة':'Language',
+  'مدير النظام':'Super admin',
+  'نسخة تجريبية — بيانات وهمية للعرض فقط':'Demo build — sample data only',
+
+  /* security screen */
+  'خطوة أمان أخيرة':'One last security step',
+  'حسابك من الإدارة، فلازم تفعّل التحقق بخطوتين قبل ما تبدأ الشغل. دقيقة واحدة وخلاص.':
+    'This is an admin account, so two-step verification is required before you start. It takes a minute.',
+  'فعّل التحقق بخطوتين':'Turn on two-step verification',
+  'حسابك من الإدارة أو المالك، والتفعيل إجباري في نسخة الإنتاج.':
+    'This is an admin or owner account — enrollment is mandatory in the production build.',
+  'أو اكتب المفتاح في التطبيق يدويًا:':'Or type the key into the app manually:',
+  'أو اكتب المفتاح ده في التطبيق يدويًا:':'Or type this key into the app manually:',
+  'الكود من التطبيق':'Code from the app',
+  'فعّل وادخل':'Enable and continue',
+  'ابدأ التفعيل':'Start setup',
+  'مش قادر تفعّل دلوقتي؟ السوبر أدمن يقدر يعمل إعفاء مؤقت لحسابك من شاشة الفريق، والإعفاء بيتسجل في سجل العمليات.':
+    'Cannot enroll right now? A super admin can grant a temporary exemption from the team screen, and it is written to the audit log.',
+  'أكواد الاسترجاع':'Recovery codes',
+  'أكواد استرجاع جديدة':'New recovery codes',
+  'نزّل الأكواد':'Download codes',
+  'حفظتهم':'I saved them',
+  'كود استرجاع':'Recovery code',
+  'اكتب واحد من أكواد الاسترجاع اللي حفظتها وقت التفعيل. الكود بيستخدم مرة واحدة وبيشيل التحقق بخطوتين من حسابك.':
+    'Enter one of the recovery codes you saved when you enrolled. Each code works once and removes two-step verification from your account.',
+  'استخدم الكود':'Use the code',
+  'اكتب الكود':'Enter the code',
+  'الكود غلط أو اتستخدم قبل كده':'That code is wrong or already used',
+  'اتشال التحقق بخطوتين — ادخل بالباسورد وفعّله تاني':
+    'Two-step verification removed — sign in with your password and set it up again',
+  'كود التحقق':'Verification code',
+  'حسابك عليه تحقق بخطوتين. افتح تطبيق المصادقة واكتب الكود الست أرقام.':
+    'Two-step verification is on for this account. Open your authenticator app and enter the 6-digit code.',
+  'تحقق بخطوتين':'Two-step verification',
+  'الكود بيتغير كل ٣٠ ثانية.':'The code changes every 30 seconds.',
+  'الكود':'Code',
+  'عندك كود استرجاع؟':'Have a recovery code?',
+  'الكود غلط، جرّب الكود اللي بعده':'Wrong code — try the next one',
+  'بنجهز إعدادات الأمان':'Loading security settings…',
+  'مش قادر أقرأ إعدادات الحساب':'Could not read the account settings',
+  'تطبيق مصادقة':'Authenticator app',
+  'مفعّل':'On',
+  '١) امسح الكود':'1) Scan the code',
+  '٢) اكتب الكود اللي ظهر في التطبيق':'2) Enter the code the app shows',
+  'فعّل':'Enable',
+  'التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة (Google Authenticator أو Authy أو أي تطبيق TOTP).':
+    'Two-step verification protects the account if someone learns the password. We use an authenticator app (Google Authenticator, Authy or any TOTP app).',
+  'التحقق بخطوتين وتأمين حسابك.':'Two-step verification and account security.',
+  'مش مفعّل على حسابك.':'Not enabled on this account.',
+  'كود صالح':'codes left',
+  'مفيش أكواد صالحة. اعمل أكواد جديدة واحفظها.':'No valid codes left. Generate new ones and save them.',
+  'إلغاء التفعيل':'Turn off',
+  'اتلغى':'Turned off',
+  'مش قادر ألغي: ':'Could not turn it off: ',
+  'متأكد إنك عايز تلغي التحقق بخطوتين؟':'Turn off two-step verification?',
+  'هنعمل ١٠ أكواد جديدة، والأكواد القديمة هتبطل. نكمل؟':
+    'This creates 10 new codes and invalidates the old ones. Continue?',
+  'اكتب ٦ أرقام':'Enter 6 digits',
+  'مش قادر أبدأ التفعيل: ':'Could not start setup: ',
+  'التحقق بخطوتين اتفعّل':'Two-step verification is on',
+  'الكود غلط أو حصلت مشكلة: ':'Wrong code, or something went wrong: ',
+  'مش قادر: ':'Could not: ',
+  'صفّر 2FA':'Reset 2FA',
+  'إعفاء 2FA':'Exempt from 2FA',
+  'شيل الإعفاء':'Remove exemption',
+  'معفي من 2FA':'2FA exempt',
+  'إيميل إعادة تعيين':'Reset email',
+  'لينك دخول':'Sign-in link',
+  'المستخدم ده مش عليه إيميل':'That user has no email',
+  'فشل إنشاء اللينك':'Could not create the link',
+  'الإيميل مش متاح (سيرفر الإيميل الافتراضي أو دومين تجريبي)':
+    'Email is not available (default mail server or a test domain)',
+  'بنعمل لينك إعادة تعيين بدله':'Creating a reset link instead',
+  'إيميل إعادة التعيين اتبعت لـ ':'Reset email sent to ',
+  'لينك إعادة تعيين ':'Reset link ',
+  'مش قادر أبعت الإيميل ولا أعمل لينك: ':'Could not send the email or create a link: ',
+  'اكتب الإيميل':'Enter the email',
+  'إعفاء مؤقت من التحقق بخطوتين لحساب ':'Temporary two-step exemption for ',
+  'اكتب السبب (بيتسجل في سجل العمليات):':'Reason (recorded in the audit log):',
+  'هنشيل الإعفاء من حساب ':'Remove the exemption from ',
+  '؟ هيتطلب منه تفعيل التحقق بخطوتين.':'? They will have to enroll in two-step verification.',
+  'اتعمل إعفاء مؤقت':'Temporary exemption granted',
+  'اتشال الإعفاء':'Exemption removed',
+  'هنشيل تطبيق التحقق بخطوتين من حساب ':'Remove the authenticator from ',
+  'عامل تحقق من الحساب':'an authenticator on the account',
+  'الحساب أصلاً مش مفعّل عليه تحقق بخطوتين':'The account has no two-step verification on',
+  'الباسورد نفسه مش هيتغير ولا هيتعرض لحد. نكمل؟':
+    'The password itself is not changed or shown to anyone. Continue?',
+  'مش قادر يفعّل دلوقتي':'Cannot enroll right now',
+  'فشل':'failed',
+
+  /* audit log */
+  'بنجيب السجل':'Loading the log',
+  'مش قادر أقرأ السجل':'Could not read the log',
+  'السجل فاضي':'The log is empty',
+  'سجل العمليات للأدمن ومدير النظام بس.':'The audit log is for admins and super admins only.',
+  'إنشاء':'Created',
+  'تعديل':'Edited',
+  'قطع':'Plots',
+  'مرفقات':'Attachments',
+  'متابعة':'Follow-up',
+
+  /* reports + exports */
+  'تصدير':'Export',
+  'تقرير المبيعات':'Sales report',
+  'تاريخ التصدير':'Exported',
+  'المؤشر':'Metric',
+  'القيمة':'Value',
+  'التقرير':'Report',
+  'اتنزل':'downloaded',
+  'المتصفح منع النافذة':'The browser blocked the window',
+  'اسمح بالـ':'Allow ',
+  'عدد الليدز':'Leads count',
+  'افتح التقارير الأول':'Open the reports first',
+  'ج.م':'EGP',
+
+  /* misc */
+  'اكتب إيميلك الأول':'Type your email first',
+  'قفلنا الجلسة بعد خمول. ادخل تاني وأي شغل محفوظ هتلاقيه زي ما هو.':
+    'We locked the session after a period of inactivity. Sign in again — everything you saved is still there.',
+  'أنا موجود':'I am here',
+  'فيه فورم مفتوح لسه متحفظش — احفظه دلوقتي أو اضغط «أنا موجود».':
+    'A form is open and unsaved — save it now, or tap "I am here".',
+  'لو مش شغال، سجّل خروج تلقائي.':'If you are away, you will be signed out.',
+  'ابدأ بأول ليد':'Start with your first lead',
+  'مش قادر أفتح الملف':'Could not open the file',
+  'فشل الحذف: ':'Delete failed: ',
+  'ك.ب':'KB',
+  'م.ب':'MB',
+  'الليد اتغيّر من حد تاني — بنحدّث الشاشة':'This lead changed by someone else — refreshing'
+});
+PATTERNS.push(
+  [/^الجلسة هتقفل بعد (.+)$/, (m) => `Session locks in ${m[1]}`],
+  [/^فاضل (\d+) كود صالح — (.+)$/, (m) => `${m[1]} codes left — ${t(m[2])}`],
+  [/^اتضاف (.+)$/, (m) => `Added ${m[1]}`],
+  [/^هنشيل الإعفاء من حساب (.+)\؟ هيتطلب منه تفعيل التحقق بخطوتين\.$/, (m) => `Remove the exemption from ${m[1]}? They will have to enroll in two-step verification.`],
+  [/^هنشيل تطبيق التحقق بخطوتين من حساب (.+)\؟$/, (m) => `Remove the authenticator from ${m[1]}?`],
+  [/^إعفاء مؤقت من التحقق بخطوتين لحساب (.+)$/, (m) => `Temporary two-step exemption for ${m[1]}`],
+  [/^مش قادر ألغي: (.+)$/, (m) => `Could not turn it off: ${m[1]}`],
+  [/^مش قادر: (.+)$/, (m) => `Could not: ${m[1]}`],
+  [/^آخر (\d+) يوم$/, (m) => `Last ${m[1]} days`]
+);
