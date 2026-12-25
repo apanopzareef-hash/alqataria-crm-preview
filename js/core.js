@@ -199,6 +199,11 @@ function navItems(){
   if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
   if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.reports, href:'#/audit' });
+  /* reserved slot — admin-only marketing screen (#/marketing). The screen itself is
+     built by a separate task; the route hook lives here so it slots in without touching
+     the shell, the drawer or the bottom nav.
+  if(['admin','superadmin'].includes(r)) items.push({ id:'marketing', ar:'التسويق', ic:IC.reports, href:'#/marketing' });
+  */
   items.push({ id:'security', ar:'الأمان', ic:IC.lock || IC.home, href:'#/security' });
   if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
