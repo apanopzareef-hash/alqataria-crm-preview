@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191512">
+<meta name="color-scheme" content="dark">
+<title>القطرية — مساعد الماركتنج (admin)</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Plex AR';src:url('assets/fonts/plex-ar-400.woff2') format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Plex AR';src:url('assets/fonts/plex-ar-600.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#191512; --bg-2:#14100D;
+  --surface:#201B17; --surface-2:#262019; --surface-3:#2C241D;
+  --border:#362C24; --border-2:#493C31;
+  --text:#F4ECE3; --text-2:#C4B7A9; --muted:#9C8F81;
+  --brand:#F2C39B; --brand-2:#FBE3C4; --accent:#DCA173; --accent-2:#B4723C;
+  --ok:#3DD68C; --ok-bg:rgba(61,214,140,.12);
+  --warn:#F5A524; --warn-bg:rgba(245,165,36,.12);
+  --bad:#F97066; --bad-bg:rgba(249,112,102,.12);
+  --cu:linear-gradient(135deg,#F7D8B6 0%,#DCA173 42%,#B4723C 100%);
+  --glass:linear-gradient(160deg,rgba(58,44,34,.72),rgba(32,26,21,.86));
+  --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:26px;
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 2px 6px rgba(0,0,0,.35),0 18px 34px -18px rgba(0,0,0,.65);
+  --sh-3:0 30px 70px -24px rgba(0,0,0,.8);
+  --font-ar:'Plex AR','SF Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+  --font-en:'Manrope','Plex AR',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --side:248px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--font-ar);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 100% -8%, rgba(242,195,155,.10), transparent 62%),
+    radial-gradient(760px 460px at 0% 0%, rgba(180,114,60,.08), transparent 60%),
+    var(--bg);
+  min-height:100vh}
+html[lang="en"] body{font-family:var(--font-en)}
+.num, .ltr{direction:ltr; unicode-bidi:isolate; font-family:var(--font-en); font-variant-numeric:tabular-nums}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:20px 14px;border-inline-end:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(38,32,25,.9),rgba(20,16,13,.94));display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px}
+.brand .mark{width:34px;height:34px;border-radius:11px;background:var(--cu);display:grid;place-items:center;color:#241a12;font-weight:800;font-size:15px;font-family:var(--font-en)}
+.brand b{font-size:14px;display:block;line-height:1.2}
+.brand span{font-size:11px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;color:var(--text-2);text-decoration:none;font-size:13px}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a.on{background:linear-gradient(100deg,rgba(220,161,115,.18),rgba(220,161,115,.04));color:var(--brand-2);
+  box-shadow:inset 0 0 0 1px rgba(220,161,115,.28)}
+.nav a svg{width:17px;height:17px;flex:0 0 auto;opacity:.9}
+.nav .lock{margin-inline-start:auto;font-size:9.5px;padding:1px 6px;border-radius:999px;border:1px solid rgba(220,161,115,.4);color:var(--brand);font-weight:700}
+.side .foot{margin-top:auto;padding:12px 10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.side .foot b{color:var(--text-2);display:block;font-size:12px}
+
+.main{min-width:0;padding:22px 26px 60px}
+.top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.top h1{font-size:24px;margin:0;letter-spacing:-.01em;font-weight:800}
+.top .sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.top .grow{flex:1 1 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--border-2);background:var(--surface-2);color:var(--text-2);border-radius:999px;
+  padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--cu);border-color:transparent;color:#241a12;font-weight:700}
+.chip.ghost{cursor:default;background:transparent}
+
+/* sample banner */
+.demo{display:flex;align-items:center;gap:10px;margin:14px 0 18px;padding:10px 14px;border-radius:var(--r-m);
+  border:1px dashed rgba(245,165,36,.45);background:rgba(245,165,36,.07);color:#F3D6A6;font-size:12.5px}
+.demo b{color:var(--warn)}
+.demo .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:0 0 auto;box-shadow:0 0 0 4px rgba(245,165,36,.15)}
+
+/* ---------- cards ---------- */
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r-l);padding:16px 16px 14px;
+  box-shadow:var(--sh-2);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(251,227,196,.28),transparent)}
+.sec{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:16.5px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sec .hint{font-size:11.5px;color:var(--muted)}
+.sec .line{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* KPI */
+.kpi .k-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .k-lab{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .k-val{font-size:26px;font-weight:800;font-family:var(--font-en);letter-spacing:-.02em;margin:6px 0 2px;direction:ltr;unicode-bidi:isolate}
+.kpi .k-val small{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.kpi .k-foot{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-2);flex-wrap:wrap}
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:rgba(61,214,140,.25)}
+.pill.warn{color:var(--warn);background:var(--warn-bg);border-color:rgba(245,165,36,.28)}
+.pill.bad{color:var(--bad);background:var(--bad-bg);border-color:rgba(249,112,102,.3)}
+.pill.mute{color:var(--muted);background:rgba(255,255,255,.04);border-color:var(--border-2)}
+.delta{font-size:11px;font-weight:700;direction:ltr;unicode-bidi:isolate;font-family:var(--font-en)}
+.delta.up{color:var(--ok)} .delta.down{color:var(--bad)} .delta.flat{color:var(--muted)}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--cu)}
+.bar i.warn{background:linear-gradient(90deg,#F5A524,#E07B39)}
+.bar i.bad{background:linear-gradient(90deg,#F97066,#C0392B)}
+.spark{width:100%;height:26px;display:block;margin-top:8px;opacity:.85}
+
+/* action cards */
+.act{display:grid;gap:10px;padding:15px 16px}
+.act .tag{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;width:max-content;
+  border:1px solid;text-transform:uppercase}
+.act .tag.scale{color:var(--ok);border-color:rgba(61,214,140,.35);background:var(--ok-bg)}
+.act .tag.stop{color:var(--bad);border-color:rgba(249,112,102,.35);background:var(--bad-bg)}
+.act .tag.fix{color:var(--warn);border-color:rgba(245,165,36,.35);background:var(--warn-bg)}
+.act .tag.test{color:var(--brand);border-color:rgba(220,161,115,.4);background:rgba(220,161,115,.1)}
+.act h3{margin:0;font-size:14px;font-weight:800;line-height:1.45}
+.act p{margin:0;font-size:12.5px;color:var(--text-2)}
+.act .why{font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.act .why b{color:var(--brand);font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.act .do{margin-top:2px;font-size:12px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:10px;padding:8px 10px}
+.act .do b{color:var(--brand-2)}
+
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
+.fs{position:relative;border-radius:14px;padding:12px 10px;background:linear-gradient(180deg,rgba(220,161,115,.16),rgba(220,161,115,.04));
+  border:1px solid rgba(220,161,115,.22);display:flex;flex-direction:column;gap:2px;min-width:0}
+.fs .n{font-size:10.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs .v{font-size:19px;font-weight:800;font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.fs .c{font-size:10.5px;color:var(--muted);font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.fs .cv{position:absolute;inset-inline-start:-14px;top:50%;translate:0 -50%;font-size:10px;color:var(--muted);
+  background:var(--bg);padding:1px 4px;border-radius:6px;border:1px solid var(--border);font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.fs:first-child .cv{display:none}
+.fs .bench{margin-top:6px;font-size:10px;color:var(--muted);border-top:1px dashed var(--border);padding-top:5px}
+.fs .bench b{color:var(--text-2);font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+
+/* tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.tbl th{text-align:start;font-weight:700;font-size:11px;color:var(--muted);padding:0 10px 8px;white-space:nowrap}
+.tbl td{padding:11px 10px;border-top:1px solid var(--border);vertical-align:middle}
+.tbl tr.row{cursor:pointer}
+.tbl tr.row:hover td{background:rgba(255,255,255,.03)}
+.tbl .who{display:flex;align-items:center;gap:9px;min-width:0}
+.tbl .ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;
+  background:var(--surface-3);border:1px solid var(--border-2);font-family:var(--font-en);flex:0 0 auto}
+.tbl .who b{display:block;font-size:12.5px;font-weight:700;line-height:1.3}
+.tbl .who span{display:block;font-size:10.5px;color:var(--muted)}
+.tbl td.n{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap}
+.tbl th.n{text-align:end}
+.tbl .sub td{background:rgba(0,0,0,.22);font-size:12px}
+.tbl .sub td:first-child{padding-inline-start:34px;color:var(--text-2)}
+.hide{display:none}
+
+/* allocation */
+.alloc{display:grid;gap:9px;margin-top:4px}
+.alloc .arow{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:12px}
+.alloc .track{height:22px;border-radius:8px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.alloc .track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:8px;background:var(--cu)}
+.alloc .track i.ghost{background:repeating-linear-gradient(45deg,rgba(242,195,155,.35),rgba(242,195,155,.35) 4px,transparent 4px,transparent 8px);
+  border:1px dashed rgba(242,195,155,.5)}
+.alloc .track em{position:absolute;inset-block:0;inset-inline-start:0;border-inline-end:1px dashed rgba(255,255,255,.55)}
+
+/* creative cards */
+.cr{display:grid;gap:10px}
+.cr .thumb{height:96px;border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--border-2);
+  background:linear-gradient(140deg,#3A2A1E,#241A13)}
+.cr .thumb span{position:absolute;inset-block-end:6px;inset-inline-start:8px;font-size:10px;color:#F7E3C9;
+  background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px;backdrop-filter:blur(4px)}
+.cr .thumb .sky{position:absolute;inset:0;background:
+  radial-gradient(150px 80px at 74% 24%,rgba(247,195,139,.55),transparent 72%),
+  linear-gradient(168deg,#4A3524 0%,#2A1E16 58%,#17110C 100%)}
+.cr .thumb .bld{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cr .thumb .glow{position:absolute;inset-block-start:12%;inset-inline-start:14%;width:34%;height:34%;
+  background:radial-gradient(circle,rgba(255,214,168,.55),transparent 70%);filter:blur(2px)}
+.cr h4{margin:0;font-size:12.5px;font-weight:700;line-height:1.4}
+.cr .m{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--font-en);direction:ltr}
+.cr .m b{color:var(--text-2);font-weight:700}
+.fmeter{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.fmeter i{display:block;height:100%;border-radius:99px}
+
+/* response time chart */
+.rt{display:grid;gap:10px}
+.rt .r{display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;font-size:11.5px}
+.rt .r .b{height:26px;border-radius:7px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.rt .r .b i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:7px}
+.rt .r .b em{position:absolute;inset-block:0;inset-inline-end:8px;display:grid;align-items:center;font-size:10.5px;
+  color:var(--text-2);font-style:normal;font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.rt .r .p{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate;color:var(--text-2);text-align:end}
+
+/* dictionary */
+.acc{display:grid;gap:8px}
+.item{border:1px solid var(--border);border-radius:var(--r-m);background:rgba(255,255,255,.02);overflow:hidden}
+.item>button{all:unset;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 14px;cursor:pointer}
+.item>button:hover{background:rgba(255,255,255,.03)}
+.item .nm{font-weight:700;font-size:13px}
+.item .en{font-size:11px;color:var(--muted);font-family:var(--font-en);direction:ltr}
+.item .bd{font-size:10.5px;color:var(--brand);border:1px solid rgba(220,161,115,.35);border-radius:999px;padding:1px 8px;
+  margin-inline-start:auto;white-space:nowrap;font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.item .cx{color:var(--muted);font-size:12px;transition:.2s}
+.item.open .cx{rotate:180deg}
+.item .body{display:none;padding:0 14px 14px;font-size:12.5px;color:var(--text-2)}
+.item.open .body{display:block}
+.item .body dl{display:grid;grid-template-columns:86px 1fr;gap:6px 10px;margin:0}
+.item .body dt{color:var(--muted);font-size:11.5px}
+.item .body dd{margin:0}
+.item .body code{font-family:var(--font-en);font-size:11.5px;background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+.item .body .src{font-size:10.5px;color:var(--muted);margin-top:8px;display:block}
+.item .body .src a{color:var(--muted)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.field{display:grid;gap:5px}
+.field label{font-size:11px;color:var(--muted)}
+.field input{font:inherit;font-family:var(--font-en);direction:ltr;background:var(--surface-2);border:1px solid var(--border-2);
+  color:var(--text);border-radius:10px;padding:9px 10px;width:100%}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(220,161,115,.18)}
+.calc-out{margin-top:12px;padding:12px 14px;border-radius:var(--r-m);border:1px solid rgba(220,161,115,.3);
+  background:linear-gradient(120deg,rgba(220,161,115,.14),rgba(220,161,115,.04));display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.calc-out .o{display:grid;gap:1px}
+.calc-out .o span{font-size:10.5px;color:var(--muted)}
+.calc-out .o b{font-size:19px;font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+
+/* sources */
+.srcs{display:grid;gap:8px;font-size:11.5px;color:var(--text-2)}
+.srcs a{color:var(--brand);text-decoration:none;border-bottom:1px dotted rgba(242,195,155,.4)}
+.srcs .s{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline}
+.srcs .s i{font-style:normal;color:var(--muted);font-size:10.5px;white-space:nowrap}
+
+.note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+/* mobile */
+@media (max-width:1080px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:4px;padding:10px 12px;overflow-x:auto;
+    border-inline-end:none;border-block-end:1px solid var(--border)}
+  .brand{padding:0 6px 0 0;flex:0 0 auto}
+  .brand span{display:none}
+  .nav{flex-direction:row;gap:2px}
+  .nav a{white-space:nowrap;padding:7px 10px;font-size:12px}
+  .nav a svg{width:15px;height:15px}
+  .nav a:nth-child(3),.nav a:nth-child(6){display:none}
+  .side .foot{display:none}
+  .main{padding:16px 14px 48px}
+  .top h1{font-size:20px}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fs .cv{display:none}
+  .calc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:14px 13px}
+  .tbl{font-size:12px}
+  .tbl thead{display:none}
+  .tbl tr.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--border)}
+  .tbl tr.row td{border:none;padding:2px 4px}
+  .tbl tr.row td.n{font-size:12.5px}
+  .tbl tr.row td.keep{grid-column:1/-1}
+  .tbl .sub td{padding:6px 4px}
+  .alloc .arow{grid-template-columns:78px 1fr 44px;font-size:11.5px}
+  .rt .r{grid-template-columns:76px 1fr 60px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">AQ</div>
+      <div><b>القطرية للتطوير العقاري</b><span>نظام إدارة المبيعات</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span data-en="Dashboard">لوحة التحكم</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2"/><path d="M16 7h5M18.5 4.5v5"/></svg><span data-en="Leads">الليدز</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-en="Follow-up">المتابعة</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span data-en="Sales">السيلز</span></a>
+      <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg><span data-en="Marketing">الماركتنج</span><span class="lock">ADMIN</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span data-en="Settings">الإعدادات</span></a>
+    </nav>
+    <div class="foot"><b data-en="Private screen">شاشة خاصة</b><span data-en="Only the admin account can open it">محدش بيفتحها غير حساب الأدمن</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="grow">
+        <h1 data-en="Marketing assistant">مساعد الماركتنج</h1>
+        <p class="sub" data-en="Where you stand, what is leaking money, and what to do this week — read from your leads, sales and ad accounts.">إنت واقف فين، إيه اللي بينزّف، وإيه اللي تعمله الأسبوع ده — مقروء من الليدز والسيلز وحسابات الإعلانات.</p>
+      </div>
+      <div class="chips" id="periods">
+        <button class="chip" data-period="7" data-en="7 days">٧ أيام</button>
+        <button class="chip on" data-period="30" data-en="30 days">٣٠ يوم</button>
+        <button class="chip" data-period="mtd" data-en="This month">الشهر الحالي</button>
+      </div>
+      <div class="chips">
+        <span class="chip ghost" data-en="Mock">موك</span>
+        <button class="chip" id="lang">EN</button>
+      </div>
+    </div>
+
+    <div class="demo">
+      <span class="dot"></span>
+      <div><b data-en="Sample data.">بيانات تجريبية.</b> <span data-en="Every number on this screen is illustrative, built to show how the screen reads — none of it is real spend, real leads or a real result.">كل رقم على الشاشة دي توضيحي، معمول عشان يوضّح الشاشة بتقرا إزاي — مفيش صرف حقيقي ولا ليدز حقيقية ولا نتيجة حقيقية.</span></div>
+    </div>
+
+    <!-- ============ 1. COMMAND ============ -->
+    <div class="sec"><h2 data-en="Where you stand now">إنت واقف فين دلوقتي</h2><span class="line"></span><span class="hint" data-en="against the month's target">مقابل هدف الشهر</span></div>
+    <div class="grid g4" id="kpis"></div>
+
+    <div class="sec"><h2 data-en="This week's decisions">قرارات الأسبوع</h2><span class="line"></span><span class="hint" data-en="one move each — no long lists">حركة واحدة لكل واحدة — مش قوائم طويلة</span></div>
+    <div class="grid g2" id="actions"></div>
+
+    <div class="sec"><h2 data-en="Where the money goes">الفلوس رايحة فين</h2><span class="line"></span><span class="hint" data-en="current split vs what the numbers support">التوزيع الحالي مقابل اللي الأرقام بتقوله</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="alloc" id="alloc"></div>
+        <div class="note" data-en="The striped bar is the suggested share; the solid one is what you spend today. Move it in steps of 10–15% a week, not all at once.">الشريط المخطط هو النصيب المقترح، والسادة هو اللي بتصرفه دلوقتي. اتحرّك بخطوات ١٠–١٥٪ في الأسبوع، مش مرة واحدة.</div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px">
+          <span data-en="Spend vs plan">الصرف مقابل الخطة</span><span id="pace-lab"></span>
+        </div>
+        <div class="bar" style="height:9px"><i id="pace-bar"></i></div>
+        <div class="grid g3" style="margin-top:14px" id="pace-boxes"></div>
+        <div class="note" id="pace-note"></div>
+      </div>
+    </div>
+
+    <!-- ============ 2. FUNNEL ============ -->
+    <div class="sec"><h2 data-en="The funnel, spend to contract">الفانل من الصرف للتعاقد</h2><span class="line"></span><span class="hint" data-en="count, cost per stage, and the band each stage should sit in">العدد، تكلفة كل مرحلة، والنطاق المفروض تكون فيه</span></div>
+    <div class="card">
+      <div class="funnel" id="funnel"></div>
+      <div class="note" id="funnel-note"></div>
+    </div>
+
+    <!-- ============ 3. CHANNELS ============ -->
+    <div class="sec"><h2 data-en="Channels and campaigns">القنوات والحملات</h2><span class="line"></span><span class="hint" data-en="tap a channel to see its campaigns">دوس على قناة تشوف حملاتها</span></div>
+    <div class="card" style="padding:16px 10px">
+      <table class="tbl">
+        <thead><tr>
+          <th data-en="Channel">القناة</th>
+          <th class="n" data-en="Spend">الصرف</th>
+          <th class="n" data-en="Leads">ليدز</th>
+          <th class="n">CPL</th>
+          <th class="n" data-en="Qualified">مؤهل</th>
+          <th class="n" data-en="Cost / qualified">تكلفة المؤهل</th>
+          <th class="n" data-en="Cost / visit">تكلفة الزيارة</th>
+          <th class="n" data-en="Verdict">الحكم</th>
+        </tr></thead>
+        <tbody id="channels"></tbody>
+      </table>
+      <div class="note" data-en="CPL alone decides nothing: TikTok can be the cheapest lead and the most expensive qualified lead in the same month.">CPL لوحده مبيقررش حاجة: تيك توك ممكن يبقى أرخص ليد وأغلى ليد مؤهل في نفس الشهر.</div>
+    </div>
+
+    <!-- ============ 4. CREATIVE ============ -->
+    <div class="sec"><h2 data-en="Creative and tests">الكرييتيف والتستات</h2><span class="line"></span><span class="hint" data-en="fatigue before it costs you">التعب قبل ما يكلّفك</span></div>
+    <div class="grid g4" id="creatives"></div>
+    <div class="card" style="margin-top:12px;padding:16px 10px">
+      <div style="padding:0 6px 8px;font-size:12.5px;font-weight:700" data-en="Live tests — and the rule that ends each one">تستات شغالة — والقاعدة اللي بتقفل كل واحد</div>
+      <table class="tbl">
+        <thead><tr><th data-en="Test">التست</th><th data-en="Budget">الميزانية</th><th data-en="Days left">فاضل</th><th data-en="Winner rule">قاعدة الفايز</th></tr></thead>
+        <tbody id="tests"></tbody>
+      </table>
+    </div>
+
+    <!-- ============ 5. LEAD QUALITY ============ -->
+    <div class="sec"><h2 data-en="Lead quality and follow-up">جودة الليد والمتابعة</h2><span class="line"></span><span class="hint" data-en="the cheapest place to fix the numbers">أرخص مكان تصلّح فيه الأرقام</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:10px" data-en="First contact time vs qualification">وقت أول تواصل مقابل التأهيل</div>
+        <div class="rt" id="rt"></div>
+        <div class="note" id="rt-note"></div>
+      </div>
+      <div class="card">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:10px" data-en="Lead quality by source">جودة الليد حسب المصدر</div>
+        <div class="rt" id="quality"></div>
+        <div class="note" id="quality-note"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px" id="sla-card"></div>
+
+    <div class="card" style="margin-top:12px;padding:16px 10px">
+      <div style="padding:0 6px 8px;font-size:12.5px;font-weight:700" data-en="What came in — last leads, read live from the sales queue">اللي داخل دلوقتي — آخر الليدز، مقروءة من طابور السيلز</div>
+      <table class="tbl">
+        <thead><tr><th data-en="When">الوقت</th><th data-en="Channel">القناة</th><th data-en="Lead">الليد</th><th data-en="First contact">أول تواصل</th><th data-en="Status">الحالة</th></tr></thead>
+        <tbody id="feed"></tbody>
+      </table>
+      <div class="note" data-en="Read from the CRM's own lead queue — the same rows sales sees, with the clock on them.">مقروءة من طابور الليدز في الـCRM نفسه — نفس السطور اللي السيلز شايفها، بس مع الساعة.</div>
+    </div>
+
+    <!-- ============ 6. CALCULATOR ============ -->
+    <div class="sec"><h2 data-en="Your cost ceiling">سقف التكلفة بتاعك</h2><span class="line"></span><span class="hint" data-en="the number that decides everything else">الرقم اللي بيحدد باقي الأرقام</span></div>
+    <div class="card">
+      <div class="calc">
+        <div class="field"><label data-en="Average deal value (EGP)">متوسط قيمة الصفقة (ج)</label><input id="c-deal" type="number" value="2400000"></div>
+        <div class="field"><label data-en="Your margin on the deal (EGP)">ربحك في الصفقة (ج)</label><input id="c-margin" type="number" value="180000"></div>
+        <div class="field"><label data-en="Leads → contract (%)">من ليد لتعاقد (٪)</label><input id="c-close" type="number" value="0.6" step="0.1"></div>
+        <div class="field"><label data-en="Marketing share of margin (%)">حصة الماركتنج من الربح (٪)</label><input id="c-share" type="number" value="12" step="1"></div>
+      </div>
+      <div class="calc-out">
+        <div class="o"><span data-en="Max cost per lead">أقصى تكلفة لليد</span><b id="c-out">—</b></div>
+        <div class="o"><span data-en="Max cost per qualified lead">أقصى تكلفة لليد المؤهل</span><b id="c-out2">—</b></div>
+        <div class="o"><span data-en="Max cost per contract">أقصى تكلفة للتعاقد</span><b id="c-out3">—</b></div>
+      </div>
+      <div class="note" data-en="Formula: margin × marketing share ÷ contracts per 100 leads. Whatever the agency's CPL is, above this line every extra lead costs you money, not just time.">المعادلة: الربح × حصة الماركتنج ÷ عدد التعاقدات لكل ١٠٠ ليد. أي CPL فوق الخط ده بيكلّفك فلوس مش وقت بس.</div>
+    </div>
+
+    <!-- ============ 7. DICTIONARY ============ -->
+    <div class="sec"><h2 data-en="What each number means and what it decides">كل رقم معناه إيه وبيقرر إيه</h2><span class="line"></span><span class="hint" data-en="open any metric">افتح أي مقياس</span></div>
+    <div class="acc" id="dict"></div>
+
+    <!-- ============ 8. SOURCES ============ -->
+    <div class="sec"><h2 data-en="Where the bands come from">النطاقات دي جاية منين</h2><span class="line"></span><span class="hint" data-en="every range is sourced, nothing invented">كل نطاق له مصدر، مفيش رقم مخترع</span></div>
+    <div class="card"><div class="srcs" id="srcs"></div></div>
+
+    <div class="note" style="margin-top:22px" data-en="Benchmarks are reference bands, not promises: they come from agency accounts and industry reports, and Egypt-specific figures are marked. Your own history beats any band after 60 days of spend.">النطاقات دي مراجع مش وعود: جاية من حسابات وكالات وتقارير صناعة، والأرقام المصرية متعلّمة. بعد ٦٠ يوم صرف، تاريخك إنت يغلب أي نطاق.</div>
+  </main>
+</div>
+<script>
+/* ============================================================
+   Al Qataria — marketing assistant mock
+   Sample data only. No live connection, no real figures.
+   ============================================================ */
+let LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar';
+const T = o => (LANG === 'ar' ? o.ar : o.en);
+const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const egp = (n, d = 0) => fmt(n, d) + (LANG === 'ar' ? ' ج' : ' EGP');
+const pc = (n, d = 0) => fmt(n, d) + '%';
+
+/* ---------------- sample data ---------------- */
+const PLAN = { spend: 45000, leads: 200, contracts: 2, cpl: 130 };
+const CEIL = { cpl: 130, cq: 283, contract: 21600 }; // from the calculator, sample inputs
+
+const DATA = {
+  '30': {
+    label: { ar: '٣٠ يوم', en: '30 days' },
+    ch: [
+      { id: 'meta', nm: { ar: 'ميتا — فيسبوك + إنستجرام', en: 'Meta — Facebook + Instagram' }, ic: 'M', spend: 28000, imp: 190000, clicks: 4700, leads: 112, q: 49, visits: 11, res: 2, deals: 1 },
+      { id: 'google', nm: { ar: 'جوجل — بحث', en: 'Google — Search' }, ic: 'G', spend: 9000, imp: 26000, clicks: 1150, leads: 29, q: 21, visits: 6, res: 1, deals: 0 },
+      { id: 'tiktok', nm: { ar: 'تيك توك', en: 'TikTok' }, ic: 'T', spend: 3500, imp: 140000, clicks: 2600, leads: 21, q: 4, visits: 1, res: 0, deals: 0 },
+      { id: 'wa', nm: { ar: 'واتساب — كليك تو شات', en: 'WhatsApp — click to chat' }, ic: 'W', spend: 1500, imp: 9000, clicks: 78, leads: 14, q: 7, visits: 2, res: 0, deals: 0 }
+    ],
+    prev: { spend: 38000, leads: 172, q: 88, visits: 21, res: 3, deals: 2 }
+  },
+  '7': {
+    label: { ar: '٧ أيام', en: '7 days' },
+    ch: [
+      { id: 'meta', nm: { ar: 'ميتا — فيسبوك + إنستجرام', en: 'Meta — Facebook + Instagram' }, ic: 'M', spend: 6600, imp: 44000, clicks: 1080, leads: 26, q: 11, visits: 2, res: 0, deals: 0 },
+      { id: 'google', nm: { ar: 'جوجل — بحث', en: 'Google — Search' }, ic: 'G', spend: 2100, imp: 6100, clicks: 270, leads: 7, q: 5, visits: 1, res: 0, deals: 0 },
+      { id: 'tiktok', nm: { ar: 'تيك توك', en: 'TikTok' }, ic: 'T', spend: 800, imp: 33000, clicks: 610, leads: 5, q: 1, visits: 0, res: 0, deals: 0 },
+      { id: 'wa', nm: { ar: 'واتساب — كليك تو شات', en: 'WhatsApp — click to chat' }, ic: 'W', spend: 300, imp: 2000, clicks: 18, leads: 3, q: 1, visits: 0, res: 0, deals: 0 }
+    ],
+    prev: { spend: 9100, leads: 44, q: 21, visits: 4, res: 1, deals: 0 }
+  },
+  'mtd': {
+    label: { ar: 'الشهر الحالي', en: 'This month' },
+    ch: [
+      { id: 'meta', nm: { ar: 'ميتا — فيسبوك + إنستجرام', en: 'Meta — Facebook + Instagram' }, ic: 'M', spend: 23300, imp: 158000, clicks: 3900, leads: 94, q: 41, visits: 9, res: 2, deals: 1 },
+      { id: 'google', nm: { ar: 'جوجل — بحث', en: 'Google — Search' }, ic: 'G', spend: 7500, imp: 21000, clicks: 950, leads: 24, q: 18, visits: 5, res: 1, deals: 0 },
+      { id: 'tiktok', nm: { ar: 'تيك توك', en: 'TikTok' }, ic: 'T', spend: 2900, imp: 116000, clicks: 2150, leads: 18, q: 3, visits: 1, res: 0, deals: 0 },
+      { id: 'wa', nm: { ar: 'واتساب — كليك تو شات', en: 'WhatsApp — click to chat' }, ic: 'W', spend: 1300, imp: 7600, clicks: 66, leads: 12, q: 5, visits: 2, res: 0, deals: 0 }
+    ],
+    prev: { spend: 31500, leads: 143, q: 73, visits: 17, res: 2, deals: 1 }
+  }
+};
+
+const SUB = {
+  meta: [
+    { nm: { ar: 'بروبكتنج — برود', en: 'Prospecting — broad' }, spend: 18200, leads: 74, q: 31, visits: 7, freq: 3.1, verdict: 'ok' },
+    { nm: { ar: 'ريتارجتنج — ١٤ يوم', en: 'Retargeting — 14 days' }, spend: 5600, leads: 26, q: 14, visits: 3, freq: 5.2, verdict: 'warn' },
+    { nm: { ar: 'فيلا الساحل — Broad', en: 'North Coast villa — broad' }, spend: 4200, leads: 12, q: 4, visits: 1, freq: 4.6, verdict: 'bad' }
+  ],
+  google: [
+    { nm: { ar: 'كلمات المشروع', en: 'Project keywords' }, spend: 5100, leads: 18, q: 14, visits: 4, freq: null, verdict: 'ok' },
+    { nm: { ar: 'كلمات عامة — شقق للبيع', en: 'Generic — apartments for sale' }, spend: 3900, leads: 11, q: 7, visits: 2, freq: null, verdict: 'warn' }
+  ],
+  tiktok: [{ nm: { ar: 'فيديو واكثرو', en: 'Walkthrough video' }, spend: 3500, leads: 21, q: 4, visits: 1, freq: 2.4, verdict: 'warn' }],
+  wa: [{ nm: { ar: 'رسائل من صفحة المشروع', en: 'Messages from the project page' }, spend: 1500, leads: 14, q: 7, visits: 2, freq: null, verdict: 'ok' }]
+};
+
+const CREATIVES = [
+  { nm: { ar: 'فيديو — البلاتس من الجو', en: 'Video — drone over the plots' }, fmt: { ar: 'فيديو ١٥ث', en: 'Video 15s' }, freq: 2.1, ctr: 2.9, cpl: 212, fat: 22, st: 'ok', stt: { ar: 'شغال', en: 'Healthy' } },
+  { nm: { ar: 'صورة — واجهة المشروع', en: 'Image — project frontage' }, fmt: { ar: 'صورة', en: 'Image' }, freq: 3.2, ctr: 1.8, cpl: 288, fat: 58, st: 'warn', stt: { ar: 'بدأ يتعب', en: 'Wearing' } },
+  { nm: { ar: 'كاروسيل — التقسيط', en: 'Carousel — instalments' }, fmt: { ar: 'كاروسيل ٥', en: 'Carousel 5' }, freq: 4.6, ctr: 1.1, cpl: 410, fat: 88, st: 'bad', stt: { ar: 'متعب', en: 'Fatigued' } },
+  { nm: { ar: 'فيديو — رأي عميل', en: 'Video — client testimonial' }, fmt: { ar: 'فيديو ٣٠ث', en: 'Video 30s' }, freq: 1.4, ctr: 3.4, cpl: 198, fat: 12, st: 'ok', stt: { ar: 'جديد', en: 'Fresh' } }
+];
+
+const TESTS = [
+  { nm: { ar: 'فيديو مقابل صورة — ميتا', en: 'Video vs image — Meta' }, b: 2000, d: 4, rule: { ar: 'الفايز: CPL أقل ٢٠٪ بعد ٥٠ ليد', en: 'Winner: 20% lower CPL after 50 leads' } },
+  { nm: { ar: 'نموذج فوري مقابل صفحة هبوط', en: 'Instant form vs landing page' }, b: 1500, d: 6, rule: { ar: 'الفايز: تكلفة المؤهل أقل، مش CPL', en: 'Winner: lower cost per qualified lead, not CPL' } },
+  { nm: { ar: 'كلمات المشروع مقابل العامة — جوجل', en: 'Project vs generic keywords — Google' }, b: 1200, d: 9, rule: { ar: 'الفايز: تكلفة الزيارة أقل ٣٠٪', en: 'Winner: 30% lower cost per visit' } }
+];
+
+const RT = [
+  { b: { ar: 'أقل من ٥ دقايق', en: 'Under 5 min' }, share: 22, q: 61, st: 'ok' },
+  { b: { ar: '٥–٣٠ دقيقة', en: '5–30 min' }, share: 18, q: 54, st: 'ok' },
+  { b: { ar: '٣٠–٦٠ دقيقة', en: '30–60 min' }, share: 19, q: 44, st: 'warn' },
+  { b: { ar: '١–٣ ساعات', en: '1–3 hours' }, share: 24, q: 31, st: 'warn' },
+  { b: { ar: 'أكثر من ٣ ساعات', en: 'Over 3 hours' }, share: 17, q: 19, st: 'bad' }
+];
+
+const QUALITY = [
+  { b: { ar: 'جوجل — بحث', en: 'Google — search' }, share: 72, q: 72, st: 'ok', extra: { ar: '٦٪ رقم غلط', en: '6% wrong number' } },
+  { b: { ar: 'واتساب', en: 'WhatsApp' }, share: 50, q: 50, st: 'ok', extra: { ar: '٩٪ رقم غلط', en: '9% wrong number' } },
+  { b: { ar: 'ميتا', en: 'Meta' }, share: 44, q: 44, st: 'warn', extra: { ar: '١٢٪ رقم غلط', en: '12% wrong number' } },
+  { b: { ar: 'تيك توك', en: 'TikTok' }, share: 19, q: 19, st: 'bad', extra: { ar: '٣٤٪ رقم غلط', en: '34% wrong number' } }
+];
+</script>
+<script>
+/* ---------------- derived numbers ---------------- */
+function totals(d) {
+  const t = { spend: 0, imp: 0, clicks: 0, leads: 0, q: 0, visits: 0, res: 0, deals: 0 };
+  d.ch.forEach(c => Object.keys(t).forEach(k => t[k] += c[k]));
+  return t;
+}
+const per = (cost, n) => (n ? cost / n : 0);
+function metrics(d) {
+  const t = totals(d);
+  return {
+    ...t,
+    cpm: per(t.spend, t.imp) * 1000,
+    cpc: per(t.spend, t.clicks),
+    ctr: per(t.clicks, t.imp) * 100,
+    cvr: per(t.leads, t.clicks) * 100,
+    cpl: per(t.spend, t.leads),
+    cq: per(t.spend, t.q),
+    cpv: per(t.spend, t.visits),
+    cpres: per(t.spend, t.res),
+    cpdeal: per(t.spend, t.deals),
+    qrate: per(t.q, t.leads) * 100,
+    vrate: per(t.visits, t.leads) * 100,
+    rrate: per(t.res, t.visits) * 100,
+    drate: per(t.deals, t.res) * 100
+  };
+}
+let PERIOD = '30', M = metrics(DATA['30']), P = DATA['30'].prev;
+const delta = (now, was) => (was ? ((now - was) / was) * 100 : 0);
+const dcls = (v, goodDown = true) => (Math.abs(v) < 2 ? 'flat' : (v < 0) === goodDown ? 'up' : 'down');
+const dTxt = (v, d = 0) => (v > 0 ? '+' : '') + fmt(v, d) + '%';
+
+/* ---------------- KPI ---------------- */
+function kpi(o) {
+  return `<div class="card kpi">
+    <div class="k-top"><div class="k-lab">${o.lab}</div><span class="pill ${o.st}">${o.pill}</span></div>
+    <div class="k-val">${o.val}${o.unit ? `<small>${o.unit}</small>` : ''}</div>
+    <div class="k-foot">${o.foot}</div>
+    ${o.bar !== undefined ? `<div class="bar"><i class="${o.barcls || ''}" style="width:${Math.min(100, o.bar)}%"></i></div>` : ''}
+    ${o.spark ? o.spark : ''}
+  </div>`;
+}
+function sparkline(vals, color) {
+  const w = 200, h = 26, mx = Math.max(...vals), mn = Math.min(...vals);
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * w},${h - ((v - mn) / (mx - mn || 1)) * (h - 4) - 2}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function renderKPIs() {
+  const spendBar = (M.spend / PLAN.spend) * 100;
+  const leadBar = (M.leads / PLAN.leads) * 100;
+  const cards = [
+    kpi({
+      lab: T({ ar: 'الصرف', en: 'Spend' }), val: fmt(M.spend), unit: T({ ar: 'ج', en: 'EGP' }),
+      pill: T({ ar: 'ماشي على الخطة', en: 'On plan' }), st: spendBar > 100 ? 'warn' : 'ok',
+      foot: `<span class="delta ${dcls(delta(M.spend, P.spend))}">${dTxt(delta(M.spend, P.spend))}</span><span>${T({ ar: 'عن الفترة اللي فاتت', en: 'vs previous period' })}</span>`,
+      bar: spendBar, barcls: spendBar > 100 ? 'warn' : '',
+      spark: sparkline([28, 31, 30, 35, 33, 38, M.spend / 1000], 'rgba(242,195,155,.55)')
+    }),
+    kpi({
+      lab: T({ ar: 'ليدز', en: 'Leads' }), val: fmt(M.leads), unit: T({ ar: `من ${PLAN.leads}`, en: `of ${PLAN.leads}` }),
+      pill: leadBar >= 90 ? T({ ar: 'قرب الهدف', en: 'Near target' }) : T({ ar: 'متأخر', en: 'Behind' }),
+      st: leadBar >= 90 ? 'ok' : 'warn',
+      foot: `<span class="delta ${dcls(delta(M.leads, P.leads))}">${dTxt(delta(M.leads, P.leads))}</span><span>${T({ ar: 'والهدف ' + PLAN.leads + ' ليد', en: 'target ' + PLAN.leads })}</span>`,
+      bar: leadBar, barcls: leadBar >= 90 ? '' : 'warn',
+      spark: sparkline([140, 150, 168, 160, 172, 176, M.leads], 'rgba(61,214,140,.6)')
+    }),
+    kpi({
+      lab: 'CPL', val: fmt(M.cpl), unit: T({ ar: 'ج / ليد', en: 'EGP / lead' }),
+      pill: M.cpl > CEIL.cpl ? T({ ar: 'فوق السقف', en: 'Over ceiling' }) : T({ ar: 'تحت السقف', en: 'Under ceiling' }),
+      st: M.cpl > CEIL.cpl * 1.3 ? 'bad' : M.cpl > CEIL.cpl ? 'warn' : 'ok',
+      foot: `<span class="delta ${dcls(delta(M.cpl, per(P.spend, P.leads)))}">${dTxt(delta(M.cpl, per(P.spend, P.leads)))}</span><span>${T({ ar: 'والسقف ' + CEIL.cpl + ' ج', en: 'ceiling ' + CEIL.cpl + ' EGP' })}</span>`,
+      bar: (CEIL.cpl / M.cpl) * 100, barcls: 'bad',
+      spark: sparkline([210, 226, 231, 244, 238, 245, M.cpl], 'rgba(249,112,102,.6)')
+    }),
+    kpi({
+      lab: T({ ar: 'تعاقدات', en: 'Contracts' }), val: fmt(M.deals), unit: T({ ar: `من ${PLAN.contracts}`, en: `of ${PLAN.contracts}` }),
+      pill: M.deals >= PLAN.contracts ? T({ ar: 'الهدف اتحقق', en: 'Target hit' }) : T({ ar: 'ناقص تعاقد', en: 'One short' }),
+      st: M.deals >= PLAN.contracts ? 'ok' : 'warn',
+      foot: `<span class="delta ${dcls(delta(M.deals, P.deals))}">${dTxt(delta(M.deals, P.deals))}</span><span>${T({ ar: 'تكلفة التعاقد ' + fmt(M.cpdeal) + ' ج', en: 'cost per contract ' + fmt(M.cpdeal) + ' EGP' })}</span>`,
+      bar: (M.deals / PLAN.contracts) * 100, barcls: 'warn',
+      spark: sparkline([1, 0, 1, 1, 0, 1, M.deals], 'rgba(220,161,115,.65)')
+    })
+  ];
+  document.getElementById('kpis').innerHTML = cards.join('');
+}
+
+/* ---------------- actions ---------------- */
+function renderActions() {
+  const A = [
+    {
+      tag: 'stop', tt: T({ ar: 'أوقف', en: 'Stop' }),
+      h: T({ ar: 'أوقف «فيلا الساحل — Broad» بعد ما البديل يشتغل', en: 'Stop “North Coast villa — broad” once the replacement is live' }),
+      why: T({ ar: 'تكلفة المؤهل <b>1,633 ج</b> — ٣ أضعاف المتوسط. Frequency <b>4.6</b>، والـ CPL زاد ٦٢٪ في ٧ أيام.', en: 'Cost per qualified lead <b>1,633 EGP</b> — 3× the average. Frequency <b>4.6</b>, CPL up 62% in 7 days.' }),
+      d: T({ ar: 'شغّل الفيديو الجديد الأول، وبعد ٣ أيام اقفل الحملة دي. الفلوس تروح على «بروبكتنج — برود».', en: 'Launch the new video first, then close this campaign after 3 days. Move the money to “Prospecting — broad”.' })
+    },
+    {
+      tag: 'scale', tt: T({ ar: 'زوّد', en: 'Scale' }),
+      h: T({ ar: 'زوّد جوجل ٣٠٪ — أرخص ليد مؤهل عندك', en: 'Add 30% to Google — your cheapest qualified lead' }),
+      why: T({ ar: 'تكلفة المؤهل <b>431 ج</b> مقابل 519 ج للمتوسط، ونسبة التأهيل <b>72٪</b> مقابل 46٪.', en: 'Cost per qualified lead <b>431 EGP</b> vs 519 average, qualification <b>72%</b> vs 46%.' }),
+      d: T({ ar: 'زوّد ٣٠٪ بس، وراقب تكلفة الزيارة مش الليد. لو ثبتت أسبوعين، زوّد تاني.', en: 'Add 30% only, and watch cost per visit, not CPL. If it holds for two weeks, add again.' })
+    },
+    {
+      tag: 'fix', tt: T({ ar: 'صلّح', en: 'Fix' }),
+      h: T({ ar: 'المتابعة: ٤١٪ من الليدز أول تواصل بعد ساعة', en: 'Follow-up: 41% of leads get their first contact after an hour' }),
+      why: T({ ar: 'اللي بنرد عليه في ساعة بنأهله <b>~٧ أضعاف</b> اللي بنتأخر عليه يوم. الفرق هنا ≈ <b>٩ ليدز مؤهلة</b> الشهر ده.', en: 'Leads contacted within an hour are <b>~7×</b> as likely to qualify as those left a day. Here that gap is ≈ <b>9 qualified leads</b> a month.' }),
+      d: T({ ar: 'قاعدة: أول محاولة في ٥ دقايق، ٣ محاولات في أول ساعة، ورسالة واتساب لو مفيش رد.', en: 'Rule: first attempt in 5 minutes, three attempts in the first hour, WhatsApp if no answer.' })
+    },
+    {
+      tag: 'test', tt: T({ ar: 'اختبر', en: 'Test' }),
+      h: T({ ar: 'الفيديو بيجيب ليد أرخص ٣٦٪ من الصورة', en: 'Video is bringing leads 36% cheaper than the image' }),
+      why: T({ ar: 'فيديو <b>212 ج</b> مقابل صورة <b>330 ج</b> لنفس الجمهور والعرض، على ٥٠ ليد لكل واحد.', en: 'Video <b>212 EGP</b> vs image <b>330 EGP</b> for the same audience and offer, 50 leads each.' }),
+      d: T({ ar: 'اقفل الصورة وحوّل ميزانيتها لفيديو تاني — مش لنفس الفيديو، عشان ما يتعبش.', en: 'Retire the image and move its budget to a second video — not the same one, so it does not fatigue.' })
+    }
+  ];
+  document.getElementById('actions').innerHTML = A.map(a => `
+    <div class="card act">
+      <span class="tag ${a.tag}">${a.tt}</span>
+      <h3>${a.h}</h3>
+      <p>${a.d}</p>
+      <div class="why">${a.why}</div>
+    </div>`).join('');
+}
+
+/* ---------------- allocation + pacing ---------------- */
+function renderAlloc() {
+  const rows = DATA[PERIOD].ch.map(c => {
+    const share = (c.spend / M.spend) * 100;
+    const cq = per(c.spend, c.q);
+    const want = c.id === 'google' ? share + 9 : c.id === 'meta' ? share - 3 : c.id === 'tiktok' ? Math.max(2, share - 6) : share;
+    return `<div class="arow">
+      <span>${c.nm[LANG]}</span>
+      <div class="track"><i style="width:${share}%"></i><i class="ghost" style="width:${want}%"></i><em style="inset-inline-start:${want}%"></em></div>
+      <span class="ltr" style="text-align:end;color:var(--muted)">${fmt(share)}%</span>
+    </div>`;
+  });
+  document.getElementById('alloc').innerHTML = rows.join('');
+}
+function renderPace() {
+  const p = (M.spend / PLAN.spend) * 100;
+  const bar = document.getElementById('pace-bar');
+  bar.style.width = Math.min(100, p) + '%';
+  bar.className = p > 100 ? 'warn' : '';
+  document.getElementById('pace-lab').textContent = `${fmt(M.spend)} / ${fmt(PLAN.spend)} ${T({ ar: 'ج', en: 'EGP' })} · ${fmt(p)}%`;
+  document.getElementById('pace-boxes').innerHTML = [
+    [T({ ar: 'صرفت', en: 'Spent' }), fmt(M.spend) + T({ ar: ' ج', en: ' EGP' })],
+    [T({ ar: 'فاضل من الخطة', en: 'Left in plan' }), fmt(Math.max(0, PLAN.spend - M.spend)) + T({ ar: ' ج', en: ' EGP' })],
+    [T({ ar: 'باقي أيام', en: 'Days left' }), PERIOD === '30' ? '0' : PERIOD === '7' ? '0' : '5']
+  ].map(([k, v]) => `<div><div style="font-size:10.5px;color:var(--muted)">${k}</div><div class="ltr" style="font-size:15px;font-weight:800">${v}</div></div>`).join('');
+  document.getElementById('pace-note').innerHTML = p > 95
+    ? T({ ar: 'الصرف ماشي أسرع من الليدز. لو قفلت الشهر كده، الليد هيطلع أغلى من السقف.', en: 'Spend is running ahead of leads. Finish the month like this and the lead lands above your ceiling.' })
+    : T({ ar: 'الصرف والليدز ماشيين مع بعض. الفرق الحقيقي مش في السرعة، في جودة الليد اللي بتدخل.', en: 'Spend and leads are moving together. The real gap is not speed, it is the quality of the lead coming in.' });
+}
+</script>
+<script>
+/* ---------------- funnel ---------------- */
+function renderFunnel() {
+  const st = [
+    { n: { ar: 'الصرف', en: 'Spend' }, v: fmt(M.spend) + ' ج', c: '—', bench: null },
+    { n: { ar: 'ظهور', en: 'Impressions' }, v: fmt(M.imp), c: 'CPM ' + fmt(M.cpm), bench: { ar: '120–240 ج', en: '120–240 EGP' } },
+    { n: { ar: 'نقرة', en: 'Clicks' }, v: fmt(M.clicks), c: 'CPC ' + fmt(M.cpc, 1), bench: { ar: 'CTR 1–2.5٪', en: 'CTR 1–2.5%' } },
+    { n: { ar: 'ليد', en: 'Leads' }, v: fmt(M.leads), c: 'CPL ' + fmt(M.cpl), bench: { ar: '250–500 ج', en: '250–500 EGP' } },
+    { n: { ar: 'ليد مؤهل', en: 'Qualified' }, v: fmt(M.q), c: 'CQRL ' + fmt(M.cq), bench: { ar: '50٪ تأهيل', en: '50% rate' } },
+    { n: { ar: 'زيارة', en: 'Site visit' }, v: fmt(M.visits), c: 'CPV ' + fmt(M.cpv), bench: { ar: '10–20٪ من الليد', en: '10–20% of leads' } },
+    { n: { ar: 'تعاقد', en: 'Contract' }, v: fmt(M.deals), c: 'CPC ' + fmt(M.cpdeal), bench: { ar: '2–5٪ من الليد', en: '2–5% of leads' } }
+  ];
+  const cv = [null, null, M.ctr, M.cvr, M.qrate, M.vrate, M.drate];
+  document.getElementById('funnel').innerHTML = st.map((s, i) => `
+    <div class="fs">
+      ${cv[i] !== null ? `<span class="cv">${fmt(cv[i], 1)}%</span>` : ''}
+      <div class="n">${T(s.n)}</div>
+      <div class="v">${s.v}</div>
+      <div class="c">${s.c}</div>
+      ${s.bench ? `<div class="bench">${T({ ar: 'المعتاد', en: 'band' })} <b>${T(s.bench)}</b></div>` : '<div class="bench" style="opacity:.5">—</div>'}
+    </div>`).join('');
+  document.getElementById('funnel-note').innerHTML = T({
+    ar: `الفانل بيقول أهم حاجة في سطر: <b>${fmt(M.leads / Math.max(1, M.deals))} ليد لكل تعاقد</b>، و<b>${fmt(M.visits / Math.max(1, M.deals))} زيارة لكل تعاقد</b>. الزيارة هي اللي بتتحول، مش الليد — فأي ميزانية بتجيب ليد بدون زيارة بتدفع لنفسها مرتين.`,
+    en: `One line carries the whole funnel: <b>${fmt(M.leads / Math.max(1, M.deals))} leads per contract</b> and <b>${fmt(M.visits / Math.max(1, M.deals))} visits per contract</b>. It is the visit that converts, not the lead — so budget that buys leads without visits pays for itself twice.`
+  });
+}
+
+/* ---------------- channels ---------------- */
+function verdict(c) {
+  const cq = per(c.spend, c.q), avg = M.cq;
+  if (cq < avg * 0.9) return { t: T({ ar: 'زوّد', en: 'Scale' }), cls: 'ok' };
+  if (cq > avg * 1.3) return { t: T({ ar: 'أوقف / صلّح', en: 'Stop / fix' }), cls: 'bad' };
+  return { t: T({ ar: 'كمّل و راقب', en: 'Hold' }), cls: 'warn' };
+}
+let OPEN = 'meta';
+function renderChannels() {
+  const rows = DATA[PERIOD].ch.map(c => {
+    const cq = per(c.spend, c.q), cpv = per(c.spend, c.visits), v = verdict(c);
+    const subs = (SUB[c.id] || []);
+    const open = OPEN === c.id;
+    const subRows = subs.map(s => {
+      const sq = per(s.spend, s.q);
+      return `<tr class="sub"><td>${s.nm[LANG]}${s.freq ? ` <span style="color:var(--muted);font-size:10px;font-family:var(--font-en)">· freq ${fmt(s.freq, 1)}</span>` : ''}</td><td class="n">${fmt(s.spend)}</td><td class="n">${fmt(s.leads)}</td>
+        <td class="n">${fmt(per(s.spend, s.leads))}</td><td class="n">${fmt(s.q)}</td><td class="n">${fmt(sq)}</td>
+        <td class="n">${fmt(per(s.spend, s.visits))}</td><td class="n"><span class="pill ${s.verdict}">${s.verdict === 'ok' ? T({ ar: 'كمّل', en: 'Keep' }) : s.verdict === 'warn' ? T({ ar: 'راقب', en: 'Watch' }) : T({ ar: 'اقفل', en: 'Close' })}</span></td></tr>`;
+    }).join('');
+    return `<tr class="row" data-ch="${c.id}">
+        <td class="keep"><div class="who"><span class="ico">${c.ic}</span><div><b>${c.nm[LANG]}</b><span>${fmt(c.spend / M.spend * 100)}% ${T({ ar: 'من الصرف', en: 'of spend' })}</span></div></div></td>
+        <td class="n">${fmt(c.spend)}</td><td class="n">${fmt(c.leads)}</td><td class="n">${fmt(per(c.spend, c.leads))}</td>
+        <td class="n">${fmt(c.q)}</td><td class="n">${fmt(cq)}</td><td class="n">${fmt(cpv)}</td>
+        <td class="n"><span class="pill ${v.cls}">${v.t}</span></td>
+      </tr>${open ? subRows : ''}`;
+  }).join('');
+  document.getElementById('channels').innerHTML = rows;
+  document.querySelectorAll('tr.row').forEach(tr => tr.onclick = () => { OPEN = OPEN === tr.dataset.ch ? '' : tr.dataset.ch; renderChannels(); });
+}
+
+/* ---------------- creative ---------------- */
+function renderCreatives() {
+  document.getElementById('creatives').innerHTML = CREATIVES.map(c => `
+    <div class="card cr">
+      <div class="thumb"><div class="sky"></div><div class="glow"></div>
+        <svg class="bld" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 100V64h16v9h13V49h19v15h15V71h17V41h15v22h19V57h13v13h19V67h22v33Z" fill="rgba(9,6,4,.6)"/>
+          <path d="M0 100V80h24v-8h17v10h19v-6h21v12h19v-10h19v8h23v14Z" fill="rgba(6,4,3,.85)"/>
+        </svg><span>${T(c.fmt)}</span></div>
+      <h4>${T(c.nm)}</h4>
+      <div class="m"><span>freq <b>${fmt(c.freq, 1)}</b></span><span>CTR <b>${fmt(c.ctr, 1)}%</b></span><span>CPL <b>${fmt(c.cpl)}</b></span></div>
+      <div class="fmeter"><i style="width:${c.fat}%;background:${c.st === 'bad' ? 'linear-gradient(90deg,#F97066,#C0392B)' : c.st === 'warn' ? 'linear-gradient(90deg,#F5A524,#E07B39)' : 'linear-gradient(90deg,#3DD68C,#1F9D63)'}"></i></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="pill ${c.st}">${T(c.stt)}</span>
+        <span style="font-size:10.5px;color:var(--muted)">${T({ ar: 'تعب الإعلان', en: 'fatigue' })}</span>
+      </div>
+    </div>`).join('');
+}
+function renderTests() {
+  document.getElementById('tests').innerHTML = TESTS.map(t => `
+    <tr class="row"><td>${T(t.nm)}</td><td class="n">${fmt(t.b)} ${T({ ar: 'ج', en: 'EGP' })}</td>
+    <td class="n">${t.d} ${T({ ar: 'يوم', en: 'days' })}</td><td style="color:var(--text-2)">${T(t.rule)}</td></tr>`).join('');
+}
+</script>
+<script>
+/* ---------------- response time + quality ---------------- */
+function renderRT() {
+  document.getElementById('rt').innerHTML = RT.map(r => `
+    <div class="r"><span>${T(r.b)}</span>
+      <div class="b"><i style="width:${r.q}%;background:${r.st === 'bad' ? 'linear-gradient(90deg,#F97066,#C0392B)' : r.st === 'warn' ? 'linear-gradient(90deg,#F5A524,#E07B39)' : 'linear-gradient(90deg,#3DD68C,#1F9D63)'}"></i><em>${r.q}% ${T({ ar: 'تأهيل', en: 'qual.' })}</em></div>
+      <span class="p">${r.share}%</span></div>`).join('');
+  document.getElementById('rt-note').innerHTML = T({
+    ar: 'الشريط هو نسبة التأهيل، والرقم على الشمال هو نسبة الليدز اللي وصلت في النطاق ده. <b>٤١٪</b> من ليدز الشهر ده أول تواصل معاهم بعد ساعة.',
+    en: 'The bar is the qualification rate, the figure on the left is the share of leads that landed in that bucket. <b>41%</b> of this month’s leads got their first contact after an hour.'
+  });
+}
+function renderQuality() {
+  document.getElementById('quality').innerHTML = QUALITY.map(r => `
+    <div class="r"><span>${T(r.b)}</span>
+      <div class="b"><i style="width:${r.q}%;background:${r.st === 'bad' ? 'linear-gradient(90deg,#F97066,#C0392B)' : r.st === 'warn' ? 'linear-gradient(90deg,#F5A524,#E07B39)' : 'linear-gradient(90deg,#3DD68C,#1F9D63)'}"></i><em>${r.q}%</em></div>
+      <span class="p" style="font-size:10px">${T(r.extra)}</span></div>`).join('');
+  document.getElementById('quality-note').innerHTML = T({
+    ar: 'تيك توك أرخص ليد عندك وأغلاه مؤهل: ١٩٪ بس، و٣٤٪ من الأرقام غلط. جوجل أغلى ليد وأرخص مؤهل.',
+    en: 'TikTok is your cheapest lead and your most expensive qualified lead: 19% qualified, 34% wrong numbers. Google is the priciest lead and the cheapest qualified one.'
+  });
+}
+function renderSLA() {
+  document.getElementById('sla-card').innerHTML = `
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1 1 280px">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">${T({ ar: 'قاعدة الرد — أرخص تحسين عندك', en: 'The response rule — your cheapest improvement' })}</div>
+        <div style="font-size:12.5px;color:var(--text-2)">${T({
+          ar: 'أول محاولة تواصل في <b>٥ دقايق</b>، ٣ محاولات في أول ساعة، ورسالة واتساب لو مفيش رد. كل ليد مستني أكتر من ساعة بيكلّفك الفلوس اللي دفعتها فيه.',
+          en: 'First attempt within <b>5 minutes</b>, three attempts in the first hour, WhatsApp if no answer. Every lead left waiting more than an hour costs you the money you already paid for it.'
+        })}</div>
+      </div>
+      <div style="display:flex;gap:22px;flex-wrap:wrap">
+        <div class="o"><div style="font-size:10.5px;color:var(--muted)">${T({ ar: 'متوسط الرد الحالي', en: 'Current avg response' })}</div><b class="ltr" style="font-size:20px">3.4 ${T({ ar: 'ساعة', en: 'hrs' })}</b></div>
+        <div class="o"><div style="font-size:10.5px;color:var(--muted)">${T({ ar: 'الهدف', en: 'Target' })}</div><b class="ltr" style="font-size:20px;color:var(--ok)">5 ${T({ ar: 'دقايق', en: 'min' })}</b></div>
+        <div class="o"><div style="font-size:10.5px;color:var(--muted)">${T({ ar: 'ليدز اتأخرت', en: 'Leads delayed' })}</div><b class="ltr" style="font-size:20px;color:var(--bad)">41%</b></div>
+      </div>
+    </div>`;
+}
+
+
+const FEED = [
+  { t: { ar: 'قبل ٤ دقايق', en: '4 min ago' }, ch: { ar: 'ميتا', en: 'Meta' }, who: 'أحمد م.', fc: { ar: 'لسه', en: 'not yet' }, st: { ar: 'جديد', en: 'New' }, cls: 'warn' },
+  { t: { ar: 'قبل ١٢ دقيقة', en: '12 min ago' }, ch: { ar: 'جوجل', en: 'Google' }, who: 'سارة ع.', fc: { ar: '٦ دقايق', en: '6 min' }, st: { ar: 'مؤهل', en: 'Qualified' }, cls: 'ok' },
+  { t: { ar: 'قبل ٤٧ دقيقة', en: '47 min ago' }, ch: { ar: 'ميتا', en: 'Meta' }, who: 'محمود ص.', fc: { ar: 'لسه', en: 'not yet' }, st: { ar: 'متأخر', en: 'Overdue' }, cls: 'bad' },
+  { t: { ar: 'قبل ساعتين', en: '2 hrs ago' }, ch: { ar: 'تيك توك', en: 'TikTok' }, who: '—', fc: { ar: '—', en: '—' }, st: { ar: 'رقم غلط', en: 'Wrong number' }, cls: 'mute' },
+  { t: { ar: 'قبل ٣ ساعات', en: '3 hrs ago' }, ch: { ar: 'واتساب', en: 'WhatsApp' }, who: 'كريم ف.', fc: { ar: '١٨ دقيقة', en: '18 min' }, st: { ar: 'زيارة متحجزة', en: 'Visit booked' }, cls: 'ok' },
+  { t: { ar: 'أمس', en: 'Yesterday' }, ch: { ar: 'جوجل', en: 'Google' }, who: 'هدى ر.', fc: { ar: '٩ دقايق', en: '9 min' }, st: { ar: 'تعاقد', en: 'Contract' }, cls: 'ok' }
+];
+function renderFeed() {
+  document.getElementById('feed').innerHTML = FEED.map(r => `
+    <tr class="row" style="cursor:default">
+      <td>${T(r.t)}</td><td>${T(r.ch)}</td><td>${r.who}</td><td>${T(r.fc)}</td>
+      <td><span class="pill ${r.cls}">${T(r.st)}</span></td></tr>`).join('');
+}
+
+/* ---------------- calculator ---------------- */
+function calc() {
+  const deal = +document.getElementById('c-deal').value || 0;
+  const margin = +document.getElementById('c-margin').value || 0;
+  const close = (+document.getElementById('c-close').value || 0) / 100;
+  const share = (+document.getElementById('c-share').value || 0) / 100;
+  const budgetPerContract = margin * share;
+  const maxCpl = budgetPerContract * close;
+  const maxCq = maxCpl / (M.qrate / 100 || 0.5);
+  const out = [maxCpl, maxCq, budgetPerContract];
+  ['c-out', 'c-out2', 'c-out3'].forEach((id, i) => {
+    document.getElementById(id).textContent = fmt(out[i]) + T({ ar: ' ج', en: ' EGP' });
+  });
+  document.getElementById('c-out').style.color = M.cpl > maxCpl ? 'var(--bad)' : 'var(--ok)';
+}
+
+/* ---------------- dictionary ---------------- */
+const DICT = [
+  {
+    nm: 'CPM', ar: 'تكلفة الألف ظهور', en: 'Cost per 1,000 impressions',
+    mean: { ar: 'اللي بتدفعه عشان إعلانك يظهر ١٠٠٠ مرة.', en: 'What you pay for your ad to be seen 1,000 times.' },
+    f: 'spend ÷ impressions × 1000',
+    band: { ar: 'مصر — عقاري: ١٢٠–٢٤٠ ج. عالمي (كل الصناعات): ~$8.96.', en: 'Egypt real estate: 120–240 EGP. Global all-industry: ~$8.96.' },
+    dec: { ar: 'CPM زاد ٢٠٪+ من غير موسم (رمضان/وايت فرايدي)؟ الإعلان تعب أو الجمهور ضيق. وسّع الجمهور أو بدّل الكرييتيف قبل ما تزوّد ميزانية.', en: 'CPM up 20%+ with no season behind it? The creative is tired or the audience is too narrow. Widen or replace before adding budget.' },
+    src: 'EKO 2025 · Mo’men Hajaj 2026 · LocaliQ 2025'
+  },
+  {
+    nm: 'CPC', ar: 'تكلفة النقرة', en: 'Cost per click',
+    mean: { ar: 'تكلفة الزيارة الواحدة لصفحتك.', en: 'What one visit to your page costs.' },
+    f: 'spend ÷ clicks',
+    band: { ar: 'مصر: ~$0.25 متوسط عام. ميتا عقاري (عالمي): $0.91. جوجل عقاري (عالمي ٢٠٢٦): $3.22.', en: 'Egypt: ~$0.25 average. Meta real estate (global): $0.91. Google real estate (global 2026): $3.22.' },
+    dec: { ar: 'CPC لوحده مش قرار. اقيسه مع نسبة تحويل الصفحة: نقرة رخيصة وصفحة ضعيفة أغلى من نقرة غالية وصفحة بتحوّل.', en: 'CPC alone decides nothing. Read it with page conversion: a cheap click into a weak page costs more than a pricey click into a page that converts.' },
+    src: 'LocaliQ 2025 · WordStream 2026 · Mo’men Hajaj 2026'
+  },
+  {
+    nm: 'CTR', ar: 'نسبة النقر', en: 'Click-through rate',
+    mean: { ar: 'نسبة اللي دقّوا على الإعلان من اللي شافوه.', en: 'The share of people who saw the ad and clicked it.' },
+    f: 'clicks ÷ impressions × 100',
+    band: { ar: 'ميتا عقاري: ١.٦٨٪ (حملات ترافيك). جوجل بحث عقاري (أمريكا): ٧.٦٪.', en: 'Meta real estate: 1.68% (traffic campaigns). Google search real estate (US): 7.61%.' },
+    dec: { ar: 'CTR واقع ٢٠–٢٥٪ لمدة ٣ أيام = غيّر أول ٣ ثواني من الفيديو أو الصورة. متغيّرش الجمهور الأول.', en: 'CTR down 20–25% for 3 days: change the first three seconds, not the audience.' },
+    src: 'LocaliQ 2025 · WordStream 2026'
+  },
+  {
+    nm: 'CPL', ar: 'تكلفة الليد', en: 'Cost per lead',
+    mean: { ar: 'اللي دفعته عشان تجيب استمارة أو محادثة ببيانات شخص.', en: 'What you paid for one form fill or one conversation with a person.' },
+    f: 'spend ÷ leads',
+    band: { ar: 'مصر — شقة سكنية: ٣٠٠–٥٠٠ ج. فيلا: ٧٠٠–١٬٥٠٠ ج. جوجل (كلمات عامة): ١٬٥٠٠–٣٬٠٠٠ ج.', en: 'Egypt — apartment: 300–500 EGP. Villa: 700–1,500 EGP. Google generic keywords: 1,500–3,000 EGP.' },
+    dec: { ar: 'قارن CPL بسقفك (من الحاسبة فوق). أرخص CPL مش الفايز لو نسبة تأهيله ١٩٪.', en: 'Compare CPL with your ceiling from the calculator above. The cheapest CPL is not the winner if only 19% qualify.' },
+    src: 'Leads Estate 2026 · Plan Axis 2025'
+  },
+  {
+    nm: 'CQRL', ar: 'تكلفة الليد المؤهل', en: 'Cost per qualified lead',
+    mean: { ar: 'تكلفة الليد اللي فعلاً عنده ميزانية ورغبة ووقت.', en: 'The cost of a lead that actually has budget, intent and timing.' },
+    f: 'spend ÷ qualified leads',
+    band: { ar: 'مفيش نطاق منشور — بيتحسب من نسبتك: CPL ÷ نسبة التأهيل.', en: 'No published band — derive it: CPL ÷ your qualification rate.' },
+    dec: { ar: 'ده الرقم اللي تقارن بيه القنوات. عنده بس تقرر تزوّد أو تقفل.', en: 'This is the number that compares channels. It, not CPL, decides scale or stop.' },
+    src: 'قاعدة قياس · Property Leads'
+  },
+  {
+    nm: 'CPV', ar: 'تكلفة الزيارة', en: 'Cost per site visit',
+    mean: { ar: 'تكلفة إن حد ييجي يشوف الأرض أو الوحدة.', en: 'What it costs to get a person to come and see the plot or unit.' },
+    f: 'spend ÷ site visits',
+    band: { ar: 'الزيارات المفروضة ١٠–٢٠٪ من الليدز، فتكلفة الزيارة = CPL ÷ (٠.١–٠.٢).', en: 'Visits should be 10–20% of leads, so cost per visit = CPL ÷ (0.1–0.2).' },
+    dec: { ar: 'ده أقرب رقم للفلوس الحقيقية. لو الليد رخيص والزيارة غالية، المشكلة في التأهيل مش في الإعلان.', en: 'This is the closest number to real money. Cheap leads with expensive visits means qualification is the problem, not the ad.' },
+    src: 'KDS 2026 · Property Leads'
+  },
+  {
+    nm: 'CPCᵈ', ar: 'تكلفة التعاقد', en: 'Cost per contract',
+    mean: { ar: 'كل اللي صرفته ÷ عدد التعاقدات.', en: 'Everything you spent ÷ contracts signed.' },
+    f: 'spend ÷ contracts',
+    band: { ar: 'مش معيار منشور — قارنه بربحك: المفروض أقل من ١٢–١٥٪ من ربح الصفقة.', en: 'Not a published benchmark — compare with your margin: under 12–15% of the profit per deal.' },
+    dec: { ar: 'لو تعدّى السقف، المشكلة في الفانل مش في الميزانية. زوّد الميزانية هنا بتزوّد الخسارة.', en: 'Above your ceiling, the problem is the funnel, not the budget. More budget here multiplies the loss.' },
+    src: 'حساب اقتصاد الوحدة'
+  },
+  {
+    nm: 'CVR', ar: 'نسبة تحويل الصفحة', en: 'Landing page conversion',
+    mean: { ar: 'نسبة اللي سابوا بياناتهم من اللي دخلوا الصفحة.', en: 'The share of visitors who left their details.' },
+    f: 'leads ÷ clicks × 100',
+    band: { ar: 'صفحة عادية ١–٣٪. صفحة مبنية للتحويل ٨–١٢٪ (مصر).', en: 'Standard page 1–3%. A page built to convert: 8–12% (Egypt).' },
+    dec: { ar: 'لو CVR أقل من ٢٪، اشتغل على الصفحة والعرض قبل أي جنيه زيادة في الإعلانات — نفس الترافيك بيرجع أضعاف.', en: 'Under 2%, fix the page and the offer before another pound of ads — the same traffic returns multiples.' },
+    src: 'Leads Estate 2026 · EKO 2025'
+  },
+  {
+    nm: 'Qual %', ar: 'نسبة التأهيل', en: 'Lead-to-qualified rate',
+    mean: { ar: 'نسبة الليدز اللي فريق المبيعات قبلها كجدية.', en: 'The share of leads sales accepted as real.' },
+    f: 'qualified ÷ leads × 100',
+    band: { ar: '٥٠٪ نسبة قوية. أقل من ٢٠٪ معناها فورم أو استهداف غلط.', en: '50% is strong. Under 20% means the form or the targeting is wrong.' },
+    dec: { ar: 'قارنها بين القنوات: نفس CPL بـ١٩٪ تأهيل و٧٢٪ مش نفس الليد.', en: 'Compare it across channels: the same CPL at 19% and at 72% is not the same lead.' },
+    src: 'Property Leads'
+  },
+  {
+    nm: 'Freq', ar: 'تكرار الظهور وتعب الإعلان', en: 'Frequency and creative fatigue',
+    mean: { ar: 'متوسط عدد المرات اللي الشخص شاف فيها نفس الإعلان.', en: 'The average number of times one person saw the same ad.' },
+    f: 'impressions ÷ reach',
+    band: { ar: 'بروبكتنج: الخطر يبدأ عند ٢–٢.٥ في ٧ أيام، والتدهور عند ٣–٤. ريتارجتنج بيتحمل ٥–٨.', en: 'Prospecting: risk from 2–2.5 over 7 days, decline at 3–4. Retargeting tolerates 5–8.' },
+    dec: { ar: 'freq فوق ٢.٥ + CTR نازل ٢٠٪ = جهّز البديل قبل ما الـCPL يطلع. متوقفش الفايز فجأة — استبدله.', en: 'Frequency over 2.5 with CTR down 20%: brief the replacement before CPL moves. Do not pause a winner abruptly — substitute it.' },
+    src: 'AdSights 2026 · Meta research'
+  },
+  {
+    nm: 'Speed', ar: 'وقت أول تواصل', en: 'Speed to first contact',
+    mean: { ar: 'الوقت بين وصول الليد وأول محاولة تواصل.', en: 'Time between the lead arriving and the first attempt to reach them.' },
+    f: 'first attempt − lead created',
+    band: { ar: '٥ دقايق. الرد في ساعة بيأهّل ~٧ أضعاف اللي بيرد بعد يوم؛ ومحاولة في ٥ دقايق مقابل ٣٠ دقيقة بتفرق ٢١ ضعف في فرص التأهيل (دراسة ٢٠٠٧ على مكالمات).', en: 'Five minutes. Contacting within an hour qualifies ~7× more often than waiting a day; calling at 5 minutes vs 30 minutes differs by 21× in odds of qualifying (2007 study, phone calls).' },
+    dec: { ar: 'أي ليد مستني أكتر من ساعة = فلوس مدفوعة بتتبخر. صلّح الرد قبل ما تزوّد إعلانات.', en: 'Any lead waiting over an hour is money evaporating. Fix the reply before buying more ads.' },
+    src: 'HBR 2011 (via Ampa audit) · LRMS 2007'
+  },
+  {
+    nm: 'Mix', ar: 'حصة القناة', en: 'Channel share',
+    mean: { ar: 'نصيب كل قناة من الصرف والليدز.', en: 'Each channel’s share of spend and of leads.' },
+    f: 'channel spend ÷ total spend',
+    band: { ar: 'ميتا بتاخد ٦٥٪+ من ميزانيات العقارات في مصر. جوجل بيجيب أقل ليدز وأعلى تأهيل.', en: 'Meta takes 65%+ of Egyptian real-estate budgets. Google brings fewer leads at higher qualification.' },
+    dec: { ar: 'متحطّش أكتر من ٧٠٪ على قناة واحدة، وحرّك ١٠–١٥٪ في الأسبوع مش الكل مرة واحدة.', en: 'Keep no channel above 70% of spend, and shift 10–15% a week, not everything at once.' },
+    src: 'Leads Estate 2026'
+  }
+];
+function renderDict() {
+  document.getElementById('dict').innerHTML = DICT.map((d, i) => `
+    <div class="item${i === 0 ? ' open' : ''}" data-i="${i}">
+      <button><span class="nm">${LANG === 'ar' ? d.ar : d.en}</span><span class="en">${LANG === 'ar' ? d.en : d.ar}</span>
+        <span class="bd">${d.nm}</span><span class="cx">▾</span></button>
+      <div class="body"><dl>
+        <dt>${T({ ar: 'المعنى', en: 'Meaning' })}</dt><dd>${T(d.mean)}</dd>
+        <dt>${T({ ar: 'المعادلة', en: 'Formula' })}</dt><dd><code>${d.f}</code></dd>
+        <dt>${T({ ar: 'النطاق', en: 'Band' })}</dt><dd>${T(d.band)}</dd>
+        <dt>${T({ ar: 'القرار', en: 'Decision' })}</dt><dd>${T(d.dec)}</dd>
+      </dl><span class="src">${T({ ar: 'المصدر', en: 'Source' })}: ${d.src}</span></div>
+    </div>`).join('');
+  document.querySelectorAll('.item>button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
+}
+
+/* ---------------- sources ---------------- */
+const SRC = [
+  ['WordStream — Google Ads Benchmarks 2026 (real estate CTR 7.61%, CPC $3.22, CPL $102.51)', 'https://www.wordstream.com/blog/2026-google-ads-benchmarks'],
+  ['LocaliQ / WordStream — Facebook Ads Benchmarks 2025 (real estate CPC $0.91, CTR 1.68%, CPL $16.61)', 'https://benchmarks.arshpreetsingh.uk/facebook-ads-benchmarks-real-estate'],
+  ['Plan Axis — Real estate marketing cost in Egypt 2025 (CPL 150–350 apartments, 400–900 villas)', 'https://plan-axis.com/blog/real-estate-marketing-cost-egypt/'],
+  ['Leads Estate — Egypt real-estate CPL 2026 (Meta avg 140.60 EGP over 11,994 leads; Google 800–3,000)', 'https://leads-estate.com/blog/cost-per-lead-real-estate-egypt-2026'],
+  ['M.R.A — Summer case (Al Ahly Sabbour): 2,068 Meta leads at 229.56 EGP', 'https://mra-egy.com/ar/portfolio/summer'],
+  ['EKO Innovations — MENA benchmarks 2025 (Egypt Meta CPM 85–140 EGP)', 'https://ekoinnovations.com/research'],
+  ['CoreX — Egypt/GCC ad benchmarks 2026 (WhatsApp conversation cost, 15.7% become leads)', 'https://corex-marketing.com/pages/ad-benchmarks-egypt-gcc-en'],
+  ['Mo’men Hajaj — Meta ads cost in Egypt 2026 (real-estate CPM $2.50–5)', 'https://momenhajaj.com/blog/meta-ads-cost-egypt/'],
+  ['Ampa — lead-response statistics traced to source (HBR 2011: 7× within an hour)', 'https://ampa.chat/blog/speed-to-lead-statistics-audit/'],
+  ['Lead Response Management Study 2007 (5 min vs 30 min, 21× odds of qualifying)', 'https://mit.icagency.com/'],
+  ['Property Leads — key metrics benchmarks (50% lead-to-qualified, 15–25% appointment)', 'https://support.propertyleads.com/how-tos/how-to-guide/key-metrics-to-track/'],
+  ['KDS Development — real-estate conversion benchmarks (lead→client 2–5%)', 'https://www.kdsdevelopment.net/articles/whats-a-good-conversion-rate-for-real-estate-investors-industry-benchmarks'],
+  ['AdSights — creative fatigue thresholds 2026 (frequency 2–2.5 prospecting)', 'https://www.adsights.ai/blog/topics/creative-strategy/creative-fatigue-in-meta-ads-detection-and-management-strategies']
+];
+function renderSrc() {
+  document.getElementById('srcs').innerHTML = SRC.map(([t, u]) => `<div class="s"><a href="${u}" target="_blank" rel="noopener">${t}</a><i>${new URL(u).hostname.replace('www.', '')}</i></div>`).join('');
+}
+</script>
+<script>
+/* ---------------- i18n for static markup ---------------- */
+function applyStatic() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (!el.dataset.ar) el.dataset.ar = el.innerHTML;
+    el.innerHTML = LANG === 'en' ? el.dataset.en : el.dataset.ar;
+  });
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  const lb = document.getElementById('lang');
+  if (lb) lb.textContent = LANG === 'ar' ? 'EN' : 'ع';
+}
+
+function renderAll() {
+  M = metrics(DATA[PERIOD]);
+  P = DATA[PERIOD].prev;
+  renderKPIs(); renderActions(); renderAlloc(); renderPace(); renderFunnel();
+  renderChannels(); renderCreatives(); renderTests(); renderRT(); renderQuality();
+  renderSLA(); renderFeed(); renderDict(); calc(); applyStatic();
+}
+
+document.querySelectorAll('#periods .chip').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#periods .chip').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    PERIOD = b.dataset.period;
+    renderAll();
+  };
+});
+document.getElementById('lang').onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; renderAll(); };
+['c-deal', 'c-margin', 'c-close', 'c-share'].forEach(id => {
+  const el = document.getElementById(id);
+  el.oninput = calc; el.onchange = calc;
+});
+renderSrc();
+renderAll();
+</script>
+</body>
+</html>
