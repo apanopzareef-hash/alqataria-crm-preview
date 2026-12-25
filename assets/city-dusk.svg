@@ -1,126 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="City skyline at dusk">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax meet" role="img" aria-label="City skyline at dusk">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0" stop-color="#04070D"/>
-      <stop offset=".42" stop-color="#0A1322"/>
-      <stop offset=".74" stop-color="#16233A"/>
-      <stop offset="1" stop-color="#22314E"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070B14" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#0B1526" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#16233A" stop-opacity=".95"/>
     </linearGradient>
-    <radialGradient id="glow" cx=".66" cy=".78" r=".62">
+    <radialGradient id="warm" cx=".52" cy=".94" r=".62">
       <stop offset="0" stop-color="#F4D69A" stop-opacity=".30"/>
-      <stop offset=".48" stop-color="#C79A47" stop-opacity=".11"/>
+      <stop offset=".45" stop-color="#C79A47" stop-opacity=".10"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#122036"/><stop offset="1" stop-color="#0B1526"/>
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05080F" stop-opacity="1"/>
+      <stop offset="1" stop-color="#05080F" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101B2E"/><stop offset="1" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0C1626"/><stop offset="1" stop-color="#070E1A"/>
     </linearGradient>
-    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16233A"/><stop offset=".55" stop-color="#0D1626"/><stop offset="1" stop-color="#080F1C"/>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080F1B"/><stop offset="1" stop-color="#05090F"/>
     </linearGradient>
-    <linearGradient id="towerEdge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F2D6A0" stop-opacity=".55"/><stop offset="1" stop-color="#F2D6A0" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F0CE8E" stop-opacity="0"/>
-      <stop offset=".55" stop-color="#F0CE8E" stop-opacity=".10"/>
-      <stop offset="1" stop-color="#F0CE8E" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="winS" width="16" height="20" patternUnits="userSpaceOnUse">
-      <rect x="4" y="5" width="7" height="9" rx="1" fill="#F6DCA6" opacity=".42"/>
-    </pattern>
-    <pattern id="winM" width="24" height="28" patternUnits="userSpaceOnUse">
-      <rect x="5" y="6" width="13" height="14" rx="1.4" fill="#F8DFAE" opacity=".34"/>
-    </pattern>
-    <pattern id="winL" width="34" height="40" patternUnits="userSpaceOnUse">
-      <rect x="6" y="8" width="21" height="22" rx="2" fill="#FBEDD0" opacity=".26"/>
-    </pattern>
-    <pattern id="winGrid" width="30" height="34" patternUnits="userSpaceOnUse">
-      <rect x="4" y="5" width="22" height="24" rx="2" fill="#FFE9C0" opacity=".30"/>
-    </pattern>
   </defs>
 
-  <rect width="1600" height="1000" fill="url(#sky)"/>
-  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <rect width="1600" height="620" fill="url(#sky)"/>
+  <rect width="1600" height="620" fill="url(#warm)"/>
 
-  <!-- far skyline -->
-  <g fill="url(#far)" opacity=".85">
-    <rect x="60" y="560" width="120" height="440"/>
-    <rect x="196" y="610" width="86" height="390"/>
-    <rect x="300" y="520" width="140" height="480"/>
-    <rect x="458" y="585" width="96" height="415"/>
-    <rect x="570" y="470" width="110" height="530"/>
-    <rect x="700" y="545" width="128" height="455"/>
-    <rect x="846" y="500" width="92" height="500"/>
-    <rect x="956" y="575" width="140" height="425"/>
-    <rect x="1114" y="505" width="104" height="495"/>
-    <rect x="1236" y="560" width="130" height="440"/>
-    <rect x="1384" y="495" width="96" height="505"/>
-    <rect x="1496" y="580" width="120" height="420"/>
+  <!-- far layer -->
+  <g fill="url(#b1)" opacity=".55">
+    <rect x="-20" y="330" width="150" height="300" rx="3"/>
+    <rect x="140" y="286" width="96" height="344" rx="3"/>
+    <rect x="248" y="352" width="180" height="278" rx="3"/>
+    <rect x="440" y="300" width="110" height="330" rx="3"/>
+    <rect x="562" y="356" width="160" height="274" rx="3"/>
+    <rect x="734" y="266" width="122" height="364" rx="3"/>
+    <rect x="868" y="330" width="150" height="300" rx="3"/>
+    <rect x="1030" y="292" width="104" height="338" rx="3"/>
+    <rect x="1146" y="348" width="168" height="282" rx="3"/>
+    <rect x="1326" y="300" width="120" height="330" rx="3"/>
+    <rect x="1458" y="336" width="170" height="294" rx="3"/>
   </g>
 
-  <!-- mid skyline with lit windows -->
-  <g>
-    <rect x="20" y="690" width="150" height="310" fill="url(#mid)"/>
-    <rect x="20" y="690" width="150" height="310" fill="url(#winS)"/>
-    <rect x="188" y="650" width="104" height="350" fill="url(#mid)"/>
-    <rect x="188" y="650" width="104" height="350" fill="url(#winS)"/>
-    <rect x="310" y="706" width="132" height="294" fill="url(#mid)"/>
-    <rect x="310" y="706" width="132" height="294" fill="url(#winM)"/>
-    <rect x="470" y="632" width="118" height="368" fill="url(#mid)"/>
-    <rect x="470" y="632" width="118" height="368" fill="url(#winS)"/>
-    <rect x="604" y="690" width="150" height="310" fill="url(#mid)"/>
-    <rect x="604" y="690" width="150" height="310" fill="url(#winM)"/>
-    <rect x="778" y="648" width="108" height="352" fill="url(#mid)"/>
-    <rect x="778" y="648" width="108" height="352" fill="url(#winS)"/>
-    <rect x="906" y="700" width="140" height="300" fill="url(#mid)"/>
-    <rect x="906" y="700" width="140" height="300" fill="url(#winM)"/>
-    <rect x="1066" y="660" width="116" height="340" fill="url(#mid)"/>
-    <rect x="1066" y="660" width="116" height="340" fill="url(#winS)"/>
-    <rect x="1202" y="712" width="146" height="288" fill="url(#mid)"/>
-    <rect x="1202" y="712" width="146" height="288" fill="url(#winM)"/>
-    <rect x="1368" y="656" width="112" height="344" fill="url(#mid)"/>
-    <rect x="1368" y="656" width="112" height="344" fill="url(#winS)"/>
-    <rect x="1500" y="700" width="100" height="300" fill="url(#mid)"/>
-    <rect x="1500" y="700" width="100" height="300" fill="url(#winM)"/>
+  <!-- mid layer -->
+  <g fill="url(#b2)">
+    <rect x="30" y="400" width="176" height="230" rx="4"/>
+    <rect x="220" y="372" width="120" height="258" rx="4"/>
+    <rect x="356" y="428" width="196" height="202" rx="4"/>
+    <rect x="566" y="392" width="132" height="238" rx="4"/>
+    <rect x="712" y="436" width="188" height="194" rx="4"/>
+    <rect x="916" y="384" width="124" height="246" rx="4"/>
+    <rect x="1056" y="424" width="184" height="206" rx="4"/>
+    <rect x="1256" y="392" width="130" height="238" rx="4"/>
+    <rect x="1402" y="428" width="210" height="202" rx="4"/>
   </g>
 
-  <rect x="0" y="620" width="1600" height="220" fill="url(#haze)"/>
-
-  <!-- the lit tower (foreground) -->
-  <g>
-    <rect x="236" y="300" width="250" height="700" fill="url(#tower)"/>
-    <rect x="236" y="300" width="250" height="700" fill="url(#winGrid)"/>
-    <rect x="236" y="300" width="3" height="700" fill="url(#towerEdge)"/>
-    <rect x="486" y="380" width="46" height="620" fill="url(#tower)"/>
-    <rect x="486" y="380" width="46" height="620" fill="url(#winL)"/>
-    <rect x="236" y="300" width="296" height="7" fill="#E9C98C" opacity=".28"/>
-    <rect x="152" y="742" width="330" height="258" fill="url(#tower)"/>
-    <rect x="152" y="742" width="330" height="258" fill="url(#winM)"/>
-    <rect x="152" y="742" width="330" height="4" fill="#F2D6A0" opacity=".30"/>
+  <!-- a few lit floors, not a grid -->
+  <g stroke="#F2D6A0" stroke-linecap="round" opacity=".38">
+    <g stroke-width="1.6">
+      <path d="M60 452h120M60 486h120M60 520h84"/>
+      <path d="M246 418h72M246 452h72M246 486h48"/>
+      <path d="M388 470h132M388 506h96"/>
+      <path d="M592 436h84M592 470h84M592 504h56"/>
+      <path d="M740 478h132M740 514h96"/>
+      <path d="M940 430h76M940 464h76"/>
+      <path d="M1084 466h128M1084 502h92"/>
+      <path d="M1282 436h78M1282 470h78M1282 504h52"/>
+      <path d="M1430 472h154M1430 508h110"/>
+    </g>
   </g>
 
-  <!-- foreground podium -->
-  <g>
-    <rect x="700" y="880" width="900" height="120" fill="#060C17"/>
-    <rect x="700" y="880" width="900" height="3" fill="#F2D6A0" opacity=".22"/>
+  <!-- front layer -->
+  <g fill="url(#b3)">
+    <rect x="-30" y="486" width="230" height="160" rx="5"/>
+    <rect x="240" y="512" width="190" height="134" rx="5"/>
+    <rect x="470" y="470" width="150" height="176" rx="5"/>
+    <rect x="654" y="524" width="230" height="122" rx="5"/>
+    <rect x="916" y="478" width="160" height="168" rx="5"/>
+    <rect x="1104" y="516" width="210" height="130" rx="5"/>
+    <rect x="1348" y="486" width="180" height="160" rx="5"/>
   </g>
 
-  <!-- palms -->
-  <g fill="#050A13" opacity=".92">
-    <path d="M92 1000c0-120 6-210 10-268l14 2c-8 60-12 148-10 266z"/>
-    <path d="M106 734c-30-30-62-42-92-40 26-18 62-14 92 14z"/>
-    <path d="M108 732c-8-40-30-70-58-88 34 6 60 32 72 82z"/>
-    <path d="M110 734c26-34 58-50 92-50-24-20-64-14-94 18z"/>
-    <path d="M112 730c14-40 42-64 74-70-32-8-66 14-84 62z"/>
-    <path d="M1640 1000c0-110 4-196 8-252l12 2c-6 58-8 140-8 250z"/>
-    <path d="M1652 752c-26-26-54-36-80-34 22-16 54-12 80 12z"/>
-    <path d="M1654 750c-6-34-26-60-50-76 30 6 52 28 62 72z"/>
-    <path d="M1656 752c22-30 50-44 80-44-20-18-56-12-82 16z"/>
+  <!-- sparse warm windows on the front layer -->
+  <g fill="#FBE3B4" opacity=".5">
+    <rect x="60" y="520" width="2.4" height="3.4"/><rect x="104" y="520" width="2.4" height="3.4"/>
+    <rect x="148" y="552" width="2.4" height="3.4"/><rect x="76" y="584" width="2.4" height="3.4"/>
+    <rect x="286" y="546" width="2.4" height="3.4"/><rect x="330" y="578" width="2.4" height="3.4"/>
+    <rect x="508" y="506" width="2.4" height="3.4"/><rect x="552" y="538" width="2.4" height="3.4"/>
+    <rect x="700" y="556" width="2.4" height="3.4"/><rect x="760" y="590" width="2.4" height="3.4"/>
+    <rect x="962" y="512" width="2.4" height="3.4"/><rect x="1006" y="544" width="2.4" height="3.4"/>
+    <rect x="1150" y="550" width="2.4" height="3.4"/><rect x="1210" y="584" width="2.4" height="3.4"/>
+    <rect x="1392" y="520" width="2.4" height="3.4"/><rect x="1440" y="552" width="2.4" height="3.4"/>
   </g>
 
-  <!-- overall scrim so text stays legible -->
-  <rect width="1600" height="1000" fill="#05080F" opacity=".34"/>
+  <!-- soften the top edge into the page -->
+  <rect width="1600" height="230" fill="url(#fadeTop)" opacity=".85"/>
 </svg>
