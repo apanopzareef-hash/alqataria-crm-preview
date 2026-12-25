@@ -77,6 +77,18 @@ function dcLoad(key, loader, ttl){
   ttl = ttl || 30000;
   const hit = _dc[key];
   if(hit && hit.v !== undefined && !hit.pending && (Date.now()-hit.t) < ttl) return Promise.resolve(hit.v);
+  /* stale value: hand it back NOW and refresh underneath. A tab must never wait
+     on the network to paint — that wait was the "tap, then freeze" he keeps seeing. */
+  if(hit && hit.v !== undefined && !hit.pending){
+    const rp = loader().then(function(v){
+      _dc[key] = {v:v, t:Date.now(), pending:null};
+      try{ sessionStorage.setItem('dc:'+key, JSON.stringify({v:v, t:Date.now()})); }catch(e){}
+      quietRefresh();
+      return v;
+    }, function(){ return hit.v; });
+    _dc[key] = {v: hit.v, t: hit.t, pending: rp};
+    return Promise.resolve(hit.v);
+  }
   if(hit && hit.pending) return hit.pending;
   const p = loader().then(function(v){
     _dc[key] = {v:v, t:Date.now(), pending:null};
@@ -89,6 +101,24 @@ function dcLoad(key, loader, ttl){
   _dc[key] = {v: hit ? hit.v : undefined, t: hit ? hit.t : 0, pending:p};
   return p;
 }
+/* realtime / after a mutation: mark everything stale, keep the values, so the
+   next paint is instant and the fresh copy lands underneath */
+function dcStale(){
+  for(const k in _dc){ if(_dc[k]) _dc[k].t = 0; }
+  try{ Object.keys(sessionStorage).forEach(function(k){ if(k.indexOf('dc:')===0) sessionStorage.removeItem(k); }); }catch(e){}
+}
+function quietRefresh(){
+  if(_qrTimer) clearTimeout(_qrTimer);
+  _qrTimer = setTimeout(function(){
+    _qrTimer = null;
+    if(!state.me) return;
+    const ae = document.activeElement;
+    const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+    if(typing || document.querySelector('.modal-back')) return;
+    render();
+  }, 260);
+}
+let _qrTimer = null;
 function dcClear(){
   for(const k in _dc) delete _dc[k];
   try{ Object.keys(sessionStorage).forEach(function(k){ if(k.indexOf('dc:')===0) sessionStorage.removeItem(k); }); }catch(e){}
@@ -294,6 +324,7 @@ function shell(inner, active){
       </div>
       <div class="switch-group" style="padding:10px 8px 0;gap:6px">${themeSwitch()}${langSwitch()}</div>
       <button class="icon-ghost" style="margin:8px;font-size:12px;justify-content:flex-start;gap:8px;color:var(--muted)" onclick="CRM.signOut()">${t('تسجيل الخروج')}</button>
+      <div class="build-stamp">${BUILD} · نسخة العرض</div>
     </aside>
     <div class="main">
       <div class="topbar">
@@ -303,19 +334,18 @@ function shell(inner, active){
         <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
         <div>
           <div class="title">القطرية للتطوير العقاري</div>
-          <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role}</div>
+          <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role} · <span class="build-in">${BUILD}</span></div>
         </div>
         <div class="switch-group">${themeSwitch()}${langSwitch()}</div>
         <button class="avatar" onclick="CRM.signOut()" title="${t('تسجيل الخروج')}">${esc(initials(me.full_name))}</button>
       </div>
       ${inner}
       ${promote ? '' : `<div class="moreveil" id="more-veil" onclick="CRM.closeMore()"></div>
-      <div class="morestack" id="more-stack" aria-hidden="true">${flyHtml}</div>`}
+      <div class="morestack" id="more-stack" aria-hidden="true">${flyHtml}<div class="more-ver">${BUILD}</div></div>`}
       <nav class="bottomnav" id="bottomnav" aria-label="${t('القائمة')}">
         <div class="slots" style="--slots:${slotsN}">${bottomHtml}${moreBtnHtml}</div>
       </nav>
     </div>
-    <div class="build-badge" aria-hidden="true">${BUILD}</div>
   </div>`;
 }
 
@@ -836,7 +866,7 @@ function scheduleRefresh(){
     const ae = document.activeElement;
     const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
     if(typing || document.querySelector('.modal-back')) { scheduleRefresh(); return; }
-    dcClear();
+    dcStale();
     await render();
   }, 900);
 }
