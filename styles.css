@@ -1831,3 +1831,18 @@ html[data-skin="gold"] .auth .auth-primary{
     border-radius:22px;
   }
 }
+
+/* ==========================================================================
+   v105 — money rows: name + percent on one line, bar full width underneath
+   ========================================================================== */
+.mk-mrows{display:grid; gap:12px; width:100%}
+.mk-mrow{display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:baseline}
+.mk-mname{font-size:12.5px; font-weight:700; min-width:0}
+.mk-mval{font-size:12px; color:var(--muted); font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+.mk-mbar{grid-column:1 / -1; height:9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 14%, transparent); overflow:hidden}
+.mk-mbar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--cu-300,#DCA173), var(--cu-600,#9C5628))}
+@media(min-width:720px){
+  .mk-mrow{grid-template-columns:1fr minmax(120px,42%) auto; align-items:center}
+  .mk-mbar{grid-column:2; grid-row:1}
+  .mk-mval{grid-column:3}
+}
