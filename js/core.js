@@ -569,43 +569,43 @@ function doorSvg(){
   return `<svg class="door" viewBox="0 0 250 320" fill="none" aria-hidden="true">
     <defs>
       <linearGradient id="dgOpen" x1=".2" y1="0" x2=".8" y2="1">
-        <stop offset="0" stop-color="#FFF9EC"/><stop offset=".42" stop-color="#F8E3B4"/>
-        <stop offset=".74" stop-color="#E2C078"/><stop offset="1" stop-color="#B98A2E"/>
+        <stop offset="0" stop-color="#FFF6EC"/><stop offset=".42" stop-color="#FBE3C4"/>
+        <stop offset=".74" stop-color="#D2955F"/><stop offset="1" stop-color="#9C5628"/>
       </linearGradient>
       <radialGradient id="dgGlow" cx=".58" cy=".34" r=".66">
-        <stop offset="0" stop-color="#FFFAF0" stop-opacity=".98"/><stop offset=".55" stop-color="#FFEDC6" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#E6C27A" stop-opacity="0"/>
+        <stop offset="0" stop-color="#FFF8F0" stop-opacity=".98"/><stop offset=".55" stop-color="#FBE3C4" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#DCA173" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="dgPanel" x1="0" y1="0" x2="1" y2=".18">
-        <stop offset="0" stop-color="#C79A3E"/><stop offset=".5" stop-color="#8E6A24"/><stop offset="1" stop-color="#3A2A0C"/>
+        <stop offset="0" stop-color="#B0703F"/><stop offset=".5" stop-color="#7E3F19"/><stop offset="1" stop-color="#3A2410"/>
       </linearGradient>
       <linearGradient id="dgSpill" x1=".4" y1="0" x2=".6" y2="1">
-        <stop offset="0" stop-color="#FFE9BE" stop-opacity=".88"/><stop offset=".55" stop-color="#F0CE8E" stop-opacity=".28"/>
-        <stop offset="1" stop-color="#F0CE8E" stop-opacity="0"/>
+        <stop offset="0" stop-color="#FBE3C4" stop-opacity=".88"/><stop offset=".55" stop-color="#DCA173" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#DCA173" stop-opacity="0"/>
       </linearGradient>
       <clipPath id="dgClip"><path d="M56 26 L158 26 L170 292 L42 292 Z"/></clipPath>
     </defs>
     <path d="M40 286 L172 286 L250 320 L0 320 Z" fill="url(#dgSpill)"/>
-    <ellipse cx="120" cy="300" rx="118" ry="15" fill="#F2D6A0" opacity=".22"/>
+    <ellipse cx="120" cy="300" rx="118" ry="15" fill="#F2C39B" opacity=".22"/>
     <path d="M56 26 L158 26 L170 292 L42 292 Z" fill="url(#dgOpen)"/>
     <g clip-path="url(#dgClip)">
       <circle cx="150" cy="132" r="88" fill="url(#dgGlow)"/>
-      <g fill="#6B5220" opacity=".52">
+      <g fill="#6E4A28" opacity=".52">
         <rect x="48" y="196" width="20" height="96"/><rect x="72" y="170" width="15" height="122"/>
         <rect x="91" y="206" width="21" height="86"/><rect x="116" y="184" width="16" height="108"/>
         <rect x="136" y="212" width="19" height="80"/><rect x="100" y="140" width="9" height="66"/>
         <rect x="126" y="160" width="7" height="46"/><rect x="80" y="156" width="6" height="40"/>
         <rect x="148" y="176" width="6" height="36"/>
       </g>
-      <g fill="#FFF9EC" opacity=".5">
+      <g fill="#FFF6EC" opacity=".5">
         <rect x="76" y="196" width="3" height="3"/><rect x="120" y="200" width="3" height="3"/>
         <rect x="140" y="228" width="3" height="3"/><rect x="95" y="222" width="3" height="3"/>
       </g>
-      <rect x="36" y="286" width="140" height="10" fill="#6B5220" opacity=".4"/>
+      <rect x="36" y="286" width="140" height="10" fill="#6E4A28" opacity=".4"/>
     </g>
-    <path d="M56 26 L158 26 L170 292 L42 292" stroke="#E3C078" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M158 26 L222 6 L238 270 L170 292 Z" fill="url(#dgPanel)" stroke="#F2D6A0" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M166 38 L214 22" stroke="#F6E0B0" stroke-width="1.3" opacity=".6"/>
+    <path d="M56 26 L158 26 L170 292 L42 292" stroke="#DCA173" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M158 26 L222 6 L238 270 L170 292 Z" fill="url(#dgPanel)" stroke="#F2C39B" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M166 38 L214 22" stroke="#F7DCC0" stroke-width="1.3" opacity=".6"/>
     <circle cx="226" cy="150" r="3" fill="#F9D2A6"/>
   </svg>`;
 }
@@ -698,8 +698,8 @@ function loginHtml(){
 function swooshSvg(){
   return `<svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="swg2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#E6C27A" stop-opacity="0"/><stop offset=".25" stop-color="#E6C27A"/>
-      <stop offset=".8" stop-color="#B98A2E"/><stop offset="1" stop-color="#B98A2E" stop-opacity=".2"/>
+      <stop offset="0" stop-color="#F2C39B" stop-opacity="0"/><stop offset=".25" stop-color="#F2C39B"/>
+      <stop offset=".8" stop-color="#9C5628"/><stop offset="1" stop-color="#9C5628" stop-opacity=".2"/>
     </linearGradient></defs>
     <path d="M6 21C70 7 168 2 294 13" stroke="url(#swg2)" stroke-width="3.4" stroke-linecap="round"/></svg>`;
 }
