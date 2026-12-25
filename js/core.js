@@ -801,7 +801,9 @@ function subscribeRealtime(){
   ['touchstart','wheel','keydown'].forEach(ev => window.addEventListener(ev, scrollGuard, { passive:true }));
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) scrollGuard(); });
   window.addEventListener('pageshow', scrollGuard);
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ const m=document.querySelector('.modal-back'); if(m){ m.remove(); } } });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ const m=document.querySelector('.modal-back'); if(m){ m.remove(); } else if(moreOpen){ closeMore(); } } });
+  /* the fly-out belongs to the phone bar: never leave it open across a resize */
+  window.addEventListener('resize', ()=>{ if(window.innerWidth >= 960 && moreOpen) closeMore(); });
   if (typeof _watch === 'function') _watch();
   sb.auth.onAuthStateChange((evt)=>{
     if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); idleStart(); }
