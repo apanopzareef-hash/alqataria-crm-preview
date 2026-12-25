@@ -275,11 +275,8 @@ function navItems(){
   if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
   if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.audit, href:'#/audit' });
-  /* reserved slot — admin-only marketing screen (#/marketing). The screen itself is
-     built by a separate task; the route hook lives here so it slots in without touching
-     the shell, the drawer or the bottom nav.
+  /* admin-only marketing screen (#/marketing) */
   if(['admin','superadmin'].includes(r)) items.push({ id:'marketing', ar:'التسويق', ic:IC.reports, href:'#/marketing' });
-  */
   items.push({ id:'security', ar:'الأمان', ic:IC.lock, href:'#/security' });
   if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
@@ -564,6 +561,7 @@ async function render(){
     else if(state.view === 'team')  await viewTeam();
     else if(state.view === 'money') await viewMoney();
     else if(state.view === 'audit') await viewAudit();
+    else if(state.view === 'marketing') viewMarketing();
     else if(state.view === 'security') await viewSecurity();
     else await viewHome();
     translateDom(app());
