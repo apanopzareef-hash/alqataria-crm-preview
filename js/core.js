@@ -413,38 +413,46 @@ const HERO_FACTS = {
   en:[['18','Units'],['411','Feddan'],['7','Sales reps']]
 };
 function doorSvg(){
-  return `<svg class="door" viewBox="0 0 240 320" fill="none" aria-hidden="true">
+  return `<svg class="door" viewBox="0 0 250 320" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="dgOpen" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFE9CA"/><stop offset=".5" stop-color="#F2B87F"/><stop offset="1" stop-color="#C4713A"/>
+      <linearGradient id="dgOpen" x1=".2" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#FFF1DA"/><stop offset=".42" stop-color="#F7C38B"/>
+        <stop offset=".74" stop-color="#E39A5D"/><stop offset="1" stop-color="#C0713B"/>
       </linearGradient>
-      <radialGradient id="dgGlow" cx=".5" cy=".42" r=".62">
-        <stop offset="0" stop-color="#FFF3DE" stop-opacity=".96"/><stop offset="1" stop-color="#E8A264" stop-opacity="0"/>
+      <radialGradient id="dgGlow" cx=".58" cy=".34" r=".66">
+        <stop offset="0" stop-color="#FFFAF0" stop-opacity=".98"/><stop offset=".55" stop-color="#FFD9A8" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#E8A264" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="dgPanel" x1="0" y1="0" x2="1" y2=".2">
-        <stop offset="0" stop-color="#B8743C"/><stop offset=".55" stop-color="#8A5228"/><stop offset="1" stop-color="#4E2B13"/>
+      <linearGradient id="dgPanel" x1="0" y1="0" x2="1" y2=".18">
+        <stop offset="0" stop-color="#C08046"/><stop offset=".5" stop-color="#8E562B"/><stop offset="1" stop-color="#452512"/>
       </linearGradient>
-      <linearGradient id="dgSpill" x1=".3" y1="0" x2=".7" y2="1">
-        <stop offset="0" stop-color="#F6BC84" stop-opacity=".5"/><stop offset="1" stop-color="#F6BC84" stop-opacity="0"/>
+      <linearGradient id="dgSpill" x1=".4" y1="0" x2=".6" y2="1">
+        <stop offset="0" stop-color="#FFCE96" stop-opacity=".72"/><stop offset=".55" stop-color="#F0A868" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#F0A868" stop-opacity="0"/>
       </linearGradient>
-      <clipPath id="dgClip"><path d="M64 34 L152 34 L162 288 L46 288 Z"/></clipPath>
+      <clipPath id="dgClip"><path d="M56 26 L158 26 L170 292 L42 292 Z"/></clipPath>
     </defs>
-    <path d="M54 284 L150 284 L238 320 L8 320 Z" fill="url(#dgSpill)"/>
-    <path d="M64 34 L152 34 L162 288 L46 288 Z" fill="url(#dgOpen)"/>
+    <path d="M44 288 L168 288 L250 320 L0 320 Z" fill="url(#dgSpill)"/>
+    <path d="M56 26 L158 26 L170 292 L42 292 Z" fill="url(#dgOpen)"/>
     <g clip-path="url(#dgClip)">
-      <circle cx="146" cy="146" r="76" fill="url(#dgGlow)"/>
-      <g fill="#8E4E20" opacity=".5">
-        <rect x="56" y="198" width="18" height="90"/><rect x="78" y="176" width="13" height="112"/>
-        <rect x="96" y="208" width="19" height="80"/><rect x="119" y="188" width="14" height="100"/>
-        <rect x="137" y="214" width="17" height="74"/><rect x="100" y="150" width="8" height="58"/>
-        <rect x="126" y="168" width="6" height="40"/><rect x="88" y="164" width="5" height="34"/>
+      <circle cx="150" cy="132" r="88" fill="url(#dgGlow)"/>
+      <g fill="#8A4A1E" opacity=".52">
+        <rect x="48" y="196" width="20" height="96"/><rect x="72" y="170" width="15" height="122"/>
+        <rect x="91" y="206" width="21" height="86"/><rect x="116" y="184" width="16" height="108"/>
+        <rect x="136" y="212" width="19" height="80"/><rect x="100" y="140" width="9" height="66"/>
+        <rect x="126" y="160" width="7" height="46"/><rect x="80" y="156" width="6" height="40"/>
+        <rect x="148" y="176" width="6" height="36"/>
       </g>
-      <rect x="40" y="282" width="130" height="10" fill="#7A4218" opacity=".45"/>
+      <g fill="#FFF6E6" opacity=".5">
+        <rect x="76" y="196" width="3" height="3"/><rect x="120" y="200" width="3" height="3"/>
+        <rect x="140" y="228" width="3" height="3"/><rect x="95" y="222" width="3" height="3"/>
+      </g>
+      <rect x="36" y="286" width="140" height="10" fill="#8A4A1E" opacity=".4"/>
     </g>
-    <path d="M64 34 L152 34 L162 288 L46 288" stroke="#DCA067" stroke-width="5.5" stroke-linejoin="round"/>
-    <path d="M152 34 L214 10 L228 266 L162 288 Z" fill="url(#dgPanel)" stroke="#E6B27C" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M160 44 L206 24" stroke="#F0C08C" stroke-width="1.4" opacity=".55"/>
-    <circle cx="216" cy="148" r="3.1" fill="#F7CFA2"/>
+    <path d="M56 26 L158 26 L170 292 L42 292" stroke="#E0A96F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M158 26 L222 6 L238 270 L170 292 Z" fill="url(#dgPanel)" stroke="#EFBB86" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M166 38 L214 22" stroke="#F6C795" stroke-width="1.3" opacity=".6"/>
+    <circle cx="226" cy="150" r="3" fill="#F9D2A6"/>
   </svg>`;
 }
 function heroHtml(){
