@@ -339,7 +339,7 @@ async function patchLead(id, payload, seenUpdatedAt){
   let qq = sb.from('leads').update(payload).eq('id', id);
   if(guard) qq = qq.eq('updated_at', guard);
   const res = await qq.select('id');
-  dcClear();
+  dcStale();
   if(res.error) throw res.error;
   if(guard && (!res.data || res.data.length === 0)){
     toast('الليد اتغيّر من حد تاني — بنحدّث الشاشة');
