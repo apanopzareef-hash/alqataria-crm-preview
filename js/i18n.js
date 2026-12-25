@@ -726,3 +726,10 @@ PATTERNS.push(
   [/^تغيير المرحلة: (\S+) ← (\S+)$/, (m) => `Stage: ${stageName(m[1])} → ${stageName(m[2])}`],
   [/^تغيير المتابعة: (.+)$/, (m) => `Follow-up: ${m[1]}`]
 );
+Object.assign(DICT, {
+  'إغلاق':'Close',
+  'م²':'m²',
+  'مش قادر أقرأ البيانات':'Could not read the data',
+  'مفيش حاجة هنا':'Nothing here',
+  'الليدز اللي وصلوا للبيع':'leads that reached a sale'
+});
