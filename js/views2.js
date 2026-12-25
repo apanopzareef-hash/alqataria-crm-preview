@@ -852,7 +852,8 @@ function showCodesModal(codes){
     <div class="modal">
       <div class="modal-head"><h3>أكواد الاسترجاع</h3><button class="x" onclick="CRM.closeModal()">×</button></div>
       <div class="modal-body">
-        <p style="font-size:13px;margin:0 0 12px">كل كود بيستخدم <b>مرة واحدة</b> وبيشيل التحقق بخطوتين من حسابك لو التليفون ضاع. <b>الأكواد دي هتظهر مرة واحدة بس</b> — نزّلها أو اكتبها في مكان آمن دلوقتي.</p>
+        <p style="font-size:13px;margin:0 0 6px">كل كود بيستخدم مرة واحدة وبيشيل التحقق بخطوتين من حسابك لو التليفون ضاع.</p>
+        <p style="font-size:13px;margin:0 0 12px;font-weight:600">الأكواد دي هتظهر مرة واحدة بس — نزّلها أو اكتبها في مكان آمن دلوقتي.</p>
         <div class="codes-grid">${cells}</div>
       </div>
       <div class="modal-foot">
@@ -988,7 +989,7 @@ async function viewSecurity(){
       </div>
     </div>` : `
     <div class="card" style="padding:18px">
-      <p style="margin:0 0 12px;font-size:13.5px">التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة (Google Authenticator أو Authy أو أي تطبيق TOTP).</p>
+      <p style="margin:0 0 12px;font-size:13.5px">التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة على تليفونك — أي تطبيق بيدعم أكواد التحقق المؤقتة.</p>
       <button class="btn" onclick="CRM.mfaStart()">فعّل التحقق بخطوتين</button>
     </div>`;
 
