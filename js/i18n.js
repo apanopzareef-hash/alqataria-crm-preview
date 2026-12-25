@@ -113,6 +113,7 @@ const DICT = {
   'الفريق': 'Team',
   'التقارير': 'Reports',
   'المال': 'Revenue',
+  'المزيد': 'More',
   'تسجيل الخروج': 'Sign out',
 
   // login
