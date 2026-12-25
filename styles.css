@@ -1685,3 +1685,10 @@ html[data-skin="gold"] .auth .auth-primary{
   html:not([data-theme="dark"]) .auth-door{position:absolute; top:50%; transform:translateY(-50%)}
   html .auth-col{overflow:visible}
 }
+
+/* v96 — the swoosh hugs the accent word; the date fields read dd/mm/yyyy */
+.auth-phrase .ap-c{align-self:flex-start}
+.auth-phrase .swoosh{max-width:min(100%, 260px)}
+@media(min-width:1024px){ .auth-phrase .swoosh{max-width:300px} }
+.fdate{text-align:center; direction:ltr; font-variant-numeric:tabular-nums}
+[dir="rtl"] .range-pick{direction:rtl}
