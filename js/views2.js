@@ -227,7 +227,7 @@ async function viewMoney(){
       <thead><tr><th>العميل</th><th>القطعة</th><th>قيمة التعاقد</th><th>طريقة السداد</th><th>العمولة</th><th>التاريخ</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="6" class="empty">مفيش تعاقدات</td></tr>'}</tbody>
     </table></div></div>
-    <p class="demo-note" style="padding:0 4px">الأرقام دي متاحة للمالك بس — المندوب ومدير المبيعات بياخدوا "permission denied" من قاعدة البيانات لو حاولوا يقرأوها.</p>
+    <p class="demo-note" style="padding:0 4px">الأرقام دي متاحة للمالك بس — المندوب ومدير المبيعات قاعدة البيانات نفسها بترفض تقرأها ليهم.</p>
   </div>`;
   app().innerHTML = shell(html, 'money');
 }
