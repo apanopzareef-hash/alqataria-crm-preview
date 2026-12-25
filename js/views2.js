@@ -479,13 +479,21 @@ Object.assign(window.CRM, {
 
 /* ---------------- REPORTS ---------------- */
 let REPORT_PERIOD = 30; // days; 0 = all time
+let REPORT_RANGE = null; // {from:'YYYY-MM-DD', to:'YYYY-MM-DD'} — a custom range beats the presets
 let REPORT_MODEL = null;
 async function viewReports(){
   if(!isStaff()){ app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>التقارير للمدير والمالك بس.</div></div>`, 'home'); return; }
   if(!dcPeek('leads') || !dcPeek('profiles')) app().innerHTML = shell('<div class="page"><div class="spinner">بنجهز التقارير…</div></div>', 'reports');
   const [leads, profiles] = await Promise.all([fetchLeads(), fetchProfiles()]);
-  const cutoff = REPORT_PERIOD ? new Date(Date.now() - REPORT_PERIOD*86400000) : null;
-  const inPeriod = cutoff ? leads.filter(l => new Date(l.created_at) >= cutoff) : leads;
+  const cutoff = REPORT_RANGE ? new Date(REPORT_RANGE.from + 'T00:00:00')
+               : (REPORT_PERIOD ? new Date(Date.now() - REPORT_PERIOD*86400000) : null);
+  const until  = REPORT_RANGE ? new Date(REPORT_RANGE.to + 'T23:59:59') : null;
+  const inPeriod = leads.filter(l => {
+    const d = new Date(l.created_at);
+    if(cutoff && d < cutoff) return false;
+    if(until && d > until) return false;
+    return true;
+  });
   const t = todayISO();
 
   const won = inPeriod.filter(l=>l.stage==='won').length;
@@ -541,6 +549,7 @@ async function viewReports(){
   const srcEntries = Object.entries(sources || {}).sort((a,b)=>b[1]-a[1]);
   REPORT_MODEL = {
     period: REPORT_PERIOD,
+    range: REPORT_RANGE,
     generatedAt: new Date(),
     kpis: { total: inPeriod.length, fresh: inPeriod.filter(l=>l.stage==='new').length, won, lost, conv, overdue: overdue.length },
     reps: repRows.map(r=>({ name:r.p.full_name, total:r.total, active:r.active, won:r.won, conv:r.conv, overdue:r.overdue })),
@@ -550,11 +559,17 @@ async function viewReports(){
   const html = `
   <div class="page">
     <div class="page-head">
-      <div><h1>التقارير</h1><p>${REPORT_PERIOD? 'آخر '+REPORT_PERIOD+' يوم' : 'كل الفترة'} · ${num(inPeriod.length)} ليد</p></div>
+      <div><h1>التقارير</h1><p>${REPORT_RANGE ? 'من '+fmtDate(REPORT_RANGE.from)+' إلى '+fmtDate(REPORT_RANGE.to) : (REPORT_PERIOD? 'آخر '+REPORT_PERIOD+' يوم' : 'كل الفترة')} · ${num(inPeriod.length)} ليد</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="fchip ${REPORT_PERIOD===30?'active':''}" onclick="CRM.setPeriod(30)">٣٠ يوم</button>
         <button class="fchip ${REPORT_PERIOD===90?'active':''}" onclick="CRM.setPeriod(90)">٩٠ يوم</button>
         <button class="fchip ${REPORT_PERIOD===0?'active':''}" onclick="CRM.setPeriod(0)">الكل</button>
+        <span class="range-pick">
+          <input class="input fdate" id="rep-from" type="date" aria-label="من تاريخ" value="${REPORT_RANGE?REPORT_RANGE.from:''}">
+          <span class="range-sep">→</span>
+          <input class="input fdate" id="rep-to" type="date" aria-label="إلى تاريخ" value="${REPORT_RANGE?REPORT_RANGE.to:''}">
+          <button class="fchip ${REPORT_RANGE?'active':''}" onclick="CRM.setRange()">تطبيق</button>
+        </span>
         <span class="export-row">
           <button class="btn-export" onclick="CRM.exportXlsx()" title="تصدير Excel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 20h16"/></svg>
@@ -628,14 +643,21 @@ function reportKpiValues(m){
   return [m.kpis.total, m.kpis.fresh, m.kpis.won, m.kpis.lost, `${m.kpis.conv}%`, m.kpis.overdue];
 }
 Object.assign(window.CRM, {
-  setPeriod(d){ REPORT_PERIOD = d; render(); },
+  setPeriod(d){ REPORT_PERIOD = d; REPORT_RANGE = null; render(); },
+  setRange(){
+    const f = $('#rep-from'), tt = $('#rep-to');
+    const from = f && f.value, to = tt && tt.value;
+    if(!from || !to) return toast('اختار تاريخ البداية والنهاية', true);
+    if(from > to) return toast('تاريخ البداية بعد النهاية', true);
+    REPORT_RANGE = { from, to }; render();
+  },
 
   exportXlsx(){
     if(!REPORT_MODEL) return toast(LANG==='ar' ? 'افتح التقارير الأول' : 'Open reports first', true);
     const L = reportLabels(), m = REPORT_MODEL, k = reportKpiValues(m);
     const rows = [];
     rows.push({cells:[L.title], style:1});
-    rows.push([L.period(m.period)]);
+    rows.push([m.range ? `من ${m.range.from} إلى ${m.range.to}` : L.period(m.period)]);
     rows.push([`${L.generated}: ${fmtDate(new Date().toISOString())}`]);
     rows.push([]);
     rows.push({cells:L.kpiHead, style:2});
