@@ -1518,3 +1518,35 @@ html .auth::before{position:fixed}
 .fdate{height:34px; padding:0 8px; font-size:12.5px; width:134px; border-radius:10px; min-height:0}
 .range-sep{color:var(--muted); font-size:12px}
 @media(max-width:560px){ .fdate{width:120px; font-size:12px} }
+
+/* ==========================================================================
+   v91 — login: a real desktop layout (door on the far side, content fills)
+   mobile stays exactly as it is; this only applies from 1024px up
+   ========================================================================== */
+@media(min-width:1024px){
+  html .auth{padding:0; align-items:stretch}
+  html .auth::before{
+    left:auto; transform:none; inset-inline-end:4%; bottom:-12%;
+    width:min(780px,50vw); height:min(780px,50vw);
+  }
+  .auth-col{
+    max-width:1280px; margin:0 auto; width:100%; min-height:100dvh;
+    justify-content:center; align-items:flex-start; text-align:start;
+    padding:64px clamp(40px,6vw,96px); gap:18px;
+  }
+  .auth-col > *{width:100%; max-width:480px}
+  .auth-door{
+    position:absolute; top:50%; transform:translateY(-50%);
+    inset-inline-end:clamp(32px,5vw,88px);
+    width:min(430px,36vw); margin:0;
+  }
+  .auth-brand{flex-direction:row; align-items:center; justify-content:flex-start; gap:16px}
+  .auth-logo{width:74px; height:74px}
+  .auth-name{font-size:21px; text-align:start; line-height:1.2}
+  .auth-phrase{font-size:clamp(38px,3.4vw,52px); gap:4px}
+  .auth-actions{max-width:400px; margin-top:8px}
+  .auth-form, .auth-quick, .auth-note{max-width:400px}
+  .auth-quick{justify-content:flex-start}
+  .auth-note{margin-top:2px}
+  .auth-tools{top:22px; inset-inline-end:26px}
+}
