@@ -412,17 +412,61 @@ const HERO_FACTS = {
   ar:[['18','وحدة'],['411','فدان'],['7','مندوبين']],
   en:[['18','Units'],['411','Feddan'],['7','Sales reps']]
 };
+function doorSvg(){
+  return `<svg class="door" viewBox="0 0 240 320" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="dgOpen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFE9CA"/><stop offset=".5" stop-color="#F2B87F"/><stop offset="1" stop-color="#C4713A"/>
+      </linearGradient>
+      <radialGradient id="dgGlow" cx=".5" cy=".42" r=".62">
+        <stop offset="0" stop-color="#FFF3DE" stop-opacity=".96"/><stop offset="1" stop-color="#E8A264" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="dgPanel" x1="0" y1="0" x2="1" y2=".2">
+        <stop offset="0" stop-color="#B8743C"/><stop offset=".55" stop-color="#8A5228"/><stop offset="1" stop-color="#4E2B13"/>
+      </linearGradient>
+      <linearGradient id="dgSpill" x1=".3" y1="0" x2=".7" y2="1">
+        <stop offset="0" stop-color="#F6BC84" stop-opacity=".5"/><stop offset="1" stop-color="#F6BC84" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="dgClip"><path d="M64 34 L152 34 L162 288 L46 288 Z"/></clipPath>
+    </defs>
+    <path d="M54 284 L150 284 L238 320 L8 320 Z" fill="url(#dgSpill)"/>
+    <path d="M64 34 L152 34 L162 288 L46 288 Z" fill="url(#dgOpen)"/>
+    <g clip-path="url(#dgClip)">
+      <circle cx="146" cy="146" r="76" fill="url(#dgGlow)"/>
+      <g fill="#8E4E20" opacity=".5">
+        <rect x="56" y="198" width="18" height="90"/><rect x="78" y="176" width="13" height="112"/>
+        <rect x="96" y="208" width="19" height="80"/><rect x="119" y="188" width="14" height="100"/>
+        <rect x="137" y="214" width="17" height="74"/><rect x="100" y="150" width="8" height="58"/>
+        <rect x="126" y="168" width="6" height="40"/><rect x="88" y="164" width="5" height="34"/>
+      </g>
+      <rect x="40" y="282" width="130" height="10" fill="#7A4218" opacity=".45"/>
+    </g>
+    <path d="M64 34 L152 34 L162 288 L46 288" stroke="#DCA067" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M152 34 L214 10 L228 266 L162 288 Z" fill="url(#dgPanel)" stroke="#E6B27C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M160 44 L206 24" stroke="#F0C08C" stroke-width="1.4" opacity=".55"/>
+    <circle cx="216" cy="148" r="3.1" fill="#F7CFA2"/>
+  </svg>`;
+}
 function heroHtml(){
-  const v = HERO_VARIANTS[HERO_PICK] || HERO_VARIANTS.ground;
-  const w = v[LANG] || v.en;
+  const ar = LANG === 'ar';
   return `
-      <div class="art-copy hero">
-        <div class="hero-eyebrow">${LANG === 'ar' ? 'تطوير عقاري · مصر' : 'AL QATARIA DEVELOPMENT'}</div>
-        <h1 class="hero-title">
-          ${w.a ? `<span class="ht-line ht-sm">${w.a}</span>` : ''}
-          <span class="ht-line ht-big">${w.b}</span>
-          ${w.c ? `<span class="ht-line ht-sm">${w.c}</span>` : ''}
-        </h1>
+      <div class="art-copy hero poster">
+        <div class="hero-eyebrow">${ar ? 'تطوير عقاري · مصر' : 'AL QATARIA DEVELOPMENT'}</div>
+        <div class="poster-grid">
+          <div class="poster-txt">
+            <span class="pl pl-a">${ar ? 'حوّل كل' : 'Turn every'}</span>
+            <span class="pl pl-b"><span class="bar">${ar ? 'فرصة' : 'opportunity'}</span></span>
+            <span class="pl pl-c">${ar ? '<em>لنجاح.</em>' : 'into <em>success.</em>'}</span>
+            <svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#E9A56E" stop-opacity="0"/><stop offset=".25" stop-color="#E9A56E"/>
+                <stop offset=".8" stop-color="#C8813F"/><stop offset="1" stop-color="#C8813F" stop-opacity=".2"/>
+              </linearGradient></defs>
+              <path d="M6 21C70 7 168 2 294 13" stroke="url(#swg)" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="poster-door">${doorSvg()}</div>
+        </div>
       </div>`;
 }
 
