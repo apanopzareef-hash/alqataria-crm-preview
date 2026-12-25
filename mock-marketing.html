@@ -162,8 +162,8 @@ html[lang="en"] body{font-family:var(--font-en)}
 .alloc{display:grid;gap:9px;margin-top:4px}
 .alloc .arow{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:12px}
 .alloc .track{height:22px;border-radius:8px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
-.alloc .track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:8px;background:var(--cu)}
-.alloc .track i.ghost{background:repeating-linear-gradient(45deg,rgba(242,195,155,.35),rgba(242,195,155,.35) 4px,transparent 4px,transparent 8px);
+.alloc .track i{z-index:2;position:absolute;inset-block:0;inset-inline-start:0;border-radius:8px;background:var(--cu)}
+.alloc .track i.ghost{z-index:1;opacity:.6;background:repeating-linear-gradient(45deg,rgba(242,195,155,.35),rgba(242,195,155,.35) 4px,transparent 4px,transparent 8px);
   border:1px dashed rgba(242,195,155,.5)}
 .alloc .track em{position:absolute;inset-block:0;inset-inline-start:0;border-inline-end:1px dashed rgba(255,255,255,.55)}
 
@@ -243,14 +243,16 @@ html[lang="en"] body{font-family:var(--font-en)}
 }
 @media (max-width:760px){
   .shell{grid-template-columns:1fr}
-  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:4px;padding:10px 12px;overflow-x:auto;
+  .side{position:static;height:auto;flex-direction:row;align-items:center;gap:4px;padding:10px 12px;overflow:visible;
     border-inline-end:none;border-block-end:1px solid var(--border)}
   .brand{padding:0 6px 0 0;flex:0 0 auto}
   .brand span{display:none}
   .nav{flex-direction:row;gap:2px}
   .nav a{white-space:nowrap;padding:7px 10px;font-size:12px}
   .nav a svg{width:15px;height:15px}
-  .nav a:nth-child(3),.nav a:nth-child(6){display:none}
+  .nav a span:not(.lock){display:none}
+  .nav a{padding:8px 9px}
+  .nav .lock{display:none}
   .side .foot{display:none}
   .main{padding:16px 14px 48px}
   .top h1{font-size:20px}
@@ -268,6 +270,19 @@ html[lang="en"] body{font-family:var(--font-en)}
   .tbl .sub td{padding:6px 4px}
   .alloc .arow{grid-template-columns:78px 1fr 44px;font-size:11.5px}
   .rt .r{grid-template-columns:76px 1fr 60px}
+  .tbl tr.row{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .tbl tr.row td.keep{grid-column:1/-1}
+  .tbl tr.row td.n{text-align:start}
+  .tbl tr.row td.n::before{content:attr(data-l);display:block;font-size:9.5px;color:var(--muted);font-family:var(--font-ar);margin-bottom:1px}
+  html[lang="en"] .tbl tr.row td.n::before{font-family:var(--font-en)}
+  .tbl tr.row td:last-child{grid-column:1/-1;padding-top:7px}
+  .tbl tr.sub{display:grid;grid-template-columns:1fr auto auto auto auto;gap:8px;background:rgba(0,0,0,.25);border-top:none;padding:8px 5px 8px 12px}
+  .tbl tr.sub td{border:none;padding:0;text-align:end;font-size:11.5px}
+  .tbl tr.sub td:first-child{text-align:start}
+  .tbl tr.sub td:nth-child(4),.tbl tr.sub td:nth-child(5),.tbl tr.sub td:nth-child(7){display:none}
+  #tests tr.row td:nth-child(4){grid-column:1/-1;color:var(--text-2)}
+  #feed tr.row{grid-template-columns:1fr 1fr 1fr}
+  #feed tr.row td:last-child{grid-column:auto;padding-top:0}
 }
 </style>
 </head>
@@ -715,8 +730,8 @@ function renderChannels() {
     }).join('');
     return `<tr class="row" data-ch="${c.id}">
         <td class="keep"><div class="who"><span class="ico">${c.ic}</span><div><b>${c.nm[LANG]}</b><span>${fmt(c.spend / M.spend * 100)}% ${T({ ar: 'من الصرف', en: 'of spend' })}</span></div></div></td>
-        <td class="n">${fmt(c.spend)}</td><td class="n">${fmt(c.leads)}</td><td class="n">${fmt(per(c.spend, c.leads))}</td>
-        <td class="n">${fmt(c.q)}</td><td class="n">${fmt(cq)}</td><td class="n">${fmt(cpv)}</td>
+        <td class="n" data-l="${T({ ar: 'الصرف', en: 'Spend' })}">${fmt(c.spend)}</td><td class="n" data-l="${T({ ar: 'ليدز', en: 'Leads' })}">${fmt(c.leads)}</td><td class="n" data-l="CPL">${fmt(per(c.spend, c.leads))}</td>
+        <td class="n" data-l="${T({ ar: 'مؤهل', en: 'Qualified' })}">${fmt(c.q)}</td><td class="n" data-l="${T({ ar: 'تكلفة المؤهل', en: 'Cost/qual.' })}">${fmt(cq)}</td><td class="n" data-l="${T({ ar: 'تكلفة الزيارة', en: 'Cost/visit' })}">${fmt(cpv)}</td>
         <td class="n"><span class="pill ${v.cls}">${v.t}</span></td>
       </tr>${open ? subRows : ''}`;
   }).join('');
