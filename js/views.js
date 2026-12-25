@@ -31,9 +31,9 @@ async function viewHome(){
       <div class="section">
         <div class="card-head"><h2>التعاقدات</h2><span class="muted-sm">للمالك فقط</span></div>
         <div class="kpis k3">
-          <button type="button" class="kpi kpi-click brand" onclick="CRM.kpi('deals_all')"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:20px">${money(total)}</div><div class="k-foot">إجمالي</div></button>
+          <button type="button" class="kpi kpi-click accent" onclick="CRM.kpi('deals_all')"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:20px">${money(total)}</div><div class="k-foot">إجمالي</div></button>
           <button type="button" class="kpi kpi-click" onclick="CRM.kpi('deals_all')"><div class="k-label">عدد التعاقدات</div><div class="k-value">${num(deals.length)}</div><div class="k-foot">تعاقد مقفول</div></button>
-          <button type="button" class="kpi kpi-click gold" onclick="CRM.kpi('deals_all')"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:20px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></button>
+          <button type="button" class="kpi kpi-click" onclick="CRM.kpi('deals_all')"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:20px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></button>
         </div>
       </div>`;
   }
@@ -106,7 +106,7 @@ async function viewHome(){
     </div>
 
     <div class="kpis k6">
-      <button type="button" class="kpi kpi-click brand" onclick="CRM.kpi('leads_all')"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">إجمالي الليدز</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">على كل المشاريع</div></button>
+      <button type="button" class="kpi kpi-click accent" onclick="CRM.kpi('leads_all')"><div class="k-top"><span class="k-ic">${IC.users}</span><span class="k-label">إجمالي الليدز</span></div><div class="k-value">${num(leads.length)}</div><div class="k-foot">على كل المشاريع</div></button>
       <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_new')"><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">جديد</span></div><div class="k-value">${num(leads.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></button>
       <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_today')"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متابعة اليوم</span></div><div class="k-value">${num(todayFollow.length)}</div><div class="k-foot">مستنية النهاردة</div></button>
       <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_late')"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">متأخرة</span></div><div class="k-value">${num(late.length)}</div><div class="k-foot">فات معادها</div></button>
