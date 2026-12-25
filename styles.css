@@ -740,3 +740,20 @@ a,button,select,input,textarea{transition:border-color .15s, background-color .1
 @media(max-width:420px){ .codes-grid{grid-template-columns:1fr} }
 .codes-grid .rc{display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; letter-spacing:.09em;
   background:var(--surface-3); border:1px solid var(--line); border-radius:8px; padding:9px 10px; text-align:center; direction:ltr}
+
+/* ---------------------------------------------------------------- theme swap */
+.switch .ico-sun,.switch .ico-moon{width:15px;height:15px;flex:0 0 auto}
+html:not([data-theme="dark"]) .switch .ico-sun{display:none}
+[data-theme="dark"] .switch .ico-moon{display:none}
+
+/* during the crossfade every element snaps to its final colour, so the snapshots are clean */
+html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after{
+  transition:none!important; animation-duration:0s!important;
+}
+::view-transition-old(root),::view-transition-new(root){
+  animation-duration:280ms;
+  animation-timing-function:cubic-bezier(.4,0,.2,1);
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
