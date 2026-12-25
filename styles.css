@@ -1035,7 +1035,7 @@ svg .cu-s{stroke:var(--accent)}
     background:color-mix(in srgb, var(--surface) 72%, transparent);
     box-shadow:0 22px 48px -22px rgba(0,0,0,.75), 0 1px 0 rgba(255,235,214,.10) inset;
   }
-  .bottomnav .slots{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px}
+  .bottomnav .slots{display:grid; grid-template-columns:repeat(var(--slots,4), minmax(0,1fr)); gap:2px}
   .bottomnav .slot{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
     min-height:54px; padding:7px 2px 6px; border:0; background:none; border-radius:16px;
