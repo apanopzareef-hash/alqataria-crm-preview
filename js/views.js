@@ -5,16 +5,14 @@ const isStaff = () => ['manager','admin','owner','superadmin'].includes(state.me
 const isOwner = () => ['owner','superadmin'].includes(state.me?.role);
 const isSuper = () => state.me?.role === 'superadmin';
 
-async function fetchLeads(){
-  return await q(sb.from('leads').select(LEAD_SELECT).order('updated_at', { ascending:false }), 'leads');
-}
-async function fetchProfiles(){
-  return await q(sb.from('profiles').select('id,full_name,role,email,phone,active').order('role').order('full_name'), 'profiles');
-}
+function fetchLeads(){ return dcLoad('leads', ()=>q(sb.from('leads').select(LEAD_SELECT).order('updated_at', { ascending:false }), 'leads')); }
+function fetchDealsMini(){ return dcLoad('deals_mini', ()=>q(sb.from('deals').select('id,agreed_price_egp,commission_egp'), 'deals')); }
+function fetchProfiles(){ return dcLoad('profiles', ()=>q(sb.from('profiles').select('id,full_name,role,email,phone,active').order('role').order('full_name'), 'profiles')); }
 
 /* ---------------- HOME ---------------- */
 async function viewHome(){
-  app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل…</div></div>', 'home');
+  if(!dcPeek('leads')) app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل…</div></div>', 'home');
+  const dealsP = isOwner() ? fetchDealsMini() : Promise.resolve(null);
   const leads = await fetchLeads();
   const t = todayISO();
   const open = leads.filter(l=>!['won','lost'].includes(l.stage));
@@ -24,7 +22,7 @@ async function viewHome(){
 
   let moneyCard = '';
   if(isOwner()){
-    const deals = await q(sb.from('deals').select('id,agreed_price_egp,commission_egp'), 'deals');
+    const deals = await dealsP;
     const total = deals.reduce((s,d)=>s+Number(d.agreed_price_egp),0);
     const comm = deals.reduce((s,d)=>s+Number(d.commission_egp),0);
     moneyCard = `
@@ -147,7 +145,7 @@ async function viewHome(){
 
 /* ---------------- LEADS LIST ---------------- */
 async function viewLeads(){
-  app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>الليدز</h1></div></div>'+skel(3)+'</div>', 'leads');
+  if(!dcPeek('leads') || !dcPeek('projects')) app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>الليدز</h1></div></div>'+skel(3)+'</div>', 'leads');
   const [allLeads, projects] = await Promise.all([fetchLeads(), fetchProjects()]);
   const leads = state.projFilter === 'all' ? allLeads : allLeads.filter(l=>String(l.project_id)===String(state.projFilter));
   state._leads = leads;
@@ -341,6 +339,7 @@ async function patchLead(id, payload, seenUpdatedAt){
   let qq = sb.from('leads').update(payload).eq('id', id);
   if(guard) qq = qq.eq('updated_at', guard);
   const res = await qq.select('id');
+  dcClear();
   if(res.error) throw res.error;
   if(guard && (!res.data || res.data.length === 0)){
     toast('الليد اتغيّر من حد تاني — بنحدّث الشاشة');
