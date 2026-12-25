@@ -1,4 +1,6 @@
 /* Al Qataria CRM — core: config, helpers, auth, router, shell */
+/* the build stamp is read from this script's own ?v= so it can never drift */
+const BUILD = (()=>{ try{ const s0=[...document.scripts].map(x=>x.src||'').find(u=>u.includes('js/core.js')); const m=s0&&s0.match(/[?&]v=([^&]+)/); return m?('v'+m[1]):'dev'; }catch(e){ return 'dev'; } })();
 const INITIAL_HASH = window.location.hash || '';
 const sb = supabase.createClient(window.CRM_CONFIG.url, window.CRM_CONFIG.anonKey, {
   auth: { persistSession: true, autoRefreshToken: true }
@@ -313,6 +315,7 @@ function shell(inner, active){
         <div class="slots" style="--slots:${slotsN}">${bottomHtml}${moreBtnHtml}</div>
       </nav>
     </div>
+    <div class="build-badge" aria-hidden="true">${BUILD}</div>
   </div>`;
 }
 
@@ -688,7 +691,7 @@ function loginHtml(){
         <button class="chip-btn" onclick="CRM.quick('admin@alqataria.dev','Admin#2027')">${ar ? 'أدمن' : 'Admin'}</button>
       </div>` : ''}
       <div class="auth-door">${doorSvg()}</div>
-      <div class="auth-note">${ar ? 'نسخة تجريبية — بيانات وهمية للعرض فقط' : 'Demo build — sample data only'}</div>
+      <div class="auth-note">${ar ? 'نسخة تجريبية — بيانات وهمية للعرض فقط' : 'Demo build — sample data only'} · ${BUILD}</div>
     </div>
   </div>`;
 }
