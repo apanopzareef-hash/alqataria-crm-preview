@@ -1073,7 +1073,7 @@ svg .cu-s{stroke:var(--accent)}
   position:fixed; inset:0; z-index:45; opacity:0; pointer-events:none;
   background:linear-gradient(180deg, rgba(247,240,232,.12), rgba(240,229,216,.22));
   -webkit-backdrop-filter:blur(0px) saturate(100%); backdrop-filter:blur(0px) saturate(100%);
-  transition:opacity .26s ease, backdrop-filter .36s ease, -webkit-backdrop-filter .36s ease;
+  transition:opacity .16s ease, backdrop-filter .2s ease, -webkit-backdrop-filter .2s ease;
 }
 [data-theme="dark"] .moreveil{background:linear-gradient(180deg, rgba(20,14,10,.16), rgba(14,10,7,.28))}
 .moreveil.on{
@@ -1093,8 +1093,8 @@ svg .cu-s{stroke:var(--accent)}
      the icon sits over the button it flew out of, the label reads inward.  */
   direction:ltr;
   display:flex; align-items:center; gap:13px; padding:0; border:0; background:none; cursor:pointer;
-  opacity:0; transform:translateY(46px) scale(.5); transform-origin:28px 100%;
-  transition:transform .44s cubic-bezier(.32,1.26,.38,1), opacity .24s ease;
+  opacity:0; transform:translateY(24px) scale(.78); transform-origin:28px 100%;
+  transition:transform .2s cubic-bezier(.22,.9,.28,1), opacity .12s ease;
   will-change:transform, opacity;
 }
 .morestack .fly .lbl{direction:rtl}
@@ -1102,7 +1102,7 @@ html[dir="ltr"] .morestack .fly .lbl{direction:ltr}
 .morestack[data-anchor="r"] .fly{flex-direction:row-reverse; transform-origin:calc(100% - 28px) 100%}
 .morestack.open .fly{
   opacity:1; transform:translateY(0) scale(1);
-  transition-delay:calc(var(--i) * 36ms); transition-duration:.54s,.3s;
+  transition-delay:calc(var(--i) * 18ms); transition-duration:.24s,.16s;
 }
 .morestack .fly:active .ic{transform:scale(.94)}
 .morestack .fly .ic{
