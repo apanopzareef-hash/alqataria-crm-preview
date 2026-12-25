@@ -410,14 +410,20 @@ function translateDom(root){
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/;
   for (const node of nodes){
+    const parent = node.parentElement;
+    if (parent && SKIP.test(parent.tagName)) continue;
     const raw = node.nodeValue;
     const key = raw.trim();
     if (!key) continue;
-    if (!/[\u0600-\u06FF]/.test(key)) continue;
+    if (!/[\u0600-\u06FF\u0660-\u0669]/.test(key)) continue;
     const out = t(key);
     if (out !== key){
       node.nodeValue = raw.replace(key, out);
+    } else if (!/[\u0600-\u06FF]/.test(key)){
+      /* stored text that is only arabic-indic digits (dates) reads as latin here */
+      node.nodeValue = raw.replace(/[\u0660-\u0669]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     }
   }
   root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
@@ -699,3 +705,24 @@ Object.assign(DICT, {
   'نشط':'Active'
 });
 PATTERNS.push([/^(\d+) تعاقد — أرقام حقيقية من قاعدة البيانات$/, (m) => `${m[1]} deals — live from the database`]);
+
+/* stored activity text written in Arabic at the time — readable in English too */
+function stageName(k){
+  try{ const s = (typeof STAGES !== 'undefined') ? STAGES.find(x => x.k === k) : null; return s ? t(s.ar) : k; }
+  catch(e){ return k; }
+}
+Object.assign(DICT, {
+  'اسم المندوب':'Rep name',
+  'اسم العميل':'Client name',
+  'ابحث بالاسم أو الرقم':'Search by name or phone',
+  'تفاصيل عن العميل، احتياجه، اعتراضاته…':'About the client, what they need, their objections…',
+  'اكتب اللي حصل…':'What happened?',
+  'العميل بيسأل عن…':'Client asked about…',
+  'الأرقام دي متاحة للمالك بس — المندوب ومدير المبيعات قاعدة البيانات نفسها بترفض تقرأها ليهم.':
+    'These numbers are owner-only — the database itself refuses to read them for reps and managers.'
+});
+PATTERNS.push(
+  [/^تغيير المرحلة: (\S+) ← (\S+) — (.+)$/, (m) => `Stage: ${stageName(m[1])} → ${stageName(m[2])} — ${m[3]}`],
+  [/^تغيير المرحلة: (\S+) ← (\S+)$/, (m) => `Stage: ${stageName(m[1])} → ${stageName(m[2])}`],
+  [/^تغيير المتابعة: (.+)$/, (m) => `Follow-up: ${m[1]}`]
+);
