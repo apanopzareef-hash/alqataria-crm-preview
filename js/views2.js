@@ -1,9 +1,9 @@
 /* Al Qataria CRM — views: plots, team, money + new lead modal */
 
 /* ---------------- PROJECTS ---------------- */
-async function fetchProjects(){
-  return await q(sb.from('projects').select('id,code,name_ar,name_en,city,city_en,area_label,area_label_en,description,description_en,status,sort_order').order('sort_order'), 'projects');
-}
+function fetchProjects(){ return dcLoad('projects', ()=>q(sb.from('projects').select('id,code,name_ar,name_en,city,city_en,area_label,area_label_en,description,description_en,status,sort_order').order('sort_order'), 'projects')); }
+function fetchPlots(){ return dcLoad('plots', ()=>q(sb.from('plots').select('id,code,area_m2,price_egp,status,project_id,notes'), 'plots')); }
+function fetchDeals(){ return dcLoad('deals', ()=>q(sb.from('deals').select('id,agreed_price_egp,commission_pct,commission_egp,payment_plan,created_at,leads(name),plots!deals_plot_id_fkey(code)').order('created_at',{ascending:false}), 'deals')); }
 function projName(p){ return LANG === 'ar' ? p.name_ar : (p.name_en || p.name_ar); }
 function projDesc(p){ return LANG === 'ar' ? (p.description||'') : (p.description_en || p.description || ''); }
 function projCity(p){ return LANG === 'ar' ? (p.city||'') : (p.city_en || p.city || ''); }
@@ -13,12 +13,8 @@ function skel(n){
 }
 
 async function viewProjects(){
-  app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>المشاريع</h1></div></div>'+skel(3)+'</div>', 'projects');
-  const [projects, plots, leads] = await Promise.all([
-    fetchProjects(),
-    q(sb.from('plots').select('id,code,area_m2,price_egp,status,project_id,notes'), 'plots'),
-    fetchLeads()
-  ]);
+  if(!dcPeek('projects') || !dcPeek('plots') || !dcPeek('leads')) app().innerHTML = shell('<div class="page"><div class="page-head"><div><div class="eyebrow">&nbsp;</div><h1>المشاريع</h1></div></div>'+skel(3)+'</div>', 'projects');
+  const [projects, plots, leads] = await Promise.all([fetchProjects(), fetchPlots(), fetchLeads()]);
   const cards = projects.map(p=>{
     const units = plots.filter(u=>String(u.project_id)===String(p.id));
     const avail = units.filter(u=>u.status==='available').length;
@@ -64,7 +60,7 @@ async function viewProjects(){
 }
 
 async function viewProject(id){
-  app().innerHTML = shell('<div class="page">'+skel(2)+'</div>', 'projects');
+  if(!dcPeek('plots') || !dcPeek('leads')) app().innerHTML = shell('<div class="page">'+skel(2)+'</div>', 'projects');
   const proj = await q(sb.from('projects').select('*').eq('id', id).single(), 'project');
   const [plots, leads] = await Promise.all([
     q(sb.from('plots').select('id,code,area_m2,price_egp,status,notes,project_id').eq('project_id', id).order('code'), 'plots'),
@@ -148,9 +144,8 @@ const viewPlots = viewProjects;
 /* ---------------- TEAM ---------------- */
 async function viewTeam(){
   if(!isStaff()){ app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>الصفحة دي للمدير والمالك بس.</div></div>`, 'home'); return; }
-  app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل الفريق…</div></div>', 'team');
-  const profiles = await fetchProfiles();
-  const leads = await fetchLeads();
+  if(!dcPeek('profiles')) app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل الفريق…</div></div>', 'team');
+  const [profiles, leads] = await Promise.all([fetchProfiles(), fetchLeads()]);
   const canEdit = ['admin','owner','superadmin'].includes(state.me.role);
 
   const rows = profiles.map(p=>{
@@ -199,8 +194,8 @@ async function viewMoney(){
     app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>شاشة المال للمالك فقط. قاعدة البيانات نفسها بترفض قراءة التعاقدات لأي دور تاني.</div></div>`, 'home');
     return;
   }
-  app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل التعاقدات…</div></div>', 'money');
-  const deals = await q(sb.from('deals').select('id,agreed_price_egp,commission_pct,commission_egp,payment_plan,created_at,leads(name),plots!deals_plot_id_fkey(code)').order('created_at',{ascending:false}), 'deals');
+  if(!dcPeek('deals')) app().innerHTML = shell('<div class="page"><div class="spinner">بتحميل التعاقدات…</div></div>', 'money');
+  const deals = await fetchDeals();
   const total = deals.reduce((s,d)=>s+Number(d.agreed_price_egp),0);
   const comm = deals.reduce((s,d)=>s+Number(d.commission_egp),0);
 
@@ -234,9 +229,7 @@ async function viewMoney(){
 
 /* ---------------- NEW LEAD MODAL ---------------- */
 async function openLeadModal(){
-  const profiles = isStaff() ? await fetchProfiles() : [];
-  const projects = await fetchProjects();
-  const plots = await q(sb.from('plots').select('id,code,status,project_id').order('code'), 'plots');
+  const [profiles, projects, plots] = await Promise.all([isStaff() ? fetchProfiles() : Promise.resolve([]), fetchProjects(), fetchPlots()]);
   const back = document.createElement('div');
   back.className = 'modal-back';
   back.innerHTML = `
@@ -417,6 +410,7 @@ Object.assign(window.CRM, {
     };
     try{
       const row = await q(sb.from('leads').insert(payload).select('id').single(), 'insert lead');
+      dcClear();
       closeModal(); toast('تم إضافة الليد');
       location.hash = '#/lead/' + row.id;
       render();
@@ -424,14 +418,17 @@ Object.assign(window.CRM, {
   },
   async setPlotStatus(id, status){
     await q(sb.from('plots').update({ status }).eq('id', id).select('id'), 'plot status');
+    dcClear();
     toast('تم تحديث حالة القطعة'); render();
   },
   async setRole(id, role){
     await q(sb.from('profiles').update({ role }).eq('id', id).select('id'), 'set role');
+    dcClear();
     toast('تم تغيير الدور'); render();
   },
   async setActive(id, active){
     await q(sb.from('profiles').update({ active }).eq('id', id).select('id'), 'set active');
+    dcClear();
     toast(active ? 'تم تفعيل المستخدم' : 'تم إيقاف المستخدم'); render();
   }
 });
