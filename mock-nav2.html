@@ -65,7 +65,7 @@
   /* ---------- flying rows (icon + caption), stacked and overlapping ---------- */
   .fly{position:absolute; z-index:6; inset-inline-start:20px; display:flex; align-items:center; gap:13px;
     bottom:calc(38px + var(--i) * 68px); padding:0; border:0; background:none; cursor:pointer;
-    opacity:0; transform:translateY(30px) scale(.84) rotate(0deg); transform-origin:50% 130%;
+    opacity:0; transform:translateY(46px) scale(.5) rotate(0deg); transform-origin:26px 150%;
     transition:transform .44s cubic-bezier(.32,1.26,.38,1), opacity .24s ease; transition-delay:0ms;
     will-change:transform, opacity}
   .frame.open .fly{opacity:1; transform:translate(var(--tx),0) scale(1) rotate(var(--rot));
@@ -76,17 +76,20 @@
   [data-theme="dark"] .fly .lbl{text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .fly.sel .ic{transform:scale(1.08)}
 
-  /* ---------- the resting cluster: three icons overlapping, no bar ---------- */
-  .dock{position:absolute; z-index:7; inset-inline-start:20px; bottom:30px; width:110px; height:80px; cursor:pointer}
-  .dock .ic{position:absolute; inset-inline-start:0; top:0;
-    transition:transform .42s cubic-bezier(.32,1.2,.4,1), opacity .3s}
-  .dock .ic.a{--sz:64px; z-index:3; top:10px}
-  .dock .ic.b{--sz:56px; z-index:2; transform:translate(26px,-2px) rotate(9deg); opacity:.92}
-  .dock .ic.c{--sz:48px; z-index:1; transform:translate(46px,-6px) rotate(-8deg); opacity:.72}
-  .dock:active .ic.a{transform:scale(.95)}
-  .frame.open .dock{opacity:0; pointer-events:none}
-  .frame.open .dock .ic{transform:translateY(18px) scale(.8)}
-  .dock-hint{position:absolute; inset-inline:0; bottom:9px; text-align:center; font-size:9.5px; color:var(--muted); opacity:.6}
+  /* ---------- the resting «المزيد» button: everything flies out of it ---------- */
+  .dock{position:absolute; z-index:7; inset-inline-start:20px; bottom:28px; display:inline-flex; align-items:center;
+    gap:9px; padding:8px 15px 8px 9px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.95);
+    background:linear-gradient(158deg, rgba(255,255,255,.97), rgba(255,255,255,.78));
+    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:0 18px 36px -18px rgba(40,24,10,.6), inset 0 1px 0 #fff, inset 0 -10px 18px -14px rgba(126,63,25,.3);
+    transition:transform .34s cubic-bezier(.32,1.2,.4,1), opacity .26s ease}
+  .dock:active{transform:scale(.96)}
+  .dock .ic{--sz:40px; border-radius:13px}
+  .dock .ic svg{width:20px; height:20px}
+  .dock .morelbl{font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--text)}
+  [data-theme="dark"] .dock{background:linear-gradient(158deg, rgba(58,44,34,.94), rgba(34,26,20,.88)); border-color:rgba(255,225,196,.16)}
+  [data-theme="dark"] .dock .morelbl{color:#F3DCC6}
+  .frame.open .dock{opacity:0; transform:translateY(10px) scale(.9); pointer-events:none}
 
   /* ---------- the tab-pick sweep (same family as the theme switch, faster) ---------- */
   @property --sw-r{syntax:'<length>'; inherits:false; initial-value:0px}
@@ -171,6 +174,7 @@ const IC = {
     <path d="M12 3.2 5 6v5.3c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.8 7-9V6z"/>
     <path class="cu-s" d="m9.1 12.1 2.1 2.1 3.9-4.1" stroke-width="1.9"/>
   </svg>`,
+  grid:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.4" y="3.4" width="7.2" height="7.2" rx="2"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="2"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="2"/><rect class="cu" x="13.4" y="13.4" width="7.2" height="7.2" rx="2" stroke="none"/></svg>`,
   audit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6.6 3.4h7L18.4 8v12.6H6.6z"/>
     <path d="M13.4 3.4V8h5"/>
@@ -227,11 +231,9 @@ function frameHTML(id, o){
     ${TABS.map((t,i)=>`<button class="fly${i===at?' on':''}" style="--i:${TABS.length-1-i}; --tx:${(i%2?5:-5)}px; --rot:${(i%2?1.1:-1.1)}deg" data-k="${t.k}">
         <span class="ic">${IC[t.k]}</span><span class="lbl">${t.l}</span>
       </button>`).join('')}
-    <div class="dock" role="button" tabindex="0" aria-label="كل الشاشات">
-      <span class="ic c">${IC[behind[1]]}</span>
-      <span class="ic b">${IC[behind[0]]}</span>
-      <span class="ic a on">${IC[active]}</span>
-    </div>
+    <button class="dock" aria-label="المزيد">
+      <span class="ic">${IC.grid}</span><span class="morelbl">المزيد</span>
+    </button>
     <div class="sweep"></div>
   </div>`;
 }
@@ -272,11 +274,6 @@ function wire(id){
         sw.classList.remove('run'); sw.innerHTML = '';
         f.classList.remove('open');
         f.querySelectorAll('.fly').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
-        const dock = f.querySelector('.dock');
-        dock.querySelector('.ic.a').innerHTML = IC[k];
-        const bi = TABS.findIndex(t=>t.k===k);
-        dock.querySelector('.ic.b').innerHTML = IC[TABS[(bi+1)%8].k];
-        dock.querySelector('.ic.c').innerHTML = IC[TABS[(bi+2)%8].k];
         btn.classList.remove('sel');
       }, 470);
     });
