@@ -56,6 +56,44 @@ async function q(promise, label){
   if (error) { console.error(label||'', error); toast('حصل خطأ: ' + (error.message||''), true); throw error; }
   return data;
 }
+
+/* ---------- instant data ----------
+   Every tab used to re-query Supabase on tap and paint a skeleton until the
+   round trip landed; that wait was the "square, then freeze". One cache, warmed
+   in parallel right after sign-in, turns a tab switch into a paint, not a request. */
+const _dc = Object.create(null);
+function dcPeek(key){
+  const hit = _dc[key];
+  if(hit && hit.v !== undefined) return hit.v;
+  try{
+    const raw = sessionStorage.getItem('dc:'+key);
+    if(raw){ const o = JSON.parse(raw); if(o && o.v !== undefined){ _dc[key] = {v:o.v, t:o.t||0, pending:null}; return o.v; } }
+  }catch(e){}
+  return undefined;
+}
+function dcLoad(key, loader, ttl){
+  ttl = ttl || 30000;
+  const hit = _dc[key];
+  if(hit && hit.v !== undefined && !hit.pending && (Date.now()-hit.t) < ttl) return Promise.resolve(hit.v);
+  if(hit && hit.pending) return hit.pending;
+  const p = loader().then(function(v){
+    _dc[key] = {v:v, t:Date.now(), pending:null};
+    try{ sessionStorage.setItem('dc:'+key, JSON.stringify({v:v, t:Date.now()})); }catch(e){}
+    return v;
+  }, function(err){
+    if(hit && hit.v !== undefined){ _dc[key] = {v:hit.v, t:hit.t, pending:null}; return hit.v; }
+    _dc[key] = null; throw err;
+  });
+  _dc[key] = {v: hit ? hit.v : undefined, t: hit ? hit.t : 0, pending:p};
+  return p;
+}
+function dcClear(){
+  for(const k in _dc) delete _dc[k];
+  try{ Object.keys(sessionStorage).forEach(function(k){ if(k.indexOf('dc:')===0) sessionStorage.removeItem(k); }); }catch(e){}
+}
+function dcWarm(){
+  try{ Promise.all([fetchLeads(), fetchProjects(), fetchPlots(), fetchProfiles(), fetchDeals()]).catch(function(){}); }catch(e){}
+}
 const IC = {
   /* one icon family: 24 grid, 1.7 stroke, one copper accent per icon (--accent) */
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20V10.4c0-.5.25-1 .68-1.28L12 3.6l7.72 5.52c.43.28.68.78.68 1.28V20"/><path d="M2.6 20h18.8"/><rect class="cu" x="10" y="14.2" width="4" height="5.8" rx="1.2" stroke="none"/></svg>',
@@ -784,6 +822,7 @@ function scheduleRefresh(){
     const ae = document.activeElement;
     const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
     if(typing || document.querySelector('.modal-back')) { scheduleRefresh(); return; }
+    dcClear();
     await render();
   }, 900);
 }
@@ -803,7 +842,7 @@ function subscribeRealtime(){
   const { data:{ session } } = await sb.auth.getSession();
   if(session) { try { await loadMe(); } catch(e){} }
   render();
-  if(state.me){ subscribeRealtime(); idleStart(); }
+  if(state.me){ dcWarm(); subscribeRealtime(); idleStart(); }
   bindLogin();
   window.addEventListener('hashchange', ()=>{ CRM.closeDrawer(); scrollGuard(); render(); bindLogin(); });
   /* self-healing: nothing we render may leave the page unable to scroll */
