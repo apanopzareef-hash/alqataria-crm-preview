@@ -8,26 +8,26 @@
 
 :root{
   /* brand — copper, taken from the Al Qataria logo */
-  --brand:#7E3F19;
-  --brand-strong:#6E3210;
-  --brand-soft:#FBEEDF;
-  --accent:#C08050;
-  --accent-soft:#F7E6D3;
+  --brand:#8A6A1F;
+  --brand-strong:#6B5116;
+  --brand-soft:#F8EFD6;
+  --accent:#B98A2E;
+  --accent-soft:#F9F0D9;
   --on-brand:#FFFFFF;
 
   /* surfaces */
-  --bg:#FAF6F1;
-  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(192,128,80,.12) 0%, transparent 60%);
+  --bg:#F7F4ED;
+  --bg-grad:radial-gradient(1200px 620px at 100% -10%, rgba(201,162,39,.14) 0%, transparent 62%);
   --surface:#FFFFFF;
-  --surface-2:#FDFAF7;
-  --surface-3:#F4ECE3;
-  --border:#E7DCCD;
-  --border-strong:#D6C6B2;
+  --surface-2:#FCFAF4;
+  --surface-3:#F1EBDD;
+  --border:#E6E0D0;
+  --border-strong:#D5CBB2;
 
   /* text */
-  --text:#191512;
-  --text-2:#4A4038;
-  --muted:#746A60;
+  --text:#121722;
+  --text-2:#3D4655;
+  --muted:#6D7686;
 
   /* state */
   --danger:#B42318;
@@ -42,10 +42,10 @@
   --r-md:14px;
   --r-lg:20px;
   --r-pill:999px;
-  --shadow-1:0 1px 2px rgba(64,40,18,.06);
-  --shadow-2:0 2px 4px rgba(64,40,18,.06), 0 12px 28px -12px rgba(64,40,18,.18);
-  --shadow-3:0 24px 60px -20px rgba(48,28,12,.32);
-  --ring:0 0 0 3px rgba(126,63,25,.24);
+  --shadow-1:0 1px 2px rgba(14,22,40,.07);
+  --shadow-2:0 2px 4px rgba(14,22,40,.06), 0 14px 30px -14px rgba(14,22,40,.20);
+  --shadow-3:0 26px 64px -22px rgba(9,15,28,.34);
+  --ring:0 0 0 3px rgba(184,134,47,.26);
 
   --font-ar:'Plex AR','SF Arabic','Segoe UI','Noto Sans Arabic',Tahoma,system-ui,sans-serif;
   --font-en:'Plex AR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -54,24 +54,24 @@
 }
 
 [data-theme="dark"]{
-  --brand:#F2C39B;
-  --brand-strong:#FBE3C4;
-  --brand-soft:rgba(242,195,155,.14);
-  --accent:#DCA173;
-  --accent-soft:rgba(220,161,115,.12);
-  --on-brand:#191512;
+  --brand:#E7C67F;
+  --brand-strong:#F7E2B6;
+  --brand-soft:rgba(231,198,127,.14);
+  --accent:#D4AF37;
+  --accent-soft:rgba(212,175,55,.13);
+  --on-brand:#0A0E18;
 
-  --bg:#191512;
-  --bg-grad:radial-gradient(1200px 600px at 100% -10%, rgba(242,195,155,.09) 0%, transparent 60%);
-  --surface:#201B17;
-  --surface-2:#262019;
-  --surface-3:#2C241D;
-  --border:#362C24;
-  --border-strong:#493C31;
+  --bg:#070B14;
+  --bg-grad:radial-gradient(1200px 620px at 100% -10%, rgba(212,175,55,.10) 0%, transparent 62%), radial-gradient(900px 520px at -6% 108%, rgba(212,175,55,.05) 0%, transparent 60%);
+  --surface:#0E1526;
+  --surface-2:#121B2E;
+  --surface-3:#182338;
+  --border:#1E2A42;
+  --border-strong:#2A3A58;
 
-  --text:#F4ECE3;
-  --text-2:#C4B7A9;
-  --muted:#9C8F81;
+  --text:#F1F4FA;
+  --text-2:#C3CCDA;
+  --muted:#8B96A8;
 
   --danger:#F97066;
   --danger-soft:rgba(249,112,102,.12);
@@ -80,10 +80,10 @@
   --warn:#F5A524;
   --warn-soft:rgba(245,165,36,.12);
 
-  --shadow-1:0 1px 2px rgba(0,0,0,.4);
-  --shadow-2:0 2px 6px rgba(0,0,0,.35), 0 16px 32px -16px rgba(0,0,0,.6);
-  --shadow-3:0 30px 70px -24px rgba(0,0,0,.75);
-  --ring:0 0 0 3px rgba(242,195,155,.28);
+  --shadow-1:0 1px 2px rgba(0,0,0,.45);
+  --shadow-2:0 2px 6px rgba(0,0,0,.4), 0 18px 36px -18px rgba(0,0,0,.7);
+  --shadow-3:0 32px 74px -26px rgba(0,0,0,.85);
+  --ring:0 0 0 3px rgba(231,198,127,.28);
 }
 
 *{box-sizing:border-box}
@@ -179,7 +179,7 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
   transition:transform .06s ease, background-color .15s, box-shadow .15s, border-color .15s;
   box-shadow:var(--shadow-1);
 }
-[data-theme="dark"] .btn{color:#191512}
+[data-theme="dark"] .btn{color:#171204}
 .btn:hover{background:var(--brand-strong)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.55; cursor:default; transform:none}
@@ -190,8 +190,8 @@ html[lang="en"] .brand-name{letter-spacing:-.01em}
 [data-theme="dark"] .btn-link{color:var(--brand)}
 [data-theme="dark"] .chip-btn{color:var(--text)}
 .btn-ghost:hover{background:var(--surface-3); border-color:var(--border-strong)}
-.btn-gold{background:var(--accent); color:#2A1A08}
-.btn-gold:hover{background:#B08F1D}
+.btn-gold{background:var(--accent); color:#171204}
+.btn-gold:hover{background:#C79A3E}
 .btn-sm{padding:8px 13px; font-size:13px; border-radius:9px; font-weight:600}
 .btn-link{background:none; border:0; padding:0; color:var(--brand); font-weight:600; cursor:pointer; font-size:13px}
 
@@ -542,14 +542,14 @@ table.tbl tbody tr:hover{background:var(--surface-2)}
 [data-theme="dark"] .badge{color:color-mix(in srgb, var(--c,#9AA9A6) 55%, #fff);
   background:color-mix(in srgb, var(--c,#9AA9A6) 18%, transparent);
   border-color:color-mix(in srgb, var(--c,#9AA9A6) 30%, transparent)}
-.bar-fill{background:var(--c,#A85E2B)}
+.bar-fill{background:var(--c,#B98A2E)}
 [data-theme="dark"] .bar-fill{background:color-mix(in srgb, var(--c,#39D3A3) 72%, #fff)}
-[data-theme="dark"] .bar-track{background:#223330}
+[data-theme="dark"] .bar-track{background:#16233A}
 [data-theme="dark"] .k-ic{background:color-mix(in srgb, var(--brand) 16%, transparent); color:var(--brand)}
-[data-theme="dark"] .kpi .k-value{color:#F2F7F5}
+[data-theme="dark"] .kpi .k-value{color:#F1F4FA}
 [data-theme="dark"] .count-pill{background:color-mix(in srgb, var(--brand) 20%, transparent); color:var(--brand)}
 [data-theme="dark"] .card-head{border-color:var(--border)}
-[data-theme="dark"] .lead-card:hover{background:#16221F}
+[data-theme="dark"] .lead-card:hover{background:#121B2E}
 
 /* mobile page header: title first, action below */
 @media(max-width:640px){
@@ -764,17 +764,17 @@ html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after
 
 /* ---- brand (copper) KPI cards: fully token-driven, lighter surface in dark ---- */
 :root{
-  --kpi-brand-a:#7E3F19;
-  --kpi-brand-b:#632D0E;
-  --kpi-brand-ink:#FFF7EF;
-  --kpi-brand-muted:rgba(255,247,239,.74);
+  --kpi-brand-a:#101B2E;
+  --kpi-brand-b:#0A1120;
+  --kpi-brand-ink:#F7EBD0;
+  --kpi-brand-muted:rgba(247,235,208,.72);
   --kpi-brand-edge:color-mix(in srgb, var(--accent) 30%, var(--border));
 }
 [data-theme="dark"]{
-  --kpi-brand-a:#3D2718;
-  --kpi-brand-b:#2C1C11;
-  --kpi-brand-ink:#FBEEDF;
-  --kpi-brand-muted:rgba(251,238,223,.66);
+  --kpi-brand-a:#131F35;
+  --kpi-brand-b:#0A1220;
+  --kpi-brand-ink:#F4E4BF;
+  --kpi-brand-muted:rgba(244,228,191,.68);
   --kpi-brand-edge:color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .kpi.brand{
@@ -988,17 +988,17 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
   font-size:clamp(28px,3.6vw,50px); line-height:1.03; letter-spacing:-.03em; color:#FBF3E9; white-space:nowrap}
 .pl-b{margin:.14em 0 .08em; padding-inline-start:.08em}
 .pl-b .bar{display:inline-block; padding:.04em .24em .1em; color:#2A1808;
-  background:linear-gradient(97deg,#F2BC88 0%,#D68F4C 46%,#C87B39 64%,#E3A76E 100%);
+  background:linear-gradient(97deg,#F9EBC8 0%,#E6C481 46%,#C9A03F 64%,#EFD9A4 100%);
   transform:skewX(-7deg) rotate(-2.2deg); border-radius:2px;
-  box-shadow:0 16px 34px -14px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 7px -2px rgba(90,45,12,.55)}
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 7px -2px rgba(96,68,12,.5)}
 .pl-c{position:relative; display:inline-block}
-.pl-c em{font-style:normal; color:#EDA96F}
+.pl-c em{font-style:normal; color:#EFD08A}
 .swoosh{position:absolute; inset-inline-start:-4%; bottom:-.34em; width:104%; height:15px; overflow:visible; opacity:.95}
 .poster-door{flex:0 0 auto; width:clamp(124px,23vw,262px); position:relative; display:flex; align-items:center; justify-content:center}
 .poster-door::before{content:""; position:absolute; inset:-14% -18% -10% -18%; border-radius:50%;
-  background:radial-gradient(closest-side, rgba(226,160,110,.30), transparent 72%); pointer-events:none}
+  background:radial-gradient(closest-side, rgba(240,214,160,.30), transparent 72%); pointer-events:none}
 .poster-door .door{width:100%; height:auto; display:block; position:relative;
-  filter:drop-shadow(0 28px 46px rgba(214,138,84,.26))}
+  filter:drop-shadow(0 28px 46px rgba(226,196,130,.24))}
 html[lang="ar"] .pl{font-family:var(--font-ar); font-weight:700; letter-spacing:0; font-size:clamp(26px,3.2vw,44px)}
 html[dir="rtl"] .swoosh{transform:scaleX(-1)}
 @media(max-width:959px){
@@ -1146,4 +1146,197 @@ body.more-open{overflow:hidden}
 body.more-open .bottomnav .slot.more .ic{transform:scale(.9); opacity:.85}
 @media(prefers-reduced-motion:reduce){
   .morestack .fly,.moreveil,.morestack .fly .ic{transition:none!important}
+}
+
+/* ==========================================================================
+   v75 — the Al Qataria skin: deep navy + gold.
+   A skin only: same layout, same screens, same nav, same behaviour.
+   ========================================================================== */
+:root{
+  --gold-a:#F8E9C4; --gold-b:#E2C078; --gold-c:#BE8F35;
+  --gold-ink:#1B1405;
+  --glass-line:rgba(184,134,47,.20);
+  --glass-top:rgba(255,255,255,.60);
+  --r-md:16px; --r-lg:22px;
+}
+[data-theme="dark"]{
+  --gold-a:#FBEECB; --gold-b:#E0BE79; --gold-c:#B8862F;
+  --gold-ink:#12100A;
+  --glass-line:rgba(212,175,55,.18);
+  --glass-top:rgba(255,255,255,.05);
+}
+
+/* ---- the one action colour: gold ---- */
+.btn{
+  background:linear-gradient(135deg, var(--gold-a) 0%, var(--gold-b) 52%, var(--gold-c) 100%);
+  color:var(--gold-ink); border-color:rgba(255,255,255,.26);
+  box-shadow:0 12px 26px -16px rgba(190,143,53,.62), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(120,84,20,.35);
+}
+.btn:hover{background:linear-gradient(135deg,#FBEFD2 0%, #E9C98C 52%, #C99B3F 100%)}
+.btn-ghost{background:color-mix(in srgb, var(--surface) 72%, transparent); color:var(--text);
+  border-color:var(--glass-line); box-shadow:var(--shadow-1)}
+.btn-ghost:hover{background:var(--surface-2); border-color:var(--border-strong)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-b),var(--gold-c)); color:var(--gold-ink)}
+
+/* ---- glass cards with a thin gold hairline ---- */
+.card{
+  background:linear-gradient(168deg, color-mix(in srgb, var(--surface) 94%, #fff 6%), var(--surface));
+  border:1px solid var(--glass-line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow-1), inset 0 1px 0 var(--glass-top);
+}
+[data-theme="dark"] .card{
+  background:linear-gradient(168deg, rgba(22,33,54,.94), rgba(11,18,32,.97));
+  border-color:var(--glass-line);
+  box-shadow:0 26px 54px -36px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.045), inset 0 0 0 1px rgba(212,175,55,.04);
+}
+.kpi{border-radius:var(--r-md); border:1px solid var(--glass-line);
+  box-shadow:var(--shadow-1), inset 0 1px 0 var(--glass-top)}
+[data-theme="dark"] .kpi{background:linear-gradient(168deg, rgba(22,33,54,.92), rgba(10,17,31,.96))}
+[data-theme="dark"] .kpi:hover{border-color:rgba(212,175,55,.30)}
+
+/* the hero stat tile: dark glass, gold number */
+.kpi.brand{background:linear-gradient(160deg, var(--kpi-brand-a), var(--kpi-brand-b)); border-color:rgba(212,175,55,.30)}
+html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFDF7,#F6EFDD); border-color:rgba(184,134,47,.34)}
+.kpi.brand .k-value{
+  background:linear-gradient(180deg,#FCECC8 0%, var(--gold-b) 58%, var(--gold-c) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+[data-theme="dark"] .kpi.brand{box-shadow:0 28px 54px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05), inset 0 0 46px -20px rgba(212,175,55,.32)}
+.kpi.brand .k-ic{background:color-mix(in srgb, var(--gold-b) 18%, transparent); color:var(--gold-b)}
+.kpi.gold{background:linear-gradient(165deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface) 72%);
+  border-color:rgba(184,134,47,.26)}
+
+/* ---- shell: navy glass, gold hairline ---- */
+.sidebar{background:linear-gradient(180deg, var(--surface), var(--surface-2)); border-inline-end:1px solid var(--glass-line)}
+[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#0C1526,#070C17); border-inline-end-color:var(--glass-line)}
+.nav-item.active{background:color-mix(in srgb, var(--gold-b) 13%, transparent); color:var(--brand);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.22)}
+[data-theme="dark"] .nav-item.active{background:color-mix(in srgb, var(--gold-b) 12%, transparent); color:var(--brand)}
+.nav-item:hover{background:color-mix(in srgb, var(--gold-b) 8%, transparent)}
+.topbar{background:color-mix(in srgb, var(--bg) 84%, transparent); border-bottom:1px solid var(--glass-line)}
+[data-theme="dark"] .topbar{background:color-mix(in srgb, #0A1220 84%, transparent)}
+.sidebar .brand-line{border-bottom-color:var(--glass-line)}
+
+/* ---- bottom bar + the fly-out tiles ---- */
+.bottomnav{border-color:var(--glass-line); box-shadow:0 22px 46px -26px rgba(9,15,28,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+[data-theme="dark"] .bottomnav{
+  background:color-mix(in srgb, #0C1526 84%, transparent); border-color:var(--glass-line);
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.bottomnav .slot.active{color:var(--brand); background:color-mix(in srgb, var(--gold-b) 12%, transparent)}
+.bottomnav .slot.more .ic{border-color:rgba(184,134,47,.30)}
+[data-theme="dark"] .bottomnav .slot.more .ic{border-color:rgba(212,175,55,.28); color:var(--gold-b)}
+.bottomnav .slot.more.active .ic{background:linear-gradient(155deg, var(--gold-b), var(--gold-c)); color:var(--gold-ink)}
+.morestack .fly .ic{border-color:rgba(184,134,47,.30); color:var(--brand-strong)}
+[data-theme="dark"] .morestack .fly .ic{border-color:rgba(212,175,55,.26); color:var(--gold-b);
+  box-shadow:0 18px 32px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -10px 18px -14px rgba(212,175,55,.22)}
+.morestack .fly.on .ic{background:linear-gradient(155deg, var(--gold-b), var(--gold-c)); color:var(--gold-ink);
+  border-color:rgba(255,255,255,.35);
+  box-shadow:0 20px 36px -16px rgba(184,134,47,.7), inset 0 1px 0 rgba(255,255,255,.5)}
+.morestack .fly.on .lbl{color:var(--brand)}
+
+/* ---- inputs, chips, switches ---- */
+.input{background:color-mix(in srgb, var(--surface) 94%, transparent); border-color:var(--border)}
+.input:focus{border-color:color-mix(in srgb, var(--gold-b) 62%, var(--border)); box-shadow:var(--ring)}
+.chip-btn:hover{border-color:var(--gold-b); color:var(--brand)}
+.icon-btn:hover{border-color:var(--gold-b); color:var(--brand); background:color-mix(in srgb, var(--gold-b) 12%, transparent)}
+.seg{border-color:var(--glass-line)}
+.seg button.on{color:var(--brand)}
+
+/* ---- the login panel: the city at dusk behind the poster ---- */
+.login-art{
+  background:
+    linear-gradient(180deg, rgba(4,7,13,.80) 0%, rgba(4,7,13,.26) 26%, rgba(4,7,13,.58) 68%, rgba(4,7,13,.94) 100%),
+    radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.16), transparent 64%),
+    url(assets/city-dusk.svg) center 42%/cover no-repeat,
+    linear-gradient(158deg,#070B14 0%,#0B1424 55%,#101B2E 100%);
+  color:#F3F6FB;
+}
+[data-theme="dark"] .login-art{
+  background:
+    linear-gradient(180deg, rgba(3,6,11,.84) 0%, rgba(3,6,11,.30) 26%, rgba(3,6,11,.62) 68%, rgba(3,6,11,.95) 100%),
+    radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.14), transparent 64%),
+    url(assets/city-dusk.svg) center 42%/cover no-repeat,
+    linear-gradient(158deg,#05090F 0%,#080F1B 55%,#0C1424 100%);
+}
+@media(min-width:960px){
+  .login-art{
+    background:
+      linear-gradient(180deg, rgba(4,7,13,.80) 0%, rgba(4,7,13,.26) 26%, rgba(4,7,13,.58) 68%, rgba(4,7,13,.94) 100%),
+      radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.16), transparent 64%),
+      url(assets/city-dusk.svg) center 42%/cover no-repeat,
+      linear-gradient(158deg,#070B14 0%,#0B1424 55%,#101B2E 100%);
+  }
+  [data-theme="dark"] .login-art{
+    background:
+      linear-gradient(180deg, rgba(3,6,11,.84) 0%, rgba(3,6,11,.30) 26%, rgba(3,6,11,.62) 68%, rgba(3,6,11,.95) 100%),
+      radial-gradient(860px 520px at 72% 34%, rgba(212,175,55,.14), transparent 64%),
+      url(assets/city-dusk.svg) center 42%/cover no-repeat,
+      linear-gradient(158deg,#05090F 0%,#080F1B 55%,#0C1424 100%);
+  }
+}
+.login-art .brand-name, .login-art h1{color:#FBF7EF}
+.login-tools .switch, .login-tools .switch-group .switch{
+  background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18); color:#F3E7CF;
+}
+
+/* ---- the sheet (KPI drill-down) in the same language ---- */
+[data-theme="dark"] .g-modal{
+  border-color:rgba(212,175,55,.20);
+  background:linear-gradient(180deg, rgba(19,29,48,.90), rgba(10,17,30,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 44px 90px -34px rgba(0,0,0,.9);
+}
+[data-theme="dark"] .g-back{background:rgba(3,6,12,.55)}
+.g-count{color:var(--brand)}
+
+/* ==========================================================================
+   SKIN LAYER — every colour of the product lives here.
+   The active skin is html[data-skin="…"], set from config.js (skin:"gold").
+   A second look is another block like this one: nothing else changes, and the
+   light/dark switch keeps working on top of it.
+   ========================================================================== */
+html[data-skin="gold"]{
+  --brand:#8A6A1F; --brand-strong:#6B5116; --brand-soft:#F8EFD6;
+  --accent:#B98A2E; --accent-soft:#F9F0D9; --on-brand:#FFFFFF;
+
+  --bg:#F7F4ED;
+  --bg-grad:radial-gradient(1200px 620px at 100% -10%, rgba(201,162,39,.14) 0%, transparent 62%);
+  --surface:#FFFFFF; --surface-2:#FCFAF4; --surface-3:#F1EBDD;
+  --border:#E6E0D0; --border-strong:#D5CBB2;
+
+  --text:#121722; --text-2:#3D4655; --muted:#6D7686;
+
+  --shadow-1:0 1px 2px rgba(14,22,40,.07);
+  --shadow-2:0 2px 4px rgba(14,22,40,.06), 0 14px 30px -14px rgba(14,22,40,.20);
+  --shadow-3:0 26px 64px -22px rgba(9,15,28,.34);
+  --ring:0 0 0 3px rgba(184,134,47,.26);
+
+  --gold-a:#F8E9C4; --gold-b:#E2C078; --gold-c:#BE8F35; --gold-ink:#1B1405;
+  --glass-line:rgba(184,134,47,.20); --glass-top:rgba(255,255,255,.60);
+
+  --kpi-brand-a:#101B2E; --kpi-brand-b:#0A1120;
+  --kpi-brand-ink:#F7EBD0; --kpi-brand-muted:rgba(247,235,208,.72);
+}
+html[data-skin="gold"][data-theme="dark"]{
+  --brand:#E7C67F; --brand-strong:#F7E2B6; --brand-soft:rgba(231,198,127,.14);
+  --accent:#D4AF37; --accent-soft:rgba(212,175,55,.13); --on-brand:#0A0E18;
+
+  --bg:#070B14;
+  --bg-grad:radial-gradient(1200px 620px at 100% -10%, rgba(212,175,55,.10) 0%, transparent 62%),
+            radial-gradient(900px 520px at -6% 108%, rgba(212,175,55,.05) 0%, transparent 60%);
+  --surface:#0E1526; --surface-2:#121B2E; --surface-3:#182338;
+  --border:#1E2A42; --border-strong:#2A3A58;
+
+  --text:#F1F4FA; --text-2:#C3CCDA; --muted:#8B96A8;
+
+  --shadow-1:0 1px 2px rgba(0,0,0,.45);
+  --shadow-2:0 2px 6px rgba(0,0,0,.4), 0 18px 36px -18px rgba(0,0,0,.7);
+  --shadow-3:0 32px 74px -26px rgba(0,0,0,.85);
+  --ring:0 0 0 3px rgba(231,198,127,.28);
+
+  --gold-a:#FBEECB; --gold-b:#E0BE79; --gold-c:#B8862F; --gold-ink:#12100A;
+  --glass-line:rgba(212,175,55,.18); --glass-top:rgba(255,255,255,.05);
+
+  --kpi-brand-a:#131F35; --kpi-brand-b:#0A1220;
+  --kpi-brand-ink:#F4E4BF; --kpi-brand-muted:rgba(244,228,191,.68);
 }
