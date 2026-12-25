@@ -1679,3 +1679,9 @@ html[data-skin="gold"] .btn-gold:hover{
 html[data-skin="gold"] .auth .auth-primary{
   background:linear-gradient(160deg,#F7DCC0 0%,#D2955F 48%,#9C5628 100%); color:#2A1408;
 }
+
+/* v95 — fix: the light-theme door rule was overriding the desktop absolute placement */
+@media(min-width:1024px){
+  html:not([data-theme="dark"]) .auth-door{position:absolute; top:50%; transform:translateY(-50%)}
+  html .auth-col{overflow:visible}
+}
