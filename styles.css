@@ -793,7 +793,7 @@ html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after
 @property --wipe-r{syntax:'<length>'; inherits:false; initial-value:0px}
 ::view-transition-old(root){animation:none; opacity:1}
 ::view-transition-new(root){
-  animation:theme-sweep 600ms cubic-bezier(.45,.02,.25,1) forwards;
+  animation:theme-sweep var(--sweep-ms,600ms) cubic-bezier(.45,.02,.25,1) forwards;
   --wipe-r:0px;
 }
 /* the mask lives on the base rule: ancestor-qualified view-transition selectors
@@ -1007,4 +1007,135 @@ html[dir="rtl"] .swoosh{transform:scaleX(-1)}
   html[lang="ar"] .pl{font-size:clamp(23px,6.2vw,32px)}
   .poster-door{width:clamp(104px,32vw,150px)}
   .swoosh{height:12px}
+}
+
+/* ==========================================================================
+   v70 — the bottom bar: three daily tabs + «المزيد» as the fourth slot.
+   Everything else flies out of that button itself: no solid panel, the screen
+   behind it only goes lightly glassy. Same icon family as the drawer.
+   ========================================================================== */
+
+/* the one copper accent inside the icon family */
+svg .cu{fill:var(--accent)}
+svg .cu-s{stroke:var(--accent)}
+
+@media(max-width:959px){
+  .main{padding-bottom:104px}
+
+  /* the bar: a floating glass dock, four slots, room to breathe */
+  .bottomnav{
+    position:fixed; inset-inline:12px; bottom:calc(10px + env(safe-area-inset-bottom));
+    z-index:50; display:block; padding:7px; border-radius:22px;
+    background:color-mix(in srgb, var(--surface) 76%, transparent);
+    -webkit-backdrop-filter:blur(22px) saturate(165%); backdrop-filter:blur(22px) saturate(165%);
+    border:1px solid color-mix(in srgb, var(--border) 72%, transparent);
+    box-shadow:0 20px 44px -24px rgba(40,24,10,.55), 0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  [data-theme="dark"] .bottomnav{
+    background:color-mix(in srgb, var(--surface) 72%, transparent);
+    box-shadow:0 22px 48px -22px rgba(0,0,0,.75), 0 1px 0 rgba(255,235,214,.10) inset;
+  }
+  .bottomnav .slots{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px}
+  .bottomnav .slot{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    min-height:54px; padding:7px 2px 6px; border:0; background:none; border-radius:16px;
+    color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:-.005em; cursor:pointer;
+    transition:color .2s ease, background-color .2s ease, transform .18s ease;
+  }
+  .bottomnav .slot:active{transform:scale(.95)}
+  .bottomnav .slot.active{color:var(--brand-strong); background:color-mix(in srgb, var(--brand) 9%, transparent)}
+  [data-theme="dark"] .bottomnav .slot.active{color:#F3D2B4}
+  .bottomnav .slot .ic{width:34px; height:26px; display:grid; place-items:center; border-radius:9px; background:none}
+  .bottomnav .slot .ic svg{width:21px; height:21px}
+  .bottomnav .slot.active .ic{background:none}
+  .bottomnav .slot .slot-lbl{line-height:1}
+
+  /* «المزيد» reads as the opener, not as a fifth page */
+  .bottomnav .slot.more .ic{
+    width:34px; height:34px; border-radius:12px;
+    background:linear-gradient(158deg, rgba(255,255,255,.97), rgba(255,255,255,.70));
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 20px -13px rgba(40,24,10,.55), inset 0 1px 0 #fff;
+  }
+  [data-theme="dark"] .bottomnav .slot.more .ic{
+    background:linear-gradient(158deg, rgba(58,44,34,.92), rgba(34,26,20,.86));
+    border-color:rgba(255,225,196,.16);
+    box-shadow:0 10px 20px -13px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,214,.16);
+  }
+  .bottomnav .slot.more .ic svg{width:19px; height:19px}
+  .bottomnav .slot.more.active .ic{background:linear-gradient(155deg, var(--accent), var(--brand-strong)); border-color:rgba(255,255,255,.35); color:#FFF6EC}
+  .bottomnav .slot.more.active .ic .cu{fill:#FFE7D0}
+  .bottomnav .slot.more.active .ic .cu-s{stroke:#FFE7D0}
+}
+
+/* the screen behind the flying icons: lightly glassy, never a solid panel */
+.moreveil{
+  position:fixed; inset:0; z-index:45; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(247,240,232,.12), rgba(240,229,216,.22));
+  -webkit-backdrop-filter:blur(0px) saturate(100%); backdrop-filter:blur(0px) saturate(100%);
+  transition:opacity .26s ease, backdrop-filter .36s ease, -webkit-backdrop-filter .36s ease;
+}
+[data-theme="dark"] .moreveil{background:linear-gradient(180deg, rgba(20,14,10,.16), rgba(14,10,7,.28))}
+.moreveil.on{
+  opacity:1; pointer-events:auto;
+  -webkit-backdrop-filter:blur(6px) saturate(108%); backdrop-filter:blur(6px) saturate(108%);
+}
+
+/* the flying rows, stacked with breathing room, anchored to the button's side */
+.morestack{
+  position:fixed; z-index:52; display:flex; flex-direction:column-reverse; gap:12px;
+  opacity:0; pointer-events:none;
+}
+.morestack.open{opacity:1; pointer-events:auto}
+.morestack[data-anchor="r"]{align-items:flex-end}
+.morestack .fly{
+  display:flex; align-items:center; gap:13px; padding:0; border:0; background:none; cursor:pointer;
+  opacity:0; transform:translateY(46px) scale(.5); transform-origin:28px 100%;
+  transition:transform .44s cubic-bezier(.32,1.26,.38,1), opacity .24s ease;
+  will-change:transform, opacity;
+}
+.morestack[data-anchor="r"] .fly{flex-direction:row-reverse; transform-origin:calc(100% - 28px) 100%}
+.morestack.open .fly{
+  opacity:1; transform:translateY(0) scale(1);
+  transition-delay:calc(var(--i) * 36ms); transition-duration:.54s,.3s;
+}
+.morestack .fly:active .ic{transform:scale(.94)}
+.morestack .fly .ic{
+  width:56px; height:56px; border-radius:18px; display:grid; place-items:center; flex:0 0 auto; position:relative;
+  color:var(--brand-strong);
+  background:linear-gradient(158deg, rgba(255,255,255,.96), rgba(255,255,255,.66));
+  border:1px solid rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 16px 30px -18px rgba(40,24,10,.55), inset 0 1px 0 #fff, inset 0 -10px 18px -14px rgba(126,63,25,.35);
+  transition:transform .18s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.morestack .fly .ic::after{
+  content:""; position:absolute; inset:1px; border-radius:17px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.55), transparent 42%);
+}
+.morestack .fly .ic svg{width:25px; height:25px; position:relative; z-index:1}
+[data-theme="dark"] .morestack .fly .ic{
+  background:linear-gradient(158deg, rgba(58,44,34,.92), rgba(34,26,20,.86));
+  border-color:rgba(255,225,196,.16);
+  box-shadow:0 16px 30px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,214,.16), inset 0 -10px 18px -14px rgba(0,0,0,.6);
+  color:#F6DCC2;
+}
+[data-theme="dark"] .morestack .fly .ic::after{background:linear-gradient(180deg, rgba(255,235,214,.10), transparent 44%)}
+.morestack .fly .lbl{
+  font-size:13px; font-weight:800; letter-spacing:-.01em; color:var(--text); white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,255,255,.65), 0 0 12px rgba(255,255,255,.5);
+}
+[data-theme="dark"] .morestack .fly .lbl{text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.morestack .fly.on .lbl{color:var(--brand-strong)}
+.morestack .fly.on .ic{
+  background:linear-gradient(155deg, var(--accent), var(--brand-strong));
+  border-color:rgba(255,255,255,.35); color:#FFF6EC;
+  box-shadow:0 18px 34px -14px rgba(126,63,25,.75), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.morestack .fly.on .ic .cu{fill:#FFE7D0}
+.morestack .fly.on .ic .cu-s{stroke:#FFE7D0}
+
+body.more-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  .morestack .fly,.moreveil,.morestack .fly .ic{transition:none!important}
 }
