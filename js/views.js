@@ -373,7 +373,7 @@ Object.assign(window.CRM, {
     window.open(data.signedUrl, '_blank');
   },
   async deleteFile(id, path){
-    if(!confirm('تحذف الملف؟')) return;
+    if(!confirm(translateText('تحذف الملف؟'))) return;
     const r1 = await sb.storage.from('lead-files').remove([path]);
     if(r1.error) return toast('فشل الحذف: ' + r1.error.message, true);
     const r2 = await sb.from('lead_files').delete().eq('id', id);
