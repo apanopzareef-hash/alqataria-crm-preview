@@ -13,14 +13,21 @@ function applyTheme(t){
   THEME = (t === 'dark') ? 'dark' : 'light';
   const root = document.documentElement;
   root.setAttribute('data-theme', THEME);
+  applySkin();
   root.style.colorScheme = THEME;
-  root.style.backgroundColor = THEME === 'dark' ? '#191512' : '#FAF6F1';
+  root.style.backgroundColor = THEME === 'dark' ? '#070B14' : '#F7F4ED';
   try{ localStorage.setItem(THEME_KEY, THEME); }catch(e){}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', THEME === 'dark' ? '#14110E' : '#A85E2B');
+  if (meta) meta.setAttribute('content', THEME === 'dark' ? '#0B1424' : '#B98A2E');
   syncThemeSwitches();
 }
 function toggleTheme(){ applyTheme(THEME === 'dark' ? 'light' : 'dark'); }
+
+/* the look itself is a skin, not hard-baked: one attribute picks every colour */
+function applySkin(){
+  const s = (window.CRM_CONFIG && window.CRM_CONFIG.skin) || 'gold';
+  document.documentElement.setAttribute('data-skin', s);
+}
 
 /* the switch carries both icons; CSS shows the right one, we only relabel it */
 function themeLabel(){ const dark = THEME === 'dark';
