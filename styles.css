@@ -1141,6 +1141,8 @@ html[dir="ltr"] .morestack .fly .lbl{direction:ltr}
 .morestack .fly.on .ic .cu-s{stroke:#FFE7D0}
 
 body.more-open{overflow:hidden}
+/* the bar does not exist on desktop, so neither does its fly-out */
+@media(min-width:960px){.morestack,.moreveil{display:none!important}}
 body.more-open .bottomnav .slot.more .ic{transform:scale(.9); opacity:.85}
 @media(prefers-reduced-motion:reduce){
   .morestack .fly,.moreveil,.morestack .fly .ic{transition:none!important}
