@@ -1452,3 +1452,37 @@ html[data-skin="gold"]:not([data-theme="dark"]) .auth .auth-secondary{
   color:#3A2A0A; background:rgba(255,255,255,.55); border-color:rgba(184,134,47,.42);
 }
 html[data-skin="gold"] .auth .auth-primary{color:#241A06; background:linear-gradient(160deg,#F3DEB0 0%,#DEBB6E 52%,#C89C48 100%)}
+
+/* ==========================================================================
+   v88 — login: light-mode contrast (accent word, door) + desktop column
+   ========================================================================== */
+/* the accent word reads pale on cream — deep copper instead */
+html:not([data-theme="dark"]) .auth-phrase .ap-c{color:#8A4A0E}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(1){stop-color:#C08029}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(2){stop-color:#A8651A}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(3){stop-color:#8A4A0E}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(4){stop-color:#8A4A0E}
+html:not([data-theme="dark"]) .auth-phrase .ap-b .bar{
+  background:linear-gradient(160deg,#EDD197 0%,#C69539 100%);
+}
+/* the door's light beam melted into the cream — warm vignette + shadow */
+html:not([data-theme="dark"]) .auth-door{position:relative}
+html:not([data-theme="dark"]) .auth-door::before{
+  content:''; position:absolute; z-index:-1; left:50%; top:50%; transform:translate(-50%,-52%);
+  width:min(380px,88vw); height:min(320px,74vw); border-radius:50%; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%, rgba(158,101,20,.22) 0%, rgba(158,101,20,.09) 46%, rgba(158,101,20,0) 74%);
+}
+html:not([data-theme="dark"]) .auth-door .door{
+  filter:drop-shadow(0 16px 24px rgba(112,72,12,.30)) drop-shadow(0 3px 0 rgba(112,72,12,.10));
+}
+/* desktop: wider column, larger door, real vertical centring */
+@media(min-width:1100px){
+  .auth{padding:44px 24px}
+  .auth-col{max-width:480px; gap:22px}
+  .auth-phrase{font-size:clamp(34px,3.1vw,42px)}
+  .auth-logo{width:60px; height:60px}
+  .auth-name{font-size:18px}
+  .auth-primary{height:56px; font-size:16.5px}
+  .auth-secondary{height:52px; font-size:15px}
+  .auth-door{width:280px}
+}
