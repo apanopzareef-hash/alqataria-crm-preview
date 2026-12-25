@@ -388,7 +388,10 @@ const NAV_SWEEP_MS = 280;
 function navSweep(originEl, apply){
   const root = document.documentElement;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce || typeof document.startViewTransition !== 'function') return Promise.resolve(apply());
+  /* a full-screen clip-path wipe is the most expensive thing we can ask an
+     Android GPU to do; on touch the tab swap is instant, no transition at all */
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if(reduce || coarse || typeof document.startViewTransition !== 'function') return Promise.resolve(apply());
   let x = Math.round(window.innerWidth / 2), y = Math.round(window.innerHeight - 60);
   try{
     const r = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
@@ -510,9 +513,19 @@ async function kpiOpen(kind){
     </div>`;
   document.body.appendChild(back);
   let rows = [];
+  const scope = (def.kind === 'leads' && state.view === 'reports') ? window.REPORT_SCOPE : null;
   try{
     if(def.kind === 'leads'){
       rows = await q(sb.from('leads').select(LEAD_SELECT).order('updated_at', { ascending:false }), 'kpi leads');
+      /* a zero card must open zero rows: same period, same filter */
+      if(scope){
+        rows = rows.filter(l => {
+          const d = new Date(l.created_at);
+          if(scope.from && d < scope.from) return false;
+          if(scope.to && d > scope.to) return false;
+          return true;
+        });
+      }
     } else if(def.kind === 'deals'){
       rows = await q(sb.from('deals').select('id,agreed_price_egp,commission_egp,created_at,leads(name),plots!deals_plot_id_fkey(code)').order('created_at', { ascending:false }), 'kpi deals');
     } else {
