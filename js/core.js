@@ -206,8 +206,8 @@ function navItems(){
 function shell(inner, active){
   const me = state.me;
   const items = navItems();
-  const navHtml = items.map(i=>`<button class="nav-item ${active===i.id?'active':''}" onclick="location.hash='${i.href}'"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
-  const bottomHtml = items.map(i=>`<button class="${active===i.id?'active':''}" onclick="location.hash='${i.href}'"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
+  const navHtml = items.map(i=>`<button class="nav-item ${active===i.id?'active':''}" onclick="CRM.go('${i.href}')"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
+  const bottomHtml = items.map(i=>`<button class="${active===i.id?'active':''}" onclick="CRM.go('${i.href}')"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
   return `
   <div class="drawer-bg" id="drawer-bg" onclick="CRM.closeDrawer()"></div>
   <div class="shell">
@@ -229,11 +229,11 @@ function shell(inner, active){
         </div>
       </div>
       <div class="switch-group" style="padding:10px 8px 0;gap:6px">${themeSwitch()}${langSwitch()}</div>
-      <button class="icon-ghost" style="margin:8px;font-size:12px;justify-content:flex-start;gap:8px;color:var(--muted)" onclick="CRM.signOut()">تسجيل الخروج</button>
+      <button class="icon-ghost" style="margin:8px;font-size:12px;justify-content:flex-start;gap:8px;color:var(--muted)" onclick="CRM.signOut()">${t('تسجيل الخروج')}</button>
     </aside>
     <div class="main">
       <div class="topbar">
-        <button class="menu-btn" onclick="CRM.openDrawer()" aria-label="القائمة">
+        <button class="menu-btn" onclick="CRM.openDrawer()" aria-label="${t('القائمة')}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <img class="brand-logo" src="assets/logo-mark.svg" alt="Al Qataria">
@@ -242,12 +242,31 @@ function shell(inner, active){
           <div class="sub">${esc(me.full_name)} · ${ROLES[me.role]||me.role}</div>
         </div>
         <div class="switch-group">${themeSwitch()}${langSwitch()}</div>
-        <button class="avatar" onclick="CRM.signOut()" title="تسجيل الخروج">${esc(initials(me.full_name))}</button>
+        <button class="avatar" onclick="CRM.signOut()" title="${t('تسجيل الخروج')}">${esc(initials(me.full_name))}</button>
       </div>
       ${inner}
       <nav class="bottomnav">${bottomHtml}</nav>
     </div>
   </div>`;
+}
+
+
+/* ---------- scroll guard ----------
+   A drawer scroll-lock or a stray full-screen overlay is the only way this app
+   can stop scrolling, so every route change and first input clears any that is
+   no longer legitimate. Cheap, idempotent, never touches a live modal/drawer. */
+function scrollGuard(){
+  const de = document.documentElement, b = document.body;
+  const drawerLive = !!document.querySelector('.sidebar.open');
+  const modalLive  = !!document.querySelector('.modal-back');
+  if (b.classList.contains('drawer-open') && !drawerLive) b.classList.remove('drawer-open');
+  if (!drawerLive && !modalLive){
+    if (getComputedStyle(b).overflowY === 'hidden')  b.style.overflowY  = 'visible';
+    if (getComputedStyle(de).overflowY === 'hidden') de.style.overflowY = 'visible';
+  }
+  document.querySelectorAll('body > .drawer-bg').forEach(el=>{
+    if (!el.classList.contains('on') && getComputedStyle(el).pointerEvents !== 'none') el.style.pointerEvents = 'none';
+  });
 }
 
 /* ---------- router ---------- */
@@ -278,6 +297,7 @@ async function render(){
     else if(state.view === 'security') await viewSecurity();
     else await viewHome();
     translateDom(app());
+    scrollGuard();
     return;
   } catch(e){
     app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش قادر أحمّل الصفحة</b>${esc(e.message||'')}</div></div>`, state.view);
@@ -286,6 +306,43 @@ async function render(){
 
 /* login screen */
 const DEMO_MODE = (typeof window !== "undefined" && window.DEMO_MODE !== undefined) ? !!window.DEMO_MODE : true;
+
+/* ---------------------------------------------------------------- login hero
+   Three lines: a quiet lead-in, one big copper word, a quiet close.
+   Swap the words in HERO_VARIANTS — nothing else needs to change.
+   `?hero=legacy` or `?hero=value` renders an alternate for comparison.      */
+const HERO_VARIANTS = {
+  ground: { en:{ a:'from the', b:'GROUND', c:'up' },           ar:{ a:'من',  b:'الأرض', c:'للفوق' } },
+  legacy: { en:{ a:'',         b:'Land.',  c:'Then legacy.' }, ar:{ a:'',    b:'أرض.',  c:'وبعدها إرث.' } },
+  value:  { en:{ a:'Where',    b:'value',  c:'begins.' },      ar:{ a:'حيث', b:'تبدأ',  c:'القيمة.' } }
+};
+const HERO_PICK = (()=>{ try{ return new URLSearchParams(location.search).get('hero') || 'ground'; }catch(e){ return 'ground'; } })();
+const HERO_SUB = {
+  ar:'مساحة عمل هادية ودقيقة لفريق مبيعات الأراضي والعقارات — من أول مكالمة للعقد الموقّع.',
+  en:'A quiet, precise workspace for a land and property sales team — from the first call to the signed contract.'
+};
+const HERO_FACTS = {
+  ar:[['18','وحدة'],['411','فدان'],['7','مندوبين']],
+  en:[['18','Units'],['411','Feddan'],['7','Sales reps']]
+};
+function heroHtml(){
+  const v = HERO_VARIANTS[HERO_PICK] || HERO_VARIANTS.ground;
+  const w = v[LANG] || v.en;
+  const facts = (HERO_FACTS[LANG] || HERO_FACTS.en)
+    .map(f=>`<div class="art-fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  return `
+      <div class="art-copy hero">
+        <div class="hero-eyebrow">${LANG === 'ar' ? 'تطوير عقاري · مصر' : 'AL QATARIA DEVELOPMENT'}</div>
+        <h1 class="hero-title">
+          ${w.a ? `<span class="ht-line ht-sm">${w.a}</span>` : ''}
+          <span class="ht-line ht-big">${w.b}</span>
+          ${w.c ? `<span class="ht-line ht-sm">${w.c}</span>` : ''}
+        </h1>
+        <p class="hero-sub">${HERO_SUB[LANG] || HERO_SUB.en}</p>
+        <div class="art-facts">${facts}</div>
+      </div>`;
+}
+
 
 function loginHtml(){
   let why = '';
@@ -303,16 +360,7 @@ function loginHtml(){
           <div class="brand-name">القطرية للتطوير العقاري</div>
         </div>
       </div>
-      <div class="art-copy hero">
-        <div class="hero-eyebrow">AL QATARIA DEVELOPMENT</div>
-        <h1 class="hero-title">Every plot. Every lead.<br>One clear line.</h1>
-        <p class="hero-sub">A quiet, precise workspace for the Matrouh land sales team — from the first call to the signed contract.</p>
-        <div class="art-facts">
-          <div class="art-fact"><b>10</b><span>Plots · Matrouh</span></div>
-          <div class="art-fact"><b>411</b><span>Feddan</span></div>
-          <div class="art-fact"><b>7</b><span>Sales reps</span></div>
-        </div>
-      </div>
+      ${heroHtml()}
       <div style="font-size:11.5px;color:#B7A395">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
     </div>
     <div class="login-panel">
@@ -369,14 +417,15 @@ function bindLogin(){
 }
 
 function themeSwitch(){
-  const dark = THEME === 'dark';
-  return `<button class="switch" onclick="CRM.toggleTheme()" title="${dark ? 'Light mode' : 'Dark mode'}" aria-label="${dark ? 'Switch to light mode' : 'Switch to dark mode'}">
-    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
-    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-    <span class="lbl">${dark ? 'Light' : 'Dark'}</span></button>`;
+  return `<button class="switch" onclick="CRM.toggleTheme(this)" title="${themeTitle()}" aria-label="${themeTitle()}">
+    <span class="ic-wrap">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </span>
+    <span class="lbl">${themeLabel()}</span></button>`;
 }
 function langSwitch(){
-  return `<div class="seg" role="group" aria-label="Language">
+  return `<div class="seg" role="group" aria-label="${LANG === 'ar' ? 'اللغة' : 'Language'}">
     <button type="button" class="${LANG==='ar'?'on':''}" onclick="CRM.setLang('ar')" aria-pressed="${LANG==='ar'}">AR</button>
     <button type="button" class="${LANG==='en'?'on':''}" onclick="CRM.setLang('en')" aria-pressed="${LANG==='en'}">EN</button>
   </div>`;
@@ -385,7 +434,8 @@ function langSwitch(){
 window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn(); }, idleLeft: () => Math.round((IDLE_LIMIT_MIN*60000 - (Date.now()-idleLast()))/1000),
   openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
-  toggleTheme(){ swapThemeAnimated(); },
+  toggleTheme(el){ swapThemeAnimated(el); },
+  go(h){ CRM.closeDrawer(); if (location.hash === h) render(); else location.hash = h; },
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
   setLang(l){ if(l === LANG) return; applyLang(l); render(); },
   toggleForgot(){ const b = $('#forgot-box'); if(b) b.classList.toggle('hidden'); },
@@ -502,7 +552,11 @@ function subscribeRealtime(){
   render();
   if(state.me){ subscribeRealtime(); idleStart(); }
   bindLogin();
-  window.addEventListener('hashchange', ()=>{ render(); bindLogin(); });
+  window.addEventListener('hashchange', ()=>{ CRM.closeDrawer(); scrollGuard(); render(); bindLogin(); });
+  /* self-healing: nothing we render may leave the page unable to scroll */
+  ['touchstart','wheel','keydown'].forEach(ev => window.addEventListener(ev, scrollGuard, { passive:true }));
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) scrollGuard(); });
+  window.addEventListener('pageshow', scrollGuard);
   sb.auth.onAuthStateChange((evt)=>{
     if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); idleStart(); }
     if(evt === 'SIGNED_OUT'){ state.me=null; if(_rtChannel){ try{ sb.removeChannel(_rtChannel); }catch(e){} _rtChannel=null; } render(); } if(evt === 'PASSWORD_RECOVERY'){ state.recovery = true; render(); } });
