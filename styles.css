@@ -1819,3 +1819,15 @@ html[data-skin="gold"] .auth .auth-primary{
   .mk-money{grid-template-columns:1fr}
   .mk-donut{width:130px; height:130px}
 }
+
+/* v104 — the «المزيد» glass belongs to the sheet itself, not to each icon:
+   the icons animate, so they must stay flat; one blurred panel behind them. */
+@media (pointer: coarse){
+  .morestack .fly{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .morestack{
+    -webkit-backdrop-filter:blur(10px) saturate(125%) !important;
+    backdrop-filter:blur(10px) saturate(125%) !important;
+    background:color-mix(in srgb, var(--surface) 72%, transparent);
+    border-radius:22px;
+  }
+}
