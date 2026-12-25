@@ -482,7 +482,7 @@ let REPORT_PERIOD = 30; // days; 0 = all time
 let REPORT_MODEL = null;
 async function viewReports(){
   if(!isStaff()){ app().innerHTML = shell(`<div class="page"><div class="card empty"><b>مش مسموح</b>التقارير للمدير والمالك بس.</div></div>`, 'home'); return; }
-  app().innerHTML = shell('<div class="page"><div class="spinner">بنجهز التقارير…</div></div>', 'reports');
+  if(!dcPeek('leads') || !dcPeek('profiles')) app().innerHTML = shell('<div class="page"><div class="spinner">بنجهز التقارير…</div></div>', 'reports');
   const [leads, profiles] = await Promise.all([fetchLeads(), fetchProfiles()]);
   const cutoff = REPORT_PERIOD ? new Date(Date.now() - REPORT_PERIOD*86400000) : null;
   const inPeriod = cutoff ? leads.filter(l => new Date(l.created_at) >= cutoff) : leads;
