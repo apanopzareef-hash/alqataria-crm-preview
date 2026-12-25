@@ -293,6 +293,22 @@ const st = new URLSearchParams(location.search).get('state');
 if(st === 'open'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.add('open')); }
 if(st === 'rest'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.remove('open')); }
 if(st === 'sweep'){ document.getElementById('f2').querySelector('.fly[data-k="leads"]').click(); }
+if(st === 'sweepstill'){
+  const f = document.getElementById('f2');
+  const btn = f.querySelector('.fly[data-k="leads"]');
+  const fr = f.getBoundingClientRect(), br = btn.querySelector('.ic').getBoundingClientRect();
+  const sw = f.querySelector('.sweep');
+  const x = br.left - fr.left + br.width/2, y = br.top - fr.top + br.height/2;
+  sw.style.setProperty('--sw-x', x+'px');
+  sw.style.setProperty('--sw-y', y+'px');
+  sw.style.setProperty('--sw-max', Math.ceil(Math.hypot(Math.max(x, fr.width-x), Math.max(y, fr.height-y)) + 120) + 'px');
+  const next = document.createElement('div'); next.innerHTML = body('leads');
+  const el = next.firstElementChild; el.style.position='absolute'; el.style.inset='0';
+  sw.innerHTML=''; sw.appendChild(el);
+  sw.classList.add('run');
+  sw.style.animationPlayState = 'paused';
+  sw.style.animationDelay = '-185ms';
+}
 </script>
 </body>
 </html>
