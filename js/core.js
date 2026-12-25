@@ -427,12 +427,13 @@ function doorSvg(){
         <stop offset="0" stop-color="#C08046"/><stop offset=".5" stop-color="#8E562B"/><stop offset="1" stop-color="#452512"/>
       </linearGradient>
       <linearGradient id="dgSpill" x1=".4" y1="0" x2=".6" y2="1">
-        <stop offset="0" stop-color="#FFCE96" stop-opacity=".72"/><stop offset=".55" stop-color="#F0A868" stop-opacity=".28"/>
+        <stop offset="0" stop-color="#FFD8A6" stop-opacity=".88"/><stop offset=".55" stop-color="#F0A868" stop-opacity=".28"/>
         <stop offset="1" stop-color="#F0A868" stop-opacity="0"/>
       </linearGradient>
       <clipPath id="dgClip"><path d="M56 26 L158 26 L170 292 L42 292 Z"/></clipPath>
     </defs>
-    <path d="M44 288 L168 288 L250 320 L0 320 Z" fill="url(#dgSpill)"/>
+    <path d="M40 286 L172 286 L250 320 L0 320 Z" fill="url(#dgSpill)"/>
+    <ellipse cx="120" cy="300" rx="118" ry="15" fill="#F6B47C" opacity=".22"/>
     <path d="M56 26 L158 26 L170 292 L42 292 Z" fill="url(#dgOpen)"/>
     <g clip-path="url(#dgClip)">
       <circle cx="150" cy="132" r="88" fill="url(#dgGlow)"/>
