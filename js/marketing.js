@@ -52,7 +52,7 @@ const MKT = {
     { b:{ar:'تيك توك',en:'TikTok'},             share:19, q:19, st:'bad',  extra:{ar:'٣٤٪ رقم غلط',en:'34% wrong number'} }
   ],
   decisions: [
-    { t:{ar:'أوقف «فيلا الساحل — Broad» بعد ما البديل يشتغل',en:'Pause “North Coast villa — broad” once the replacement is live'},
+    { t:{ar:'أوقف <bdi>«فيلا الساحل — Broad»</bdi> بعد ما البديل يشتغل',en:'Pause <bdi>“North Coast villa — broad”</bdi> once the replacement is live'},
       why:{ar:'تكلفة المؤهل <b>1,633 ج</b> — ٣ أضعاف المتوسط. Frequency <b>4.6</b>، والـ CPL زاد ٦٢٪ في ٧ أيام.',en:'Cost per qualified lead <b>1,633 EGP</b> — 3× the average. Frequency <b>4.6</b>, CPL up 62% in 7 days.'}, st:'bad' },
     { t:{ar:'زوّد جوجل ٣٠٪ — أرخص ليد مؤهل عندك',en:'Raise Google 30% — your cheapest qualified lead'},
       why:{ar:'تكلفة المؤهل <b>431 ج</b> مقابل 519 ج للمتوسط، ونسبة التأهيل <b>72٪</b> مقابل 46٪.',en:'Cost per qualified <b>431 EGP</b> vs 519 average, qualification <b>72%</b> vs 46%.'}, st:'ok' },
@@ -159,7 +159,12 @@ function viewMarketing(){
       <div class="mk-dec-w">${ML(d.why.ar,d.why.en)}</div>
     </div>`).join('');
 
-  const money = MKT.ch.map(c=>({ l:ML(c.ar,c.en), v:c.spend, n:MK.pc(MK.div(c.spend,t.spend)*100)+' · '+MK.egp(c.spend) }));
+  const moneyMax = Math.max(...MKT.ch.map(c=>c.spend));
+  const moneyRows = MKT.ch.map(c=>`<div class="mk-mrow">
+      <div class="mk-mname">${ML(c.ar,c.en)}</div>
+      <div class="mk-mval">${MK.pc(MK.div(c.spend,t.spend)*100)} · ${MK.egp(c.spend)}</div>
+      <div class="mk-mbar"><i style="width:${Math.round(c.spend/moneyMax*100)}%"></i></div>
+    </div>`).join('');
   const funnel = [
     { l:ML('ليد','Leads'),        v:t.leads,  cost:t.cpl,  note:ML('الصرف ÷ الليدز','spend ÷ leads') },
     { l:ML('مؤهل','Qualified'),   v:t.q,      cost:t.cq,   note:ML('التأهيل ','qual. ')+MK.pc(t.qual) },
@@ -209,7 +214,7 @@ function viewMarketing(){
       <div class="card card-pad">
         <div class="mk-money">
           ${mkDonut()}
-          <div class="bars">${mkBar(money)}</div>
+          <div class="mk-mrows">${moneyRows}</div>
         </div>
         <div class="mk-note">${ML('ميتا ','Meta ')}${MK.pc(MK.div(MKT.ch[0].spend,t.spend)*100)} ${ML('من الصرف. القاعدة: مفيش قناة واحدة تعدّي ٧٠٪.','of spend. Rule: no single channel above 70%.')}</div>
       </div>
