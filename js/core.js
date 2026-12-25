@@ -316,7 +316,7 @@ function toggleMore(){ moreOpen ? closeMore() : openMore(); }
 /* ---------- tab pick: the new screen is swept in from the icon you tapped ----
    Same family as the light/dark switch, faster (430ms). Falls back to a plain
    route change when View Transitions or motion are not available.            */
-const NAV_SWEEP_MS = 430;
+const NAV_SWEEP_MS = 280;
 function navSweep(originEl, apply){
   const root = document.documentElement;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -350,9 +350,12 @@ function navSweep(originEl, apply){
 async function pickTab(href, originEl){
   closeMore(); CRM.closeDrawer();
   if(location.hash === href){ await render(); return; }
-  await navSweep(originEl, async ()=>{
+  await navSweep(originEl, ()=>{
     try{ history.pushState(null, '', href); }catch(e){ location.hash = href; }
-    await render();
+    /* paint the new shell on the next frame and let the data land under the
+       sweep — waiting for every query first is what made the tap feel slow. */
+    Promise.resolve().then(()=>render()).catch(()=>{});
+    return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   });
 }
 
