@@ -1550,3 +1550,79 @@ html .auth::before{position:fixed}
   .auth-note{margin-top:2px}
   .auth-tools{top:22px; inset-inline-end:26px}
 }
+
+/* ==========================================================================
+   v92 — ONE palette: every accent comes from the logo's own copper ramp.
+   Sampled straight out of assets/logo-mark.svg:
+   #FBE3C4 · #F2C39B · #DCA173 · #C08050 · #9C5628 · #7E3F19 · #6E3210
+   Light theme takes the deep end for text, dark takes the bright end.
+   ========================================================================== */
+:root{
+  --cu-50:#FDF3EA; --cu-100:#FBE3C4; --cu-200:#F2C39B; --cu-300:#DCA173;
+  --cu-400:#C08050; --cu-600:#9C5628; --cu-700:#7E3F19; --cu-800:#6E3210;
+  --cu-ink:#2A1408;
+  --accent:#C08050; --accent-soft:#FBEDDF;
+  --brand:#8E4A1C; --brand-strong:#6E3210; --brand-soft:#F9EADB;
+  --gold-a:#F7DCC0; --gold-b:#D2955F; --gold-c:#9C5628; --gold-ink:#2A1408;
+  --glass-line:rgba(158,86,40,.20);
+}
+[data-theme="dark"]{
+  --accent:#DCA173; --accent-soft:rgba(220,161,115,.14);
+  --brand:#E8B98F; --brand-strong:#F2CEAA; --brand-soft:rgba(220,161,115,.14);
+  --gold-a:#F3D2AE; --gold-b:#DCA173; --gold-c:#B0703F; --gold-ink:#1B0F06;
+  --glass-line:rgba(220,161,115,.18);
+}
+/* the primary action */
+html[data-skin="gold"] .auth .auth-primary{
+  background:linear-gradient(160deg,#F7DCC0 0%,#D2955F 52%,#9C5628 100%); color:#2A1408;
+}
+/* the one accent tile per row */
+html[data-skin="gold"] .kpi.accent,
+html[data-skin="gold"] .kpi.brand,
+html[data-skin="gold"] .kpi.gold{
+  background:linear-gradient(158deg,#F7DCC0 0%,#D2955F 52%,#9C5628 100%);
+  border-color:rgba(158,86,40,.55); color:#2A1408;
+  box-shadow:0 20px 44px -30px rgba(158,86,40,.60), inset 0 1px 0 rgba(255,255,255,.50);
+}
+html[data-skin="gold"] .kpi.accent .k-value,
+html[data-skin="gold"] .kpi.brand .k-value,
+html[data-skin="gold"] .kpi.gold .k-value{
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#2A1408; -webkit-text-fill-color:#2A1408;
+}
+html[data-skin="gold"] .kpi.accent .k-label,
+html[data-skin="gold"] .kpi.accent .k-foot,
+html[data-skin="gold"] .kpi.brand .k-label,
+html[data-skin="gold"] .kpi.brand .k-foot,
+html[data-skin="gold"] .kpi.gold .k-label,
+html[data-skin="gold"] .kpi.gold .k-foot{color:rgba(42,20,8,.74)}
+html[data-skin="gold"] .kpi.accent .k-ic,
+html[data-skin="gold"] .kpi.brand .k-ic,
+html[data-skin="gold"] .kpi.gold .k-ic{background:rgba(42,20,8,.12); color:#3A1E0C}
+html[data-skin="gold"]:not([data-theme="dark"]) .kpi:not(.accent):not(.brand):not(.gold){
+  border-color:rgba(158,86,40,.22);
+}
+/* login: the bar, the accent word, the glow, the outline button, the door's shadow */
+html[data-skin="gold"] .auth-phrase .ap-b .bar{
+  background:linear-gradient(160deg,#F7DCC0 0%,#C08050 100%); color:#2A1408;
+}
+html:not([data-theme="dark"]) .auth-phrase .ap-c{color:#7E3F19}
+html:not([data-theme="dark"]) .auth-phrase .ap-b .bar{background:linear-gradient(160deg,#FBE3C4 0%,#C08050 100%)}
+html .auth::before{background:radial-gradient(circle, rgba(192,128,80,.30) 0%, rgba(192,128,80,.09) 42%, rgba(192,128,80,0) 70%)}
+html[data-skin="gold"] .auth .auth-secondary{border-color:rgba(192,128,80,.44)}
+html[data-skin="gold"] .auth .auth-secondary:hover{color:#F2C39B; border-color:rgba(220,161,115,.75)}
+html[data-skin="gold"]:not([data-theme="dark"]) .auth .auth-secondary{color:#5E2F12; border-color:rgba(158,86,40,.42)}
+html:not([data-theme="dark"]) .auth-door::before{
+  background:radial-gradient(ellipse at 50% 55%, rgba(158,86,40,.22) 0%, rgba(158,86,40,.09) 46%, rgba(158,86,40,0) 74%);
+}
+html:not([data-theme="dark"]) .auth-door .door{
+  filter:drop-shadow(0 16px 24px rgba(110,50,16,.28)) drop-shadow(0 3px 0 rgba(110,50,16,.10));
+}
+/* the hand-drawn swoosh, in copper */
+html:not([data-theme="dark"]) #swg2 stop:nth-child(1){stop-color:#C08050}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(2){stop-color:#9C5628}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(3){stop-color:#7E3F19}
+html:not([data-theme="dark"]) #swg2 stop:nth-child(4){stop-color:#7E3F19}
+/* focus + selection follow the same copper */
+:focus-visible{outline-color:var(--brand)}
+::selection{background:var(--brand-soft); color:var(--text)}
