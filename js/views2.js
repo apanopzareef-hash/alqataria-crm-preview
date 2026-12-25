@@ -36,11 +36,11 @@ async function viewProjects(){
         <span class="proj-code">${esc(p.code)}</span>
       </div>
       <div class="proj-stats">
-        <div><b>${num(units.length)}</b><span>وحدة</span></div>
-        <div><b>${num(avail)}</b><span>متاحة</span></div>
-        <div><b>${num(res)}</b><span>محجوزة</span></div>
-        <div><b>${num(sold)}</b><span>مبيعة</span></div>
-        <div><b>${num(pl.length)}</b><span>ليد</span></div>
+        <button type="button" onclick="CRM.kpi('units_all')"><b>${num(units.length)}</b><span>وحدة</span></button>
+        <button type="button" onclick="CRM.kpi('units_available')"><b>${num(avail)}</b><span>متاحة</span></button>
+        <button type="button" onclick="CRM.kpi('units_reserved')"><b>${num(res)}</b><span>محجوزة</span></button>
+        <button type="button" onclick="CRM.kpi('units_sold')"><b>${num(sold)}</b><span>مبيعة</span></button>
+        <button type="button" onclick="CRM.kpi('leads_all')"><b>${num(pl.length)}</b><span>ليد</span></button>
       </div>
       <div class="proj-foot">
         <span class="proj-value num">${money(value)}</span>
@@ -119,11 +119,11 @@ async function viewProject(id){
     </div>
 
     <div class="kpis k5">
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.plots}</span><span class="k-label">الوحدات</span></div><div class="k-value">${num(plots.length)}</div><div class="k-foot">إجمالي المشروع</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">متاحة</span></div><div class="k-value">${num(counts.available)}</div><div class="k-foot">جاهزة للبيع</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">محجوزة</span></div><div class="k-value">${num(counts.reserved)}</div><div class="k-foot">قيد الحجز</div></div>
-      <div class="kpi"><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">مبيعة</span></div><div class="k-value">${num(counts.sold)}</div><div class="k-foot">اتقفلت بالبيع</div></div>
-      <div class="kpi gold"><div class="k-top"><span class="k-ic">${IC.money}</span><span class="k-label">قيمة الوحدات</span></div><div class="k-value" style="font-size:19px">${money(plots.reduce((s2,p)=>s2+Number(p.price_egp),0))}</div><div class="k-foot">إجمالي</div></div>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('units_all')""><div class="k-top"><span class="k-ic">${IC.plots}</span><span class="k-label">الوحدات</span></div><div class="k-value">${num(plots.length)}</div><div class="k-foot">إجمالي المشروع</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('units_available')""><div class="k-top"><span class="k-ic">${IC.check}</span><span class="k-label">متاحة</span></div><div class="k-value">${num(counts.available)}</div><div class="k-foot">جاهزة للبيع</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('units_reserved')""><div class="k-top"><span class="k-ic">${IC.clock}</span><span class="k-label">محجوزة</span></div><div class="k-value">${num(counts.reserved)}</div><div class="k-foot">قيد الحجز</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('units_sold')""><div class="k-top"><span class="k-ic">${IC.spark}</span><span class="k-label">مبيعة</span></div><div class="k-value">${num(counts.sold)}</div><div class="k-foot">اتقفلت بالبيع</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('units_all')" gold"><div class="k-top"><span class="k-ic">${IC.money}</span><span class="k-label">قيمة الوحدات</span></div><div class="k-value" style="font-size:19px">${money(plots.reduce((s2,p)=>s2+Number(p.price_egp),0))}</div><div class="k-foot">إجمالي</div></button>
     </div>
 
     <div class="section">
@@ -220,8 +220,8 @@ async function viewMoney(){
       <div><h1>التعاقدات</h1><p>${num(deals.length)} تعاقد — أرقام حقيقية من قاعدة البيانات</p></div>
     </div>
     <div class="kpis" style="margin-bottom:14px">
-      <div class="kpi brand"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:19px">${money(total)}</div><div class="k-foot">إجمالي</div></div>
-      <div class="kpi gold"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:19px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></div>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('deals_all')" brand"><div class="k-label">إجمالي قيمة التعاقدات</div><div class="k-value" style="font-size:19px">${money(total)}</div><div class="k-foot">إجمالي</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('deals_all')" gold"><div class="k-label">إجمالي العمولات</div><div class="k-value" style="font-size:19px">${money(comm)}</div><div class="k-foot">0.7% لكل تعاقد</div></button>
     </div>
     <div class="card"><div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>العميل</th><th>القطعة</th><th>قيمة التعاقد</th><th>طريقة السداد</th><th>العمولة</th><th>التاريخ</th></tr></thead>
@@ -570,12 +570,12 @@ async function viewReports(){
     </div>
 
     <div class="kpis k6">
-      <div class="kpi"><div class="k-label">إجمالي الليدز</div><div class="k-value">${num(inPeriod.length)}</div><div class="k-foot">في الفترة المختارة</div></div>
-      <div class="kpi"><div class="k-label">جديد</div><div class="k-value">${num(inPeriod.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></div>
-      <div class="kpi"><div class="k-label">تم البيع</div><div class="k-value">${num(won)}</div><div class="k-foot">اتقفلوا بنجاح</div></div>
-      <div class="kpi"><div class="k-label">خسرناهم</div><div class="k-value">${num(lost)}</div><div class="k-foot">اتقفلوا بخسارة</div></div>
-      <div class="kpi"><div class="k-label">نسبة التحويل</div><div class="k-value">${conv}%</div><div class="k-foot">من إجمالي الليدز</div></div>
-      <div class="kpi gold"><div class="k-label">متابعات متأخرة</div><div class="k-value">${num(overdue.length)}</div><div class="k-foot">محتاجة تدخل</div></div>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_all')""><div class="k-label">إجمالي الليدز</div><div class="k-value">${num(inPeriod.length)}</div><div class="k-foot">في الفترة المختارة</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_new')""><div class="k-label">جديد</div><div class="k-value">${num(inPeriod.filter(l=>l.stage==='new').length)}</div><div class="k-foot">محتاج تواصل أول</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_won')""><div class="k-label">تم البيع</div><div class="k-value">${num(won)}</div><div class="k-foot">اتقفلوا بنجاح</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_lost')""><div class="k-label">خسرناهم</div><div class="k-value">${num(lost)}</div><div class="k-foot">اتقفلوا بخسارة</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_conv')""><div class="k-label">نسبة التحويل</div><div class="k-value">${conv}%</div><div class="k-foot">من إجمالي الليدز</div></button>
+      <button type="button" class="kpi kpi-click" onclick="CRM.kpi('leads_late')" gold"><div class="k-label">متابعات متأخرة</div><div class="k-value">${num(overdue.length)}</div><div class="k-foot">محتاجة تدخل</div></button>
     </div>
 
     <div class="section">
