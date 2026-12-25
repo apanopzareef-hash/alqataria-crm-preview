@@ -1089,11 +1089,16 @@ svg .cu-s{stroke:var(--accent)}
 .morestack.open{opacity:1; pointer-events:auto}
 .morestack[data-anchor="r"]{align-items:flex-end}
 .morestack .fly{
+  /* direction:ltr keeps the icon on the anchored edge in both languages:
+     the icon sits over the button it flew out of, the label reads inward.  */
+  direction:ltr;
   display:flex; align-items:center; gap:13px; padding:0; border:0; background:none; cursor:pointer;
   opacity:0; transform:translateY(46px) scale(.5); transform-origin:28px 100%;
   transition:transform .44s cubic-bezier(.32,1.26,.38,1), opacity .24s ease;
   will-change:transform, opacity;
 }
+.morestack .fly .lbl{direction:rtl}
+html[dir="ltr"] .morestack .fly .lbl{direction:ltr}
 .morestack[data-anchor="r"] .fly{flex-direction:row-reverse; transform-origin:calc(100% - 28px) 100%}
 .morestack.open .fly{
   opacity:1; transform:translateY(0) scale(1);
@@ -1136,6 +1141,7 @@ svg .cu-s{stroke:var(--accent)}
 .morestack .fly.on .ic .cu-s{stroke:#FFE7D0}
 
 body.more-open{overflow:hidden}
+body.more-open .bottomnav .slot.more .ic{transform:scale(.9); opacity:.85}
 @media(prefers-reduced-motion:reduce){
   .morestack .fly,.moreveil,.morestack .fly .ic{transition:none!important}
 }
