@@ -1664,3 +1664,18 @@ html, body{-webkit-tap-highlight-color:transparent}
 /* long lists: paint what is on screen, skip the rest until it is scrolled to */
 .lead-card{content-visibility:auto; contain-intrinsic-size:auto 92px}
 .tbl tbody tr{content-visibility:auto; contain-intrinsic-size:auto 48px}
+
+/* v94 — the action button itself in copper (it still read yellow-gold) */
+html[data-skin="gold"] .btn,
+html[data-skin="gold"] .btn-gold{
+  background:linear-gradient(135deg,#F2C39B 0%,#C08050 48%,#9C5628 100%);
+  color:#2A1408; border-color:rgba(255,255,255,.26);
+  box-shadow:0 12px 26px -16px rgba(158,86,40,.66), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(110,50,16,.35);
+}
+html[data-skin="gold"] .btn:hover,
+html[data-skin="gold"] .btn-gold:hover{
+  background:linear-gradient(135deg,#F7DCC0 0%,#D2955F 48%,#7E3F19 100%);
+}
+html[data-skin="gold"] .auth .auth-primary{
+  background:linear-gradient(160deg,#F7DCC0 0%,#D2955F 48%,#9C5628 100%); color:#2A1408;
+}
