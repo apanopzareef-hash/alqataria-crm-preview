@@ -370,10 +370,9 @@ function bindLogin(){
 
 function themeSwitch(){
   const dark = THEME === 'dark';
-  return `<button class="switch" onclick="CRM.toggleTheme()" title="${dark ? 'Light mode' : 'Dark mode'}">
-    ${dark
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'}
+  return `<button class="switch" onclick="CRM.toggleTheme()" title="${dark ? 'Light mode' : 'Dark mode'}" aria-label="${dark ? 'Switch to light mode' : 'Switch to dark mode'}">
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
     <span class="lbl">${dark ? 'Light' : 'Dark'}</span></button>`;
 }
 function langSwitch(){
@@ -386,7 +385,7 @@ function langSwitch(){
 window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn(); }, idleLeft: () => Math.round((IDLE_LIMIT_MIN*60000 - (Date.now()-idleLast()))/1000),
   openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
-  toggleTheme(){ toggleTheme(); render(); },
+  toggleTheme(){ swapThemeAnimated(); },
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
   setLang(l){ if(l === LANG) return; applyLang(l); render(); },
   toggleForgot(){ const b = $('#forgot-box'); if(b) b.classList.toggle('hidden'); },
