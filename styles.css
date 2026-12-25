@@ -757,3 +757,93 @@ html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after
 @media(prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* ==========================================================================
+   v57 — theme-aware brand cards, sweep transition, hero type, switch motion
+   ========================================================================== */
+
+/* ---- brand (copper) KPI cards: fully token-driven, lighter surface in dark ---- */
+:root{
+  --kpi-brand-a:#7E3F19;
+  --kpi-brand-b:#632D0E;
+  --kpi-brand-ink:#FFF7EF;
+  --kpi-brand-muted:rgba(255,247,239,.74);
+  --kpi-brand-edge:color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+[data-theme="dark"]{
+  --kpi-brand-a:#3D2718;
+  --kpi-brand-b:#2C1C11;
+  --kpi-brand-ink:#FBEEDF;
+  --kpi-brand-muted:rgba(251,238,223,.66);
+  --kpi-brand-edge:color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.kpi.brand{
+  background:linear-gradient(160deg,var(--kpi-brand-a),var(--kpi-brand-b));
+  border-color:var(--kpi-brand-edge);
+  color:var(--kpi-brand-ink);
+}
+.kpi.brand .k-value{color:var(--kpi-brand-ink)}
+.kpi.brand .k-label,.kpi.brand .k-foot{color:var(--kpi-brand-muted)}
+.kpi.brand .k-ic{background:color-mix(in srgb, var(--kpi-brand-ink) 14%, transparent); color:var(--kpi-brand-ink)}
+/* gold (accent) cards already follow tokens; make sure the ink stays legible in dark */
+[data-theme="dark"] .kpi.gold .k-value{color:#F7E3CE}
+[data-theme="dark"] .kpi.gold{border-color:color-mix(in srgb, var(--accent) 26%, transparent)}
+
+/* ---- theme sweep: the new theme is drawn on from the toggle ---- */
+@property --wipe-r{syntax:'<length>'; inherits:false; initial-value:0px}
+::view-transition-old(root){animation:none; opacity:1}
+::view-transition-new(root){
+  animation:theme-sweep 600ms cubic-bezier(.45,.02,.25,1) forwards;
+  --wipe-r:0px;
+}
+html.wipe-mask ::view-transition-new(root){
+  -webkit-mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 110px), transparent var(--wipe-r));
+  mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 110px), transparent var(--wipe-r));
+  will-change:mask-image;
+}
+html.wipe-clip ::view-transition-new(root){
+  animation-name:theme-sweep-clip;
+}
+@keyframes theme-sweep{ from{--wipe-r:0px} to{--wipe-r:var(--wipe-r-max,220vmax)} }
+@keyframes theme-sweep-clip{
+  from{clip-path:circle(0px at var(--wipe-x,50%) var(--wipe-y,50%))}
+  to{clip-path:circle(var(--wipe-r-max,220vmax) at var(--wipe-x,50%) var(--wipe-y,50%))}
+}
+
+/* ---- the toggle itself: icons rotate/fade, button gives a small press pop ---- */
+.switch{transition:transform .22s cubic-bezier(.34,1.4,.5,1), background-color .25s, border-color .25s, color .25s}
+.switch:active{transform:scale(.94)}
+.switch .ic-wrap{position:relative; width:15px; height:15px; flex:0 0 auto; display:block}
+.switch .ic-wrap svg{position:absolute; inset:0; width:15px; height:15px; transition:opacity .3s ease, transform .55s cubic-bezier(.34,1.3,.5,1)}
+html:not([data-theme="dark"]) .switch .ico-sun{display:block; opacity:0; transform:rotate(-70deg) scale(.45)}
+html:not([data-theme="dark"]) .switch .ico-moon{display:block; opacity:1; transform:none}
+[data-theme="dark"] .switch .ico-moon{display:block; opacity:0; transform:rotate(70deg) scale(.45)}
+[data-theme="dark"] .switch .ico-sun{display:block; opacity:1; transform:none}
+
+/* ---- login hero: one big copper word between two quiet ones ---- */
+.hero-title{margin:0 0 18px; font-weight:400; letter-spacing:-.02em; line-height:1}
+.hero-title .ht-line{display:block}
+.hero-title .ht-sm{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif; font-weight:500;
+  font-size:clamp(15px,1.55vw,20px); line-height:1.25; letter-spacing:.02em;
+  color:rgba(251,243,233,.62);
+}
+.hero-title .ht-big{
+  font-family:'Display Serif',Georgia,serif; font-weight:400;
+  font-size:clamp(52px,7.4vw,98px); line-height:.92; letter-spacing:-.045em;
+  color:#EFC49B; margin:.10em 0 .06em;
+}
+html[lang="ar"] .hero-title .ht-big{
+  font-family:var(--font-ar); font-weight:700; letter-spacing:0; line-height:1.05;
+  font-size:clamp(46px,6.6vw,88px);
+}
+html[lang="ar"] .hero-title .ht-sm{font-family:var(--font-ar); font-weight:500; font-size:clamp(14px,1.5vw,19px)}
+html[dir="rtl"] .hero{direction:rtl; text-align:right}
+html[dir="rtl"] .hero .ht-line,html[dir="rtl"] .hero-sub,html[dir="rtl"] .hero-eyebrow{text-align:right}
+html[dir="rtl"] .hero-eyebrow::after{background:linear-gradient(270deg,rgba(227,180,138,.45),transparent)}
+html[dir="rtl"] .hero .art-fact{padding:0 0 0 26px; margin:0 0 0 26px; border-right:0; border-left:1px solid rgba(251,243,233,.12)}
+html[dir="rtl"] .hero .art-fact:last-child{border-left:0; margin-left:0; padding-left:0}
+@media(max-width:760px){
+  .hero-title .ht-big{font-size:clamp(44px,12vw,64px)}
+  html[lang="ar"] .hero-title .ht-big{font-size:clamp(40px,11vw,58px)}
+}
