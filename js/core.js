@@ -278,10 +278,10 @@ function route(){
   state.view = parts[0] || 'home';
 }
 async function render(){
-  if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); return; }
-  if(!state.me){ app().innerHTML = loginHtml(); return; }
-  if(await mfaGate()){ app().innerHTML = mfaScreen(); return; }
-  if(forceEnrollNeeded()){ app().innerHTML = forceEnrollScreen(); return; }
+  if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); translateDom(app()); return; }
+  if(!state.me){ app().innerHTML = loginHtml(); translateDom(app()); return; }
+  if(await mfaGate()){ app().innerHTML = mfaScreen(); translateDom(app()); return; }
+  if(forceEnrollNeeded()){ app().innerHTML = forceEnrollScreen(); translateDom(app()); return; }
   route();
   try{
     if(state.view === 'home')       await viewHome();
@@ -557,6 +557,7 @@ function subscribeRealtime(){
   ['touchstart','wheel','keydown'].forEach(ev => window.addEventListener(ev, scrollGuard, { passive:true }));
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) scrollGuard(); });
   window.addEventListener('pageshow', scrollGuard);
+  if (typeof _watch === 'function') _watch();
   sb.auth.onAuthStateChange((evt)=>{
     if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); idleStart(); }
     if(evt === 'SIGNED_OUT'){ state.me=null; if(_rtChannel){ try{ sb.removeChannel(_rtChannel); }catch(e){} _rtChannel=null; } render(); } if(evt === 'PASSWORD_RECOVERY'){ state.recovery = true; render(); } });
