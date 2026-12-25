@@ -981,29 +981,30 @@ html[dir="rtl"] .kpi.kpi-click::after{transform:rotate(45deg)}
    v63 — login hero: the poster built natively (type + tilted copper bar +
    vector open door), copper-shifted so it belongs to the product palette
    ========================================================================== */
-.hero.poster{max-width:640px}
-.poster-grid{display:flex; align-items:center; gap:clamp(10px,2vw,26px)}
+.hero.poster{max-width:640px; width:100%}
+.poster-grid{display:flex; align-items:center; gap:clamp(8px,1.6vw,20px)}
 .poster-txt{position:relative; flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:flex-start}
 .pl{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif; font-weight:800;
-  font-size:clamp(26px,3.15vw,44px); line-height:1.04; letter-spacing:-.025em; color:#FBF3E9; white-space:nowrap}
-.pl-a{margin-inline-start:.06em}
-.pl-b{margin:.16em 0 .1em; padding-inline-start:.1em}
-.pl-b .bar{display:inline-block; padding:.05em .26em .12em; color:#2A1808;
-  background:linear-gradient(97deg,#EFB681 0%,#D28B49 46%,#C87B39 62%,#E0A268 100%);
+  font-size:clamp(28px,3.6vw,50px); line-height:1.03; letter-spacing:-.03em; color:#FBF3E9; white-space:nowrap}
+.pl-b{margin:.14em 0 .08em; padding-inline-start:.08em}
+.pl-b .bar{display:inline-block; padding:.04em .24em .1em; color:#2A1808;
+  background:linear-gradient(97deg,#F2BC88 0%,#D68F4C 46%,#C87B39 64%,#E3A76E 100%);
   transform:skewX(-7deg) rotate(-2.2deg); border-radius:2px;
-  box-shadow:0 14px 30px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 6px -2px rgba(90,45,12,.5)}
-.pl-c em{font-style:normal; color:#E9A56E}
-.swoosh{position:absolute; inset-inline-start:0; bottom:-.62em; width:min(74%,320px); height:16px; overflow:visible; opacity:.95}
-.poster-door{flex:0 0 auto; width:clamp(96px,17vw,196px); display:flex; align-items:center; justify-content:center}
-.poster-door .door{width:100%; height:auto; display:block;
-  filter:drop-shadow(0 26px 40px rgba(214,138,84,.22))}
-html[lang="ar"] .pl{font-family:var(--font-ar); font-weight:700; letter-spacing:0; font-size:clamp(24px,2.9vw,40px)}
-html[dir="rtl"] .poster-txt{align-items:flex-start}
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 7px -2px rgba(90,45,12,.55)}
+.pl-c{position:relative; display:inline-block}
+.pl-c em{font-style:normal; color:#EDA96F}
+.swoosh{position:absolute; inset-inline-start:-4%; bottom:-.34em; width:104%; height:15px; overflow:visible; opacity:.95}
+.poster-door{flex:0 0 auto; width:clamp(104px,19vw,215px); position:relative; display:flex; align-items:center; justify-content:center}
+.poster-door::before{content:""; position:absolute; inset:-14% -18% -10% -18%; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(226,160,110,.30), transparent 72%); pointer-events:none}
+.poster-door .door{width:100%; height:auto; display:block; position:relative;
+  filter:drop-shadow(0 28px 46px rgba(214,138,84,.26))}
+html[lang="ar"] .pl{font-family:var(--font-ar); font-weight:700; letter-spacing:0; font-size:clamp(26px,3.2vw,44px)}
 html[dir="rtl"] .swoosh{transform:scaleX(-1)}
 @media(max-width:959px){
-  .poster-grid{gap:12px}
-  .pl{font-size:clamp(23px,6.4vw,32px)}
-  html[lang="ar"] .pl{font-size:clamp(22px,6vw,30px)}
-  .poster-door{width:clamp(84px,26vw,120px)}
-  .swoosh{bottom:-.55em; height:13px}
+  .poster-grid{gap:10px}
+  .pl{font-size:clamp(24px,6.6vw,34px)}
+  html[lang="ar"] .pl{font-size:clamp(23px,6.2vw,32px)}
+  .poster-door{width:clamp(88px,27vw,126px)}
+  .swoosh{height:12px}
 }
