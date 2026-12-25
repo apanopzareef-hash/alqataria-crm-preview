@@ -6,17 +6,45 @@ const LANG_KEY = 'crm.lang';
 const THEME_KEY = 'crm.theme';
 
 let LANG = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar';
-let THEME = localStorage.getItem(THEME_KEY) || 'light';
+let THEME = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
 
 /* ---------------------------------------------------------------- theme */
 function applyTheme(t){
   THEME = (t === 'dark') ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', THEME);
-  localStorage.setItem(THEME_KEY, THEME);
+  const root = document.documentElement;
+  root.setAttribute('data-theme', THEME);
+  root.style.colorScheme = THEME;
+  root.style.backgroundColor = THEME === 'dark' ? '#191512' : '#FAF6F1';
+  try{ localStorage.setItem(THEME_KEY, THEME); }catch(e){}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', THEME === 'dark' ? '#14110E' : '#A85E2B');
+  syncThemeSwitches();
 }
 function toggleTheme(){ applyTheme(THEME === 'dark' ? 'light' : 'dark'); }
+
+/* the switch button carries both icons; CSS shows the right one, we only relabel it */
+function syncThemeSwitches(){
+  const dark = THEME === 'dark';
+  document.querySelectorAll('.switch').forEach(b=>{
+    b.title = dark ? 'Light mode' : 'Dark mode';
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    const lbl = b.querySelector('.lbl');
+    if (lbl) lbl.textContent = dark ? 'Light' : 'Dark';
+  });
+}
+
+/* whole-page crossfade on the compositor (View Transitions API), instant when the user
+   asks for reduced motion or the browser has no support */
+function swapThemeAnimated(){
+  const next = THEME === 'dark' ? 'light' : 'dark';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if (reduce || typeof document.startViewTransition !== 'function'){ applyTheme(next); return; }
+  root.classList.add('theme-swapping');
+  const vt = document.startViewTransition(() => { applyTheme(next); });
+  const done = () => root.classList.remove('theme-swapping');
+  if (vt && vt.finished) vt.finished.then(done, done); else setTimeout(done, 400);
+}
 
 /* --------------------------------------------------------------- language */
 function applyLang(l){
