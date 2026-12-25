@@ -656,13 +656,19 @@ function reportKpiValues(m){
   return [m.kpis.total, m.kpis.fresh, m.kpis.won, m.kpis.lost, `${m.kpis.conv}%`, m.kpis.overdue];
 }
 Object.assign(window.CRM, {
-  setPeriod(d){ REPORT_PERIOD = d; REPORT_RANGE = null; render(); },
+  setPeriod(d){
+    REPORT_PERIOD = d; REPORT_RANGE = null;
+    window.REPORT_SCOPE = d ? { from: new Date(Date.now() - d*86400000), to: null } : null;
+    render();
+  },
   setRange(){
     const f = $('#rep-from'), tt = $('#rep-to');
     const from = parseDmy(f && f.value), to = parseDmy(tt && tt.value);
     if(!from || !to) return toast(LANG==='ar' ? 'اكتب التاريخ بالشكل يوم/شهر/سنة' : 'Use dd/mm/yyyy', true);
     if(from > to) return toast(LANG==='ar' ? 'تاريخ البداية بعد النهاية' : 'Start date is after the end date', true);
-    REPORT_RANGE = { from, to }; render();
+    REPORT_RANGE = { from, to };
+    window.REPORT_SCOPE = { from: new Date(from + 'T00:00:00'), to: new Date(to + 'T23:59:59') };
+    render();
   },
 
   exportXlsx(){
