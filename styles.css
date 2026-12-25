@@ -755,7 +755,7 @@ html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after
   animation-timing-function:cubic-bezier(.4,0,.2,1);
 }
 @media(prefers-reduced-motion:reduce){
-  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important; mask-image:none!important; -webkit-mask-image:none!important}
 }
 
 /* ==========================================================================
@@ -796,12 +796,15 @@ html.theme-swapping *,html.theme-swapping *::before,html.theme-swapping *::after
   animation:theme-sweep 600ms cubic-bezier(.45,.02,.25,1) forwards;
   --wipe-r:0px;
 }
-html.wipe-mask ::view-transition-new(root){
-  -webkit-mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 110px), transparent var(--wipe-r));
-  mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 110px), transparent var(--wipe-r));
+/* the mask lives on the base rule: ancestor-qualified view-transition selectors
+   do not match, so the class only ever *removes* it (the fallback path) */
+::view-transition-new(root){
+  -webkit-mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 120px), transparent var(--wipe-r));
+  mask-image:radial-gradient(circle at var(--wipe-x,50%) var(--wipe-y,50%), #000 calc(var(--wipe-r) - 120px), transparent var(--wipe-r));
   will-change:mask-image;
 }
-html.wipe-clip ::view-transition-new(root){
+html.wipe-clip::view-transition-new(root),html.wipe-clip ::view-transition-new(root){
+  -webkit-mask-image:none; mask-image:none;
   animation-name:theme-sweep-clip;
 }
 @keyframes theme-sweep{ from{--wipe-r:0px} to{--wipe-r:var(--wipe-r-max,220vmax)} }
