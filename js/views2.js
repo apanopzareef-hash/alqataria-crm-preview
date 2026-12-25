@@ -410,7 +410,7 @@ Object.assign(window.CRM, {
     };
     try{
       const row = await q(sb.from('leads').insert(payload).select('id').single(), 'insert lead');
-      dcClear();
+      dcStale();
       closeModal(); toast('تم إضافة الليد');
       location.hash = '#/lead/' + row.id;
       render();
@@ -418,17 +418,17 @@ Object.assign(window.CRM, {
   },
   async setPlotStatus(id, status){
     await q(sb.from('plots').update({ status }).eq('id', id).select('id'), 'plot status');
-    dcClear();
+    dcStale();
     toast('تم تحديث حالة القطعة'); render();
   },
   async setRole(id, role){
     await q(sb.from('profiles').update({ role }).eq('id', id).select('id'), 'set role');
-    dcClear();
+    dcStale();
     toast('تم تغيير الدور'); render();
   },
   async setActive(id, active){
     await q(sb.from('profiles').update({ active }).eq('id', id).select('id'), 'set active');
-    dcClear();
+    dcStale();
     toast(active ? 'تم تفعيل المستخدم' : 'تم إيقاف المستخدم'); render();
   }
 });
