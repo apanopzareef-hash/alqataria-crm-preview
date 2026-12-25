@@ -343,7 +343,7 @@ Object.assign(window.CRM, {
       reason = prompt('إعفاء مؤقت من التحقق بخطوتين لحساب ' + (name||'') + '. اكتب السبب (بيتسجل في سجل العمليات):', 'مش قادر يفعّل دلوقتي');
       if(reason === null) return;
     } else {
-      if(!confirm('هنشيل الإعفاء من حساب ' + (name||'') + '؟ هيتطلب منه تفعيل التحقق بخطوتين.')) return;
+      if(!confirm(translateText('هنشيل الإعفاء من حساب ' + (name||'') + '؟ هيتطلب منه تفعيل التحقق بخطوتين.'))) return;
     }
     try{
       const { data, error } = await sb.rpc('set_mfa_exemption', { p_user: userId, p_exempt: on, p_reason: reason });
@@ -354,7 +354,7 @@ Object.assign(window.CRM, {
     }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
   },
   async resetUserMfa(userId, name){
-    const ok = confirm('هنشيل تطبيق التحقق بخطوتين من حساب ' + (name||'') + '. المستخدم هيدخل بالباسورد بس لحد ما يفعّلها تاني، وأكواد الاسترجاع القديمة هتبطل. نكمل؟');
+    const ok = confirm(translateText('هنشيل تطبيق التحقق بخطوتين من حساب ' + (name||'') + '. المستخدم هيدخل بالباسورد بس لحد ما يفعّلها تاني، وأكواد الاسترجاع القديمة هتبطل. نكمل؟'));
     if(!ok) return;
     try{
       const { data, error } = await sb.functions.invoke('admin-users', { body: { action:'mfa_reset', user_id: userId } });
@@ -365,7 +365,7 @@ Object.assign(window.CRM, {
   },
   async resetPasswordByEmail(userId, email, name){
     if(!email){ toast('المستخدم ده مش عليه إيميل', true); return; }
-    const ok = confirm('هنبعت إيميل إعادة تعيين كلمة المرور لـ ' + (name||email) + '. الباسورد نفسه مش هيتغير ولا هيتعرض لحد. نكمل؟');
+    const ok = confirm(translateText('هنبعت إيميل إعادة تعيين كلمة المرور لـ ' + (name||email) + '. الباسورد نفسه مش هيتغير ولا هيتعرض لحد. نكمل؟'));
     if(!ok) return;
     const redirectTo = location.origin + location.pathname + '?v=' + Date.now();
     let emailErr = null;
@@ -1039,7 +1039,7 @@ async function mfaConfirm(){
   }catch(e){ toast('الكود غلط أو حصلت مشكلة: ' + (e.message||'')); }
 }
 async function newCodes(){
-  if(!confirm('هنعمل ١٠ أكواد جديدة، والأكواد القديمة هتبطل. نكمل؟')) return;
+  if(!confirm(translateText('هنعمل ١٠ أكواد جديدة، والأكواد القديمة هتبطل. نكمل؟'))) return;
   try{
     const { data, error } = await sb.rpc('generate_recovery_codes', { p_count: 10 });
     if(error) throw error;
@@ -1048,7 +1048,7 @@ async function newCodes(){
   }catch(e){ toast('مش قادر: ' + ((e && e.message) || ''), true); }
 }
 async function mfaRemove(factorId){
-  if(!confirm('متأكد إنك عايز تلغي التحقق بخطوتين؟')) return;
+  if(!confirm(translateText('متأكد إنك عايز تلغي التحقق بخطوتين؟'))) return;
   try{
     const { error } = await sb.auth.mfa.unenroll({ factorId });
     if(error) throw error;
