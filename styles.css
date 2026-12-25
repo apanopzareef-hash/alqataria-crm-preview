@@ -1758,3 +1758,24 @@ html[data-skin="gold"] .auth .auth-primary{
   .mk-funnel{gap:6px}
   .mk-fn-bar{height:70px}
 }
+
+/* ==========================================================================
+   v98 — touch performance: no sweep, almost no glass, no re-composite storms
+   ========================================================================== */
+.kpi .k-value{white-space:nowrap}
+@media (pointer: coarse){
+  /* every blurred surface re-composites on every frame and on scroll; on a
+     mid-range Android that is what stalls the screen. Keep the bar only. */
+  *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .bottomnav, .bottomnav *{ -webkit-backdrop-filter:blur(16px) saturate(140%) !important; backdrop-filter:blur(16px) saturate(140%) !important; }
+  .topbar{ -webkit-backdrop-filter:blur(12px) saturate(130%) !important; backdrop-filter:blur(12px) saturate(130%) !important; }
+  .card, .kpi{ background:color-mix(in srgb, var(--surface) 96%, transparent) }
+  [data-theme="dark"] .card, [data-theme="dark"] .kpi{ background:linear-gradient(168deg, rgba(22,33,54,.98), rgba(11,18,32,1)) }
+  /* nothing animates across the whole viewport on a tab change */
+  .theme-swapping, .theme-swapping *{ animation:none !important; transition:none !important }
+  .bottomnav .slot, .nav-item{ transition:color .12s ease, transform .12s ease }
+  .card, .kpi, .lead-card{ transition:none }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important }
+}
