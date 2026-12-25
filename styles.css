@@ -1346,3 +1346,36 @@ html[data-skin="gold"][data-theme="dark"]{
   --kpi-brand-a:#131F35; --kpi-brand-b:#0A1220;
   --kpi-brand-ink:#F4E4BF; --kpi-brand-muted:rgba(244,228,191,.68);
 }
+
+/* ==========================================================================
+   v83 — KPI accent system: exactly one accent tile per row, same in both themes
+   ========================================================================== */
+html[data-skin="gold"] .kpi.accent,
+html[data-skin="gold"] .kpi.brand,
+html[data-skin="gold"] .kpi.gold{
+  background:linear-gradient(158deg,#F4E0B4 0%,#DEBB6E 52%,#C89C48 100%);
+  border-color:rgba(184,134,47,.55);
+  color:#241A06;
+  box-shadow:0 20px 44px -30px rgba(184,134,47,.60), inset 0 1px 0 rgba(255,255,255,.50);
+}
+html[data-skin="gold"] .kpi.accent .k-value,
+html[data-skin="gold"] .kpi.brand .k-value,
+html[data-skin="gold"] .kpi.gold .k-value{
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#241A06; -webkit-text-fill-color:#241A06;
+}
+html[data-skin="gold"] .kpi.accent .k-label,
+html[data-skin="gold"] .kpi.accent .k-foot,
+html[data-skin="gold"] .kpi.brand .k-label,
+html[data-skin="gold"] .kpi.brand .k-foot,
+html[data-skin="gold"] .kpi.gold .k-label,
+html[data-skin="gold"] .kpi.gold .k-foot{color:rgba(36,26,6,.74)}
+html[data-skin="gold"] .kpi.accent .k-ic,
+html[data-skin="gold"] .kpi.brand .k-ic,
+html[data-skin="gold"] .kpi.gold .k-ic{background:rgba(36,26,6,.12); color:#3A2A0A}
+/* neutral tiles: one identical card in light, navy glass in dark */
+html[data-skin="gold"]:not([data-theme="dark"]) .kpi:not(.accent):not(.brand):not(.gold){
+  background:linear-gradient(170deg,#FFFEFA,#FBF7EE);
+  border-color:rgba(184,134,47,.22);
+  box-shadow:0 16px 34px -28px rgba(63,45,18,.42), inset 0 1px 0 rgba(255,255,255,.9);
+}
