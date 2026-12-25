@@ -580,8 +580,8 @@ Object.assign(DICT, {
   '١) امسح الكود':'1) Scan the code',
   '٢) اكتب الكود اللي ظهر في التطبيق':'2) Enter the code the app shows',
   'فعّل':'Enable',
-  'التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة (Google Authenticator أو Authy أو أي تطبيق TOTP).':
-    'Two-step verification protects the account if someone learns the password. We use an authenticator app (Google Authenticator, Authy or any TOTP app).',
+  'التحقق بخطوتين بيحمي حسابك لو حد عرف الباسورد. بنستخدم تطبيق مصادقة على تليفونك — أي تطبيق بيدعم أكواد التحقق المؤقتة.':
+    'Two-step verification protects the account if someone learns the password. We use an authenticator app on your phone — any app that supports time-based codes.',
   'التحقق بخطوتين وتأمين حسابك.':'Two-step verification and account security.',
   'مش مفعّل على حسابك.':'Not enabled on this account.',
   'كود صالح':'codes left',
@@ -677,3 +677,25 @@ PATTERNS.push(
   [/^مش قادر: (.+)$/, (m) => `Could not: ${m[1]}`],
   [/^آخر (\d+) يوم$/, (m) => `Last ${m[1]} days`]
 );
+
+Object.assign(DICT, {
+  'التحقق بخطوتين':'Two-step verification',
+  '(حد أقصى ١٠ ميجا للملف)':'(max 10 MB per file)',
+  'آخر ٢٠٠ عملية على الليدز والتعاقدات والقطع والمستخدمين. مين عمل إيه وامتى.':
+    'The last 200 changes to leads, deals, plots and users — who did what, and when.',
+  'أول ما حد يعدل ليد أو تعاقد هيظهر هنا':'The first change to a lead or deal shows up here',
+  'الأدمن يضيف الوحدات':'An admin adds the units',
+  'الأدمن يضيف أول مشروع':'An admin adds the first project',
+  'بنجهز إعدادات الأمان…':'Loading security settings…',
+  'بنجيب السجل…':'Loading the log…',
+  'تأكيد':'Confirm',
+  'ليد':'lead',
+  'مفيش ليدز لسه':'No leads yet',
+  'كل كود بيستخدم مرة واحدة وبيشيل التحقق بخطوتين من حسابك لو التليفون ضاع.':
+    'Each code works once and removes two-step verification from your account if you lose your phone.',
+  'الأكواد دي هتظهر مرة واحدة بس — نزّلها أو اكتبها في مكان آمن دلوقتي.':
+    'These codes are shown only once — download them or write them down somewhere safe now.',
+  '· مفعّل':'· On',
+  'نشط':'Active'
+});
+PATTERNS.push([/^(\d+) تعاقد — أرقام حقيقية من قاعدة البيانات$/, (m) => `${m[1]} deals — live from the database`]);
