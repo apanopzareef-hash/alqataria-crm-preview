@@ -501,6 +501,8 @@ async function viewReports(){
   const cutoff = REPORT_RANGE ? new Date(REPORT_RANGE.from + 'T00:00:00')
                : (REPORT_PERIOD ? new Date(Date.now() - REPORT_PERIOD*86400000) : null);
   const until  = REPORT_RANGE ? new Date(REPORT_RANGE.to + 'T23:59:59') : null;
+  /* the drill-down behind every card uses this exact window */
+  window.REPORT_SCOPE = { from: cutoff, to: until };
   const inPeriod = leads.filter(l => {
     const d = new Date(l.created_at);
     if(cutoff && d < cutoff) return false;
