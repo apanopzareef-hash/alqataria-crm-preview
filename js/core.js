@@ -269,6 +269,93 @@ function scrollGuard(){
   });
 }
 
+
+/* ---------- KPI drill-down ---------------------------------------------------
+   Every stat tile opens the exact records behind its number in a glass sheet.
+   Nothing navigates away: it is an overlay, Esc and the backdrop close it.     */
+const KPI_DEFS = {
+  leads_all:      { title:'إجمالي الليدز', kind:'leads' },
+  leads_new:      { title:'جديد',          kind:'leads', filter:l => l.stage === 'new' },
+  leads_today:    { title:'متابعة اليوم',  kind:'leads', filter:l => l.next_follow_up === todayISO() },
+  leads_late:     { title:'متأخرة',        kind:'leads', filter:l => l.next_follow_up && l.next_follow_up < todayISO() },
+  leads_won:      { title:'تم البيع',      kind:'leads', filter:l => l.stage === 'won' },
+  leads_conv:     { title:'نسبة التحويل',  kind:'leads', filter:l => l.stage === 'won', note:'الليدز اللي وصلوا للبيع' },
+  leads_lost:     { title:'خسرناهم',        kind:'leads', filter:l => l.stage === 'lost' },
+  deals_all:      { title:'التعاقدات',     kind:'deals' },
+  units_all:      { title:'الوحدات',       kind:'units' },
+  units_available:{ title:'متاحة',         kind:'units', filter:p => p.status === 'available' },
+  units_reserved: { title:'محجوزة',        kind:'units', filter:p => p.status === 'reserved' },
+  units_sold:     { title:'مبيعة',         kind:'units', filter:p => p.status === 'sold' }
+};
+function kpiRowLead(l){
+  const st = stageOf(l.stage);
+  return `<button class="g-row" onclick="CRM.closeModal(); location.hash='#/lead/${esc(l.id)}'">
+    <span class="g-av">${esc(initials(l.name))}</span>
+    <span class="g-main"><b>${esc(l.name||'—')}</b><span class="g-sub" dir="ltr">${esc(l.phone||'')}</span></span>
+    <span class="g-meta"><span class="badge" style="--c:${st.c}"><i class="dot"></i>${t(st.ar)}</span>
+      <span class="g-date">${l.next_follow_up ? fmtDate(l.next_follow_up) : t('بدون متابعة')}</span></span>
+  </button>`;
+}
+function kpiRowDeal(d){
+  return `<div class="g-row g-static">
+    <span class="g-av">${esc(initials(d.leads?.name||'—'))}</span>
+    <span class="g-main"><b>${esc(d.leads?.name||'—')}</b><span class="g-sub">${esc(d.plots?.code||'')}</span></span>
+    <span class="g-meta"><b class="g-num">${money(d.agreed_price_egp)}</b><span class="g-date">${fmtDate(d.created_at)}</span></span>
+  </div>`;
+}
+function kpiRowUnit(p){
+  const st = PLOT_STATUS[p.status] || PLOT_STATUS.available;
+  return `<div class="g-row g-static">
+    <span class="g-av">${esc(String(p.code||'').replace(/[^0-9A-Za-z-]/g,'').slice(0,3))}</span>
+    <span class="g-main"><b dir="ltr">${esc(p.code||'')}</b><span class="g-sub">${esc(p.projects?.name_ar||'')} · ${num(p.area_m2)} ${t('م²')}</span></span>
+    <span class="g-meta"><b class="g-num">${money(p.price_egp)}</b><span class="badge" style="--c:${st.c}"><i class="dot"></i>${t(st.ar)}</span></span>
+  </div>`;
+}
+async function kpiOpen(kind){
+  const def = KPI_DEFS[kind];
+  if(!def || !state.me) return;
+  closeModal();
+  const back = document.createElement('div');
+  back.className = 'modal-back g-back';
+  back.addEventListener('mousedown', e => { if(e.target === back) closeModal(); });
+  back.innerHTML = `<div class="g-modal" role="dialog" aria-modal="true">
+      <div class="g-head">
+        <div class="g-titles">
+          ${def.note ? `<span class="g-eyebrow">${esc(def.note)}</span>` : ''}
+          <h3>${esc(def.title)} <span class="g-count" id="g-count">…</span></h3>
+        </div>
+        <button class="g-x" aria-label="${t('إغلاق')}" onclick="CRM.closeModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="g-body" id="g-body"><div class="g-load"><span class="spin"></span>${t('بتحميل…')}</div></div>
+    </div>`;
+  document.body.appendChild(back);
+  let rows = [];
+  try{
+    if(def.kind === 'leads'){
+      rows = await q(sb.from('leads').select(LEAD_SELECT).order('updated_at', { ascending:false }), 'kpi leads');
+    } else if(def.kind === 'deals'){
+      rows = await q(sb.from('deals').select('id,agreed_price_egp,commission_egp,created_at,leads(name),plots!deals_plot_id_fkey(code)').order('created_at', { ascending:false }), 'kpi deals');
+    } else {
+      rows = await q(sb.from('plots').select('id,code,area_m2,price_egp,status,projects(name_ar)').order('code'), 'kpi units');
+    }
+  }catch(e){
+    const b = document.getElementById('g-body');
+    if(b) b.innerHTML = `<div class="g-empty">${t('مش قادر أقرأ البيانات')}</div>`;
+    return;
+  }
+  const list = def.filter ? rows.filter(def.filter) : rows;
+  const body = document.getElementById('g-body');
+  const cnt = document.getElementById('g-count');
+  if(cnt) cnt.textContent = fmtNum(list.length);
+  if(!body) return;
+  if(!list.length){ body.innerHTML = `<div class="g-empty">${t('مفيش حاجة هنا')}</div>`; return; }
+  const render = def.kind === 'leads' ? kpiRowLead : (def.kind === 'deals' ? kpiRowDeal : kpiRowUnit);
+  body.innerHTML = list.map(render).join('');
+  translateDom(back);
+}
+
 /* ---------- router ---------- */
 function route(){
   const h = location.hash.replace(/^#\/?/, '');
@@ -328,8 +415,6 @@ const HERO_FACTS = {
 function heroHtml(){
   const v = HERO_VARIANTS[HERO_PICK] || HERO_VARIANTS.ground;
   const w = v[LANG] || v.en;
-  const facts = (HERO_FACTS[LANG] || HERO_FACTS.en)
-    .map(f=>`<div class="art-fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
   return `
       <div class="art-copy hero">
         <div class="hero-eyebrow">${LANG === 'ar' ? 'تطوير عقاري · مصر' : 'AL QATARIA DEVELOPMENT'}</div>
@@ -338,8 +423,6 @@ function heroHtml(){
           <span class="ht-line ht-big">${w.b}</span>
           ${w.c ? `<span class="ht-line ht-sm">${w.c}</span>` : ''}
         </h1>
-        <p class="hero-sub">${HERO_SUB[LANG] || HERO_SUB.en}</p>
-        <div class="art-facts">${facts}</div>
       </div>`;
 }
 
@@ -436,6 +519,7 @@ window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn()
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
   toggleTheme(el){ swapThemeAnimated(el); },
   go(h){ CRM.closeDrawer(); if (location.hash === h) render(); else location.hash = h; },
+  kpi(kind){ kpiOpen(kind); },
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
   setLang(l){ if(l === LANG) return; applyLang(l); render(); },
   toggleForgot(){ const b = $('#forgot-box'); if(b) b.classList.toggle('hidden'); },
@@ -557,6 +641,7 @@ function subscribeRealtime(){
   ['touchstart','wheel','keydown'].forEach(ev => window.addEventListener(ev, scrollGuard, { passive:true }));
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) scrollGuard(); });
   window.addEventListener('pageshow', scrollGuard);
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ const m=document.querySelector('.modal-back'); if(m){ m.remove(); } } });
   if (typeof _watch === 'function') _watch();
   sb.auth.onAuthStateChange((evt)=>{
     if(evt === 'SIGNED_IN' && state.me){ subscribeRealtime(); idleStart(); }
