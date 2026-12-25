@@ -681,20 +681,20 @@ Object.assign(window.CRM, {
 @page{size:A4; margin:14mm 12mm}
 *{box-sizing:border-box}
 body{margin:0; font-family:'Plex AR',system-ui,sans-serif; color:#1C1712; font-size:11.5pt; line-height:1.55}
-.head{display:flex; align-items:center; gap:12px; border-bottom:2px solid #A85E2B; padding-bottom:10px; margin-bottom:14px}
+.head{display:flex; align-items:center; gap:12px; border-bottom:2px solid #B98A2E; padding-bottom:10px; margin-bottom:14px}
 .head img{width:44px; height:44px}
 .head h1{font-size:15pt; margin:0; font-weight:600}
-.head .sub{color:#6E6259; font-size:9.5pt; margin-top:2px}
+.head .sub{color:#6D7686; font-size:9.5pt; margin-top:2px}
 .kpis{display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:12px 0 16px}
-.kpi{border:1px solid #EBE1D5; border-radius:8px; padding:7px 8px}
-.kpi .kl{font-size:8.5pt; color:#6E6259}
+.kpi{border:1px solid #E6E0D0; border-radius:8px; padding:7px 8px}
+.kpi .kl{font-size:8.5pt; color:#6D7686}
 .kpi .kv{font-size:15pt; font-weight:600; font-variant-numeric:tabular-nums}
 h2{font-size:11.5pt; margin:16px 0 6px; font-weight:600}
 table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
-th,td{padding:5px 7px; border-bottom:1px solid #EBE1D5; text-align:start; font-size:10pt}
-th{background:#F9EDE1; font-weight:600}
+th,td{padding:5px 7px; border-bottom:1px solid #E6E0D0; text-align:start; font-size:10pt}
+th{background:#F7EEDC; font-weight:600}
 td.name{font-weight:600}
-.foot{margin-top:14px; color:#6E6259; font-size:8.5pt}
+.foot{margin-top:14px; color:#6D7686; font-size:8.5pt}
 </style></head><body>
 <div class="head">
   <img src="${logo}" alt="">
