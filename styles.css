@@ -1196,7 +1196,10 @@ body.more-open .bottomnav .slot.more .ic{transform:scale(.9); opacity:.85}
 
 /* the hero stat tile: dark glass, gold number */
 .kpi.brand{background:linear-gradient(160deg, var(--kpi-brand-a), var(--kpi-brand-b)); border-color:rgba(212,175,55,.30)}
-html:not([data-theme="dark"]) .kpi.brand{background:linear-gradient(160deg,#FFFDF7,#F6EFDD); border-color:rgba(184,134,47,.34)}
+html:not([data-theme="dark"]) .kpi.gold{background:linear-gradient(160deg,#F4E5C2,#E8D09B); border-color:rgba(184,134,47,.46)}
+html:not([data-theme="dark"]) .kpi.gold .k-value{color:#241A06}
+html:not([data-theme="dark"]) .kpi.gold .k-label,html:not([data-theme="dark"]) .kpi.gold .k-foot{color:rgba(36,26,6,.72)}
+html:not([data-theme="dark"]) .kpi.gold .k-ic{background:rgba(36,26,6,.10); color:#3A2A0A}
 .kpi.brand .k-value{
   background:linear-gradient(180deg,#FCECC8 0%, var(--gold-b) 58%, var(--gold-c) 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
