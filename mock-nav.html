@@ -30,7 +30,7 @@
   .bar button.on{color:var(--brand-strong)}
   .bar button.on .pill{background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--brand-strong)}
   .bar .pill{display:grid; place-items:center; width:46px; height:27px; border-radius:999px; transition:background-color .2s}
-  .bar .more .pill{background:none; border:1px dashed color-mix(in srgb, var(--border) 90%, transparent); width:40px}
+  .bar .more .pill{background:color-mix(in srgb, var(--accent) 14%, transparent); width:40px; color:var(--brand-strong)}
   /* ---- the sheet ---- */
   .scrim{position:absolute; inset:0; background:rgba(18,12,7,.34); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); z-index:8}
   .sheet{position:absolute; inset-inline:0; bottom:0; z-index:9; padding:8px 14px calc(18px + env(safe-area-inset-bottom));
@@ -39,7 +39,8 @@
     -webkit-backdrop-filter:blur(34px) saturate(180%); backdrop-filter:blur(34px) saturate(180%);
     box-shadow:0 -22px 50px -20px rgba(40,24,10,.4), inset 0 1px 0 rgba(255,255,255,.85)}
   .grip{width:38px; height:4px; border-radius:999px; background:color-mix(in srgb, var(--text) 16%, transparent); margin:2px auto 12px}
-  .sheet h4{margin:0 0 12px; font-size:15px; font-weight:800; letter-spacing:-.01em}
+  .sheet h4{margin:0 0 3px; font-size:15px; font-weight:800; letter-spacing:-.01em}
+  .sheet-sub{margin:0 0 14px; font-size:11.5px; color:var(--muted)}
   .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
   .tile{background:rgba(255,255,255,.66); border:1px solid rgba(255,255,255,.75); border-radius:18px;
     padding:13px 6px 11px; display:flex; flex-direction:column; align-items:center; gap:8px; font:inherit; cursor:pointer;
@@ -91,6 +92,7 @@ function sheet(){
   <div class="sheet">
     <div class="grip"></div>
     <h4>المزيد</h4>
+    <p class="sheet-sub">كل الشاشات التانية في مكان واحد</p>
     <div class="tiles">
       ${EXTRA.map(([k,l])=>`<button class="tile"><span class="ic">${IC[k]}</span><span>${l}</span></button>`).join('')}
     </div>
