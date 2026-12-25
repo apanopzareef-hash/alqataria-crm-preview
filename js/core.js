@@ -57,12 +57,16 @@ async function q(promise, label){
   return data;
 }
 const IC = {
-  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
-  leads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
-  plots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>',
-  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M18 20a5.5 5.5 0 0 0-2-4.3"/></svg>',
-  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>',
+  /* one icon family: 24 grid, 1.7 stroke, one copper accent per icon (--accent) */
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20V10.4c0-.5.25-1 .68-1.28L12 3.6l7.72 5.52c.43.28.68.78.68 1.28V20"/><path d="M2.6 20h18.8"/><rect class="cu" x="10" y="14.2" width="4" height="5.8" rx="1.2" stroke="none"/></svg>',
+  leads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="8" r="3.5"/><path d="M4 19.6c.95-3.3 3.5-5.3 6.6-5.3s5.65 2 6.6 5.3"/><circle class="cu" cx="18.4" cy="6.6" r="2.1" stroke="none"/></svg>',
+  plots:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 20V9.6l5.2-2.6V20"/><path d="M8.6 20V5.2l6.4 3.1V20"/><path d="M15 20h5.6v-8.4l-5.6-2.2"/><path d="M2.4 20h19.2"/><rect class="cu" x="10.8" y="11.4" width="2.2" height="2.2" rx=".6" stroke="none"/><rect class="cu" x="10.8" y="15.6" width="2.2" height="2.2" rx=".6" stroke="none"/></svg>',
+  team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="8.4" r="3.2"/><path d="M3 19.6c.85-3.05 3.3-4.9 6.2-4.9s5.35 1.85 6.2 4.9"/><circle cx="17.6" cy="7.4" r="2.5"/><path d="M16.6 12.3c2.4.25 4.15 1.85 4.8 4.3"/><circle class="cu" cx="9.2" cy="8.4" r="1.1" stroke="none"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 20V13.4"/><path d="M8.2 20V9.6"/><path d="M13 20v-4.4"/><path d="M17.8 20V7"/><path d="M2.4 20h19.2"/><path class="cu-s" d="m4.6 9.4 4.6-3.2 4.2 2.4 4.4-4.4" stroke-width="1.9"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2.6"/><path d="M2.6 10.2h18.8"/><circle class="cu" cx="17.2" cy="14.4" r="1.5" stroke="none"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.3c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.8 7-9V6z"/><path class="cu-s" d="m9.1 12.1 2.1 2.1 3.9-4.1" stroke-width="1.9"/></svg>',
+  audit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.4h7L18.4 8v12.6H6.6z"/><path d="M13.4 3.4V8h5"/><path class="cu-s" d="M9.6 12.6h5.2M9.6 16h3.4" stroke-width="1.9"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.4" y="3.4" width="7.2" height="7.2" rx="2"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="2"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="2"/><rect class="cu" x="13.4" y="13.4" width="7.2" height="7.2" rx="2" stroke="none"/></svg>',
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></svg>',
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.7c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6a9 9 0 0 0 3.6 3.2c1.6.6 2.2.6 2.9.5.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1z"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -189,22 +193,24 @@ function idleStop(){
 /* ---------- shell ---------- */
 function navItems(){
   const r = state.me?.role;
+  /* the three the team touches every day sit in the bar; everything else flies
+     out of «المزيد» (the last slot), in the same order the drawer shows it.   */
   const items = [
-    { id:'home',  ar:'الرئيسية', ic:IC.home,  href:'#/' },
-    { id:'leads', ar:'الليدز',   ic:IC.leads, href:'#/leads' },
-    { id:'projects', ar:'المشاريع', ic:IC.plots, href:'#/projects' }
+    { id:'home',  ar:'الرئيسية', ic:IC.home,  href:'#/', primary:true },
+    { id:'leads', ar:'الليدز',   ic:IC.leads, href:'#/leads', primary:true },
+    { id:'projects', ar:'المشاريع', ic:IC.plots, href:'#/projects', primary:true }
   ];
   const staffRole = ['manager','admin','owner','superadmin'].includes(r);
   const bossRole  = ['owner','superadmin'].includes(r);
   if(staffRole) items.push({ id:'reports', ar:'التقارير', ic:IC.reports, href:'#/reports' });
   if(staffRole) items.push({ id:'team', ar:'الفريق', ic:IC.team, href:'#/team' });
-  if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.reports, href:'#/audit' });
+  if(['admin','superadmin'].includes(r)) items.push({ id:'audit', ar:'سجل العمليات', ic:IC.audit, href:'#/audit' });
   /* reserved slot — admin-only marketing screen (#/marketing). The screen itself is
      built by a separate task; the route hook lives here so it slots in without touching
      the shell, the drawer or the bottom nav.
   if(['admin','superadmin'].includes(r)) items.push({ id:'marketing', ar:'التسويق', ic:IC.reports, href:'#/marketing' });
   */
-  items.push({ id:'security', ar:'الأمان', ic:IC.lock || IC.home, href:'#/security' });
+  items.push({ id:'security', ar:'الأمان', ic:IC.lock, href:'#/security' });
   if(bossRole)  items.push({ id:'money', ar:'المال', ic:IC.money, href:'#/money' });
   return items;
 }
@@ -212,7 +218,14 @@ function shell(inner, active){
   const me = state.me;
   const items = navItems();
   const navHtml = items.map(i=>`<button class="nav-item ${active===i.id?'active':''}" onclick="CRM.go('${i.href}')"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
-  const bottomHtml = items.map(i=>`<button class="${active===i.id?'active':''}" onclick="CRM.go('${i.href}')"><span class="ic">${i.ic}</span>${i.ar}</button>`).join('');
+  /* --- the bar: three daily tabs + «المزيد» as the fourth slot.
+     The overflow set flies out of that button itself; nothing else in the bar. --- */
+  const primary = items.filter(i=>i.primary);
+  const overflow = items.filter(i=>!i.primary);
+  const inMore = overflow.some(i=>i.id === active);
+  const bottomHtml = primary.map(i=>`<button class="slot ${active===i.id?'active':''}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="slot-lbl">${i.ar}</span></button>`).join('');
+  const moreBtnHtml = `<button class="slot more ${inMore?'active':''}" id="more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="more-stack" onclick="CRM.toggleMore()"><span class="ic">${IC.grid}</span><span class="slot-lbl">المزيد</span></button>`;
+  const flyHtml = overflow.map((i,idx)=>`<button class="fly ${active===i.id?'on':''}" style="--i:${idx}" onclick="CRM.pick('${i.href}',this.querySelector('.ic'))"><span class="ic">${i.ic}</span><span class="lbl">${i.ar}</span></button>`).join('');
   return `
   <div class="drawer-bg" id="drawer-bg" onclick="CRM.closeDrawer()"></div>
   <div class="shell">
@@ -250,9 +263,89 @@ function shell(inner, active){
         <button class="avatar" onclick="CRM.signOut()" title="${t('تسجيل الخروج')}">${esc(initials(me.full_name))}</button>
       </div>
       ${inner}
-      <nav class="bottomnav">${bottomHtml}</nav>
+      <div class="moreveil" id="more-veil" onclick="CRM.closeMore()"></div>
+      <div class="morestack" id="more-stack" aria-hidden="true">${flyHtml}</div>
+      <nav class="bottomnav" id="bottomnav" aria-label="${t('القائمة')}">
+        <div class="slots">${bottomHtml}${moreBtnHtml}</div>
+      </nav>
     </div>
   </div>`;
+}
+
+/* ---------- «المزيد»: the overflow tabs fly out of the button itself ----------
+   Nothing is guessed about which side it opens on: the stack is anchored to
+   whichever edge the button sits nearest, so Arabic and English both work, and
+   the whole screen behind it goes glassy instead of a solid panel.            */
+let moreOpen = false;
+function moreBtnEl(){ return document.getElementById('more-btn'); }
+function moreStackEl(){ return document.getElementById('more-stack'); }
+function openMore(){
+  const st = moreStackEl(), btn = moreBtnEl();
+  if(!st || !btn) return;
+  const r = btn.getBoundingClientRect();
+  const left = (r.left + r.width / 2) < (window.innerWidth / 2);
+  st.dataset.anchor = left ? 'l' : 'r';
+  st.style.left  = left ? Math.max(14, Math.round(r.left)) + 'px' : 'auto';
+  st.style.right = left ? 'auto' : Math.max(14, Math.round(window.innerWidth - r.right)) + 'px';
+  st.style.bottom = Math.round(window.innerHeight - r.top + 14) + 'px';
+  st.setAttribute('aria-hidden', 'false');
+  btn.setAttribute('aria-expanded', 'true');
+  document.getElementById('more-veil')?.classList.add('on');
+  document.body.classList.add('more-open');
+  moreOpen = true;
+  requestAnimationFrame(()=>st.classList.add('open'));
+}
+function closeMore(){
+  const st = moreStackEl();
+  if(st){ st.classList.remove('open'); st.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('more-veil')?.classList.remove('on');
+  moreBtnEl()?.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('more-open');
+  moreOpen = false;
+}
+function toggleMore(){ moreOpen ? closeMore() : openMore(); }
+
+/* ---------- tab pick: the new screen is swept in from the icon you tapped ----
+   Same family as the light/dark switch, faster (430ms). Falls back to a plain
+   route change when View Transitions or motion are not available.            */
+const NAV_SWEEP_MS = 430;
+function navSweep(originEl, apply){
+  const root = document.documentElement;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || typeof document.startViewTransition !== 'function') return Promise.resolve(apply());
+  let x = Math.round(window.innerWidth / 2), y = Math.round(window.innerHeight - 60);
+  try{
+    const r = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+    if(r && r.width){ x = Math.round(r.left + r.width / 2); y = Math.round(r.top + r.height / 2); }
+  }catch(e){}
+  root.style.setProperty('--wipe-x', x + 'px');
+  root.style.setProperty('--wipe-y', y + 'px');
+  root.style.setProperty('--wipe-r-max', Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 160) + 'px');
+  root.style.setProperty('--sweep-ms', NAV_SWEEP_MS + 'ms');
+  const soft = !!(window.CSS && typeof CSS.registerProperty === 'function');
+  root.classList.add('theme-swapping', soft ? 'wipe-mask' : 'wipe-clip');
+  let done = false, vt = null;
+  function cleanup(){
+    if(done) return; done = true;
+    root.classList.remove('theme-swapping', 'wipe-mask', 'wipe-clip');
+    ['--wipe-x','--wipe-y','--wipe-r-max','--sweep-ms'].forEach(p=>root.style.removeProperty(p));
+    clearTimeout(watchdog);
+  }
+  const watchdog = setTimeout(()=>{ try{ vt && vt.skipTransition && vt.skipTransition(); }catch(e){} cleanup(); }, NAV_SWEEP_MS + 1400);
+  try{
+    vt = document.startViewTransition(async ()=>{ try{ await apply(); }catch(e){} });
+    if(vt && vt.finished) vt.finished.then(cleanup, cleanup);
+    else setTimeout(cleanup, NAV_SWEEP_MS + 200);
+  }catch(e){ cleanup(); return Promise.resolve(apply()); }
+  return Promise.resolve();
+}
+async function pickTab(href, originEl){
+  closeMore(); CRM.closeDrawer();
+  if(location.hash === href){ await render(); return; }
+  await navSweep(originEl, async ()=>{
+    try{ history.pushState(null, '', href); }catch(e){ location.hash = href; }
+    await render();
+  });
 }
 
 
@@ -264,8 +357,9 @@ function scrollGuard(){
   const de = document.documentElement, b = document.body;
   const drawerLive = !!document.querySelector('.sidebar.open');
   const modalLive  = !!document.querySelector('.modal-back');
+  const moreLive   = !!document.querySelector('.morestack.open');
   if (b.classList.contains('drawer-open') && !drawerLive) b.classList.remove('drawer-open');
-  if (!drawerLive && !modalLive){
+  if (!drawerLive && !modalLive && !moreLive){
     if (getComputedStyle(b).overflowY === 'hidden')  b.style.overflowY  = 'visible';
     if (getComputedStyle(de).overflowY === 'hidden') de.style.overflowY = 'visible';
   }
@@ -370,6 +464,8 @@ function route(){
   state.view = parts[0] || 'home';
 }
 async function render(){
+  /* a fresh shell is about to be painted: the fly-out stack went with the old one */
+  moreOpen = false; document.body.classList.remove('more-open');
   if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); translateDom(app()); return; }
   if(!state.me){ app().innerHTML = loginHtml(); translateDom(app()); return; }
   if(await mfaGate()){ app().innerHTML = mfaScreen(); translateDom(app()); return; }
@@ -577,7 +673,10 @@ window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn()
   openDrawer(){ document.getElementById('sidebar')?.classList.add('open'); document.getElementById('drawer-bg')?.classList.add('on'); document.body.classList.add('drawer-open'); },
   closeDrawer(){ document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('drawer-bg')?.classList.remove('on'); document.body.classList.remove('drawer-open'); },
   toggleTheme(el){ swapThemeAnimated(el); },
-  go(h){ CRM.closeDrawer(); if (location.hash === h) render(); else location.hash = h; },
+  go(h){ CRM.closeDrawer(); closeMore(); if (location.hash === h) render(); else location.hash = h; },
+  pick(href, el){ return pickTab(href, el); },
+  toggleMore(){ toggleMore(); },
+  closeMore(){ closeMore(); },
   kpi(kind){ kpiOpen(kind); },
   toggleLang(){ applyLang(LANG === 'ar' ? 'en' : 'ar'); render(); },
   setLang(l){ if(l === LANG) return; applyLang(l); render(); },
