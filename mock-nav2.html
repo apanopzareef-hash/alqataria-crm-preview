@@ -10,7 +10,7 @@
   body{background:#EFE7DC; font-family:var(--font-ar); padding:22px 0 46px}
   .lead{max-width:940px; margin:0 auto 20px; padding:0 22px; color:#4A3A2C; font-size:13px; line-height:1.75}
   .lead b{color:#7E3F19}
-  .stage{display:flex; gap:30px; padding:0 22px; justify-content:center; align-items:flex-start; flex-wrap:wrap}
+  .stage{display:flex; direction:ltr; gap:30px; padding:0 22px; justify-content:center; align-items:flex-start; flex-wrap:wrap}
 
   .frame{flex:0 0 390px; width:390px; height:844px; position:relative; border-radius:44px; overflow:hidden; background:var(--bg);
     box-shadow:0 30px 70px -30px rgba(40,24,10,.45), 0 0 0 10px #14100D, 0 0 0 12px #2B2119;
@@ -289,7 +289,10 @@ function wire(id){
 document.getElementById('set-light').innerHTML = TABS.map(t=>`<div class="cell"><span class="ic">${IC[t.k]}</span>${t.l}</div>`).join('');
 document.getElementById('set-dark').innerHTML  = TABS.map(t=>`<div class="cell"><span class="ic">${IC[t.k]}</span>${t.l}</div>`).join('');
 
-const st = new URLSearchParams(location.search).get('state');
+const q = new URLSearchParams(location.search);
+const only = q.get('only');
+if(only){ ['f1','f2','f3'].forEach(i=>{ if(i!==only) document.getElementById(i).style.display='none'; }); }
+const st = q.get('state');
 if(st === 'open'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.add('open')); }
 if(st === 'rest'){ ['f1','f2','f3'].forEach(i=>document.getElementById(i).classList.remove('open')); }
 if(st === 'sweep'){ document.getElementById('f2').querySelector('.fly[data-k="leads"]').click(); }
