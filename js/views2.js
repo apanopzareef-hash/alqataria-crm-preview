@@ -279,7 +279,8 @@ Object.assign(window.CRM, {
           <button class="x" onclick="CRM.closeModal()">×</button>
         </div>
         <div class="modal-body">
-          <div class="field"><label>الإيميل *</label><input class="input" id="inv-email" dir="ltr" placeholder="name@example.com"></div>
+          <div class="field"><label>الإيميل *</label><input class="input" id="inv-email" dir="ltr" placeholder="name@example.com">
+            <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:5px">مش لازم الإيميل ده يشتغل — مفيش أي رسالة بتتبعت عليه. المهم إنه يكون فريد.</div></div>
           <div class="field"><label>الاسم</label><input class="input" id="inv-name" placeholder="اسم المندوب"></div>
           <div class="field"><label>الدور</label><select class="input" id="inv-role">
             ${Object.entries(ROLES).filter(([k])=> k!=='superadmin' || isSuper()).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
@@ -287,7 +288,8 @@ Object.assign(window.CRM, {
           <div id="inv-err"></div>
         </div>
         <div class="modal-foot">
-          <button class="btn" id="inv-btn" onclick="CRM.createInvite()">اعمل لينك الدعوة</button>
+          <button class="btn" id="tmp-btn" onclick="CRM.createTemp()">حساب بباسورد مؤقت</button>
+          <button class="btn btn-ghost" id="inv-btn" onclick="CRM.createInvite()">لينك دعوة</button>
           <button class="btn btn-ghost" onclick="CRM.closeModal()">إلغاء</button>
         </div>
       </div>`;
@@ -314,6 +316,34 @@ Object.assign(window.CRM, {
     }catch(e){
       const box = $('#inv-err'); if(box) box.innerHTML = `<div class="err">${esc(e.message||'حصل خطأ')}</div>`;
       btn.disabled = false; btn.textContent = 'اعمل لينك الدعوة';
+    }
+  },
+
+  copyTemp(pw){
+    const done = ()=>{ const b=$('#tmp-copy'); if(b){ b.textContent = (typeof LANG==='undefined'||LANG==='ar')?'اتنسخ':'Copied'; } };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pw).then(done).catch(()=>{ const b=$('#tmp-copy'); if(b) b.textContent='حدد وانسخ'; });
+    } else { const b=$('#tmp-copy'); if(b) b.textContent='حدد وانسخ'; }
+  },
+
+  async createTemp(){
+    const email = ($('#inv-email').value||'').trim();
+    if(!email || email.indexOf('@') < 1){ toast('اكتب إيميل فريد (أي شكل فيه @)', true); return; }
+    const btn = $('#tmp-btn'); btn.disabled = true; btn.textContent = 'بيعمل الحساب…';
+    try{
+      const { data, error } = await sb.functions.invoke('admin-users', { body: {
+        action: 'create_temp', email,
+        full_name: ($('#inv-name').value||'').trim(),
+        role: $('#inv-role').value
+      }});
+      if(error) throw error;
+      if(!data || data.error) throw new Error(data?.error || 'فشل إنشاء الحساب');
+      closeModal();
+      showTempModal(data.email, data.password);
+      render();
+    }catch(e){
+      const box = $('#inv-err'); if(box) box.innerHTML = `<div class="err">${esc(e.message||'حصل خطأ')}</div>`;
+      btn.disabled = false; btn.textContent = 'حساب بباسورد مؤقت';
     }
   },
 
@@ -434,6 +464,41 @@ Object.assign(window.CRM, {
 });
 
 /* ---- link dialog (copy / WhatsApp share) ---- */
+function showTempModal(email, password){
+  if(!password){ toast('مقدرتش أطلع الباسورد', true); return; }
+  const ar = (typeof LANG === 'undefined' || LANG === 'ar');
+  const msg = encodeURIComponent((ar
+    ? `أهلاً، ده حسابك على نظام القطرية للمبيعات.\nالإيميل: ${email}\nالباسورد المؤقت: ${password}\nأول ما تدخل هتختار باسورد خاص بيك.`
+    : `Hello, this is your Al Qataria sales account.\nEmail: ${email}\nTemporary password: ${password}\nYou will choose your own password on first sign-in.`));
+  const back = document.createElement('div');
+  back.className = 'modal-back';
+  back.innerHTML = `
+    <div class="modal">
+      <div class="modal-head">
+        <h3>${ar ? 'باسورد مؤقت — بيتعرض مرة واحدة' : 'Temporary password — shown once'}</h3>
+        <button class="x" onclick="CRM.closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="lead" style="margin-bottom:12px">${ar
+          ? 'انسخ الباسورد وابعته للمستخدم على واتساب. لو قفلت النافذة مش هتقدر تشوفه تاني — تعمل له باسورد جديد بدل ما تدوّر عليه.'
+          : 'Copy this and send it to the person on WhatsApp. Once you close this, it cannot be shown again — reset it instead of looking for it.'}</p>
+        <div class="field"><label>${ar ? 'الإيميل' : 'Email'}</label>
+          <div class="code-box" dir="ltr" style="font-family:ui-monospace,Menlo,monospace;font-size:13.5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f6f2ec)">${esc(email)}</div></div>
+        <div class="field"><label>${ar ? 'الباسورد المؤقت' : 'Temporary password'}</label>
+          <div style="display:flex;gap:8px;align-items:stretch">
+            <div id="tmp-pw" dir="ltr" style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:1px;font-weight:700;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f6f2ec)">${esc(password)}</div>
+            <button class="btn btn-sm" id="tmp-copy" onclick="CRM.copyTemp('${esc(password)}')">${ar ? 'انسخ' : 'Copy'}</button>
+          </div></div>
+        <div class="field"><label>${ar ? 'رسالة واتساب جاهزة' : 'Ready WhatsApp message'}</label>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/?text=${msg}" target="_blank" rel="noopener">${ar ? 'ابعت على واتساب' : 'Send on WhatsApp'}</a></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="CRM.closeModal()">${ar ? 'تم، قفلت' : 'Done'}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(back);
+}
+
 function showLinkModal(title, link, hint){
   if(!link){ toast('مقدرتش أطلع اللينك', true); return; }
   const msg = encodeURIComponent(`أهلاً، ده لينك الدخول على نظام القطرية للمبيعات. افتحه واختار كلمة المرور بتاعتك:\n${link}`);
