@@ -288,7 +288,7 @@ Object.assign(window.CRM, {
           <div id="inv-err"></div>
         </div>
         <div class="modal-foot">
-          <button class="btn" id="tmp-btn" onclick="CRM.createTemp()">حساب بباسورد مؤقت</button>
+          <button class="btn" id="tmp-btn" onclick="CRM.createTemp()">باسورد مؤقت</button>
           <button class="btn btn-ghost" id="inv-btn" onclick="CRM.createInvite()">لينك دعوة</button>
           <button class="btn btn-ghost" onclick="CRM.closeModal()">إلغاء</button>
         </div>
