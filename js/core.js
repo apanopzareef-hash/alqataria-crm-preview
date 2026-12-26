@@ -560,6 +560,7 @@ async function render(){
   moreOpen = false; document.body.classList.remove('more-open');
   if(state.recovery){ app().innerHTML = resetHtml(); bindReset(); translateDom(app()); return; }
   if(!state.me){ app().innerHTML = loginHtml(); translateDom(app()); return; }
+  if(state.me && state.me.must_change_password){ state.forcePw = true; app().innerHTML = resetHtml('force'); bindReset(); translateDom(app()); return; }
   if(await mfaGate()){ app().innerHTML = mfaScreen(); translateDom(app()); return; }
   if(forceEnrollNeeded()){ app().innerHTML = forceEnrollScreen(); translateDom(app()); return; }
   route();
@@ -802,8 +803,22 @@ window.CRM = { signOut, render, idleStay: () => { idleMark(true); idleHideWarn()
 };
 
 /* ---------- password reset / invite landing ---------- */
-function resetHtml(){
+function resetHtml(mode){
   const invited = /type=invite/.test(INITIAL_HASH);
+  const force = mode === 'force';
+  const ar = LANG === 'ar';
+  const head = force ? (ar ? 'خطوة أمان أخيرة' : 'One security step')
+            : invited ? (ar ? 'أهلاً بيك في الفريق' : 'Welcome to the team')
+            : (ar ? 'كلمة مرور جديدة' : 'New password');
+  const sub = force ? (ar ? 'الباسورد اللي معاك مؤقت. اختار باسورد خاص بيك دلوقتي قبل ما تبدأ.' : 'The password you were given is temporary. Choose your own before you start.')
+           : invited ? (ar ? 'اختار كلمة المرور بتاعتك وابدأ شغل.' : 'Choose your password and get started.')
+           : (ar ? 'اكتب كلمة مرور جديدة لحسابك.' : 'Enter a new password for your account.');
+  const h2 = force ? (ar ? 'تعيين باسوردك' : 'Set your password')
+           : invited ? (ar ? 'تعيين كلمة المرور' : 'Set your password')
+           : (ar ? 'كلمة مرور جديدة' : 'New password');
+  const lead = force ? (ar ? 'دي أول مرة تدخل، فاختار باسورد خاص بيك.' : 'This is your first sign-in. Choose your own password.')
+             : invited ? (ar ? 'دي أول مرة تدخل، فاختار باسورد.' : 'This is your first time, so choose a password.')
+             : (ar ? 'اختار باسورد جديد وقوي.' : 'Choose a new, strong password.');
   return `
   <div class="login-wrap">
     <div class="login-art">
@@ -815,15 +830,15 @@ function resetHtml(){
         </div>
       </div>
       <div class="art-copy">
-        <h1>${invited ? 'أهلاً بيك في الفريق' : 'كلمة مرور جديدة'}</h1>
-        <p>${invited ? 'اختار كلمة المرور بتاعتك وابدأ شغل.' : 'اكتب كلمة مرور جديدة لحسابك.'}</p>
+        <h1>${head}</h1>
+        <p>${sub}</p>
       </div>
       <div style="font-size:11.5px;color:#93A0B4">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
     </div>
     <div class="login-panel">
       <div class="login-card">
-        <h2>${invited ? 'تعيين كلمة المرور' : 'كلمة مرور جديدة'}</h2>
-        <p class="lead">${invited ? 'دي أول مرة تدخل، فاختار باسورد.' : 'اختار باسورد جديد وقوي.'}</p>
+        <h2>${h2}</h2>
+        <p class="lead">${lead}</p>
         <div id="reset-err"></div>
         <form id="reset-form">
           <div class="field">
@@ -854,6 +869,11 @@ function bindReset(){
     try{
       const { error } = await sb.auth.updateUser({ password: p1 });
       if(error) throw error;
+      if(state.forcePw){
+        try{ await sb.rpc('clear_must_change_password'); }catch(e){}
+        state.forcePw = false;
+        if(state.me) state.me.must_change_password = false;
+      }
       state.recovery = false;
       history.replaceState(null, '', location.pathname);
       await loadMe();
