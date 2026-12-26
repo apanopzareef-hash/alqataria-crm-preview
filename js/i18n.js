@@ -318,6 +318,7 @@ const DICT = {
   'اعمل لينك الدعوة': 'Create invite link',
   'لينك دعوة': 'Invite link',
   'حساب بباسورد مؤقت': 'Temp password account',
+  'باسورد مؤقت': 'Temp password',
   'مش لازم الإيميل ده يشتغل — مفيش أي رسالة بتتبعت عليه. المهم إنه يكون فريد.': "The email doesn't need to work — nothing is sent to it. It only has to be unique.",
   'باسورد مؤقت — بيتعرض مرة واحدة': 'Temporary password — shown once',
   'بيعمل اللينك…': 'Creating link…',
