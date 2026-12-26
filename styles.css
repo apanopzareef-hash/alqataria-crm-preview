@@ -1846,3 +1846,12 @@ html[data-skin="gold"] .auth .auth-primary{
   .mk-mbar{grid-column:2; grid-row:1}
   .mk-mval{grid-column:3}
 }
+
+/* ==========================================================================
+   v108 — modal foot: no lonely wrapped button on narrow screens
+   ========================================================================== */
+@media(max-width:560px){
+  .modal-foot{display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch}
+  .modal-foot .btn{width:100%; justify-content:center}
+  .modal-foot .btn-ghost:last-child{grid-column:1 / -1}
+}
