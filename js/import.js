@@ -217,7 +217,12 @@ function impCard(kind, title, hint, cols){
     ${rows.length ? `
       <div class="tbl-wrap"><table class="tbl imp-tbl">
         <thead><tr>${(kind==='team'?[IL('الاسم','Name'),IL('الإيميل','Email'),IL('الدور','Role')]:kind==='plots'?[IL('الكود','Code'),IL('المساحة','Area'),IL('السعر','Price'),IL('الحالة','Status')]:[IL('الاسم','Name'),IL('الموبايل','Phone'),IL('المصدر','Source'),IL('المرحلة','Stage'),IL('المندوب','Owner')]).map(h=>`<th>${h}</th>`).join('')}</tr></thead>
-        <tbody>${preview.map(r=>`<tr class="${r.err?'imp-row-bad':''}">${cells(r).map(v=>`<td>${esc(String(v))}</td>`).join('')}<td class="imp-note">${r.err?esc(r.err):''}</td></tr>`).join('')}</tbody>
+        <tbody>${preview.map(r=>{
+          const labels = kind==='team' ? [IL('الاسم','Name'),IL('الإيميل','Email'),IL('الدور','Role')]
+                       : kind==='plots' ? [IL('الكود','Code'),IL('المساحة','Area'),IL('السعر','Price'),IL('الحالة','Status')]
+                       : [IL('الاسم','Name'),IL('الموبايل','Phone'),IL('المصدر','Source'),IL('المرحلة','Stage'),IL('المندوب','Owner')];
+          return `<tr class="${r.err?'imp-row-bad':''}">${cells(r).map((v,i)=>`<td data-th="${labels[i]||''}">${esc(String(v))}</td>`).join('')}<td class="imp-note" data-th="${IL('مشكلة','Problem')}">${r.err?esc(r.err):''}</td></tr>`;
+        }).join('')}</tbody>
       </table></div>
       ${rows.length>6?`<div class="imp-more">${IL('و','and')} ${rows.length-6} ${IL('صف كمان','more rows')}</div>`:''}
       <button class="btn imp-go" ${good?'':'disabled'} onclick="CRM.impCommit('${kind}')">${kind==='team'?IL('اعمل الحسابات','Create the accounts'):IL('استورد','Import')} ${good?`(${good})`:''}</button>
