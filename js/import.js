@@ -310,6 +310,9 @@ Object.assign(window.CRM, {
       if(box) box.innerHTML = failed
         ? `<div class="imp-result bad"><b>${IL('وقف عند','Stopped at')} ${inserted}</b><span>${esc(failed)}</span></div>`
         : `<div class="imp-result ok"><b>${IL('اتضاف','Added')} ${inserted} ${IL('صف','rows')}</b><span>${IL('البيانات ظهرت في التطبيق على طول.','The data is in the app already.')}</span></div>`;
+      /* the leads screen refreshes itself on realtime, which wipes the note — say it out loud too */
+      toast(failed ? IL('وقف الاستيراد: ','Import stopped: ')+failed
+                   : IL('اتضاف ','Added ')+inserted+IL(' صف',' rows'), !!failed);
       if(inserted){
         dcClear && dcClear();
         IMP[kind] = null;
