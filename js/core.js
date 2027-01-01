@@ -323,7 +323,7 @@ function shell(inner, active){
       </div>
       <div class="switch-group" style="padding:10px 8px 0;gap:6px">${themeSwitch()}${langSwitch()}</div>
       <button class="icon-ghost" style="margin:8px;font-size:12px;justify-content:flex-start;gap:8px;color:var(--muted)" onclick="CRM.signOut()">${t('تسجيل الخروج')}</button>
-      <div class="build-stamp">${BUILD} · نسخة العرض</div>
+      <div class="build-stamp">${BUILD}${DEMO_MODE ? ' · نسخة العرض' : ''}</div>
     </aside>
     <div class="main">
       <div class="topbar">
@@ -590,7 +590,7 @@ async function render(){
 }
 
 /* login screen */
-const DEMO_MODE = (typeof window !== "undefined" && window.DEMO_MODE !== undefined) ? !!window.DEMO_MODE : true;
+const DEMO_MODE = (typeof window !== "undefined" && window.DEMO_MODE !== undefined) ? !!window.DEMO_MODE : false;
 
 /* ---------------------------------------------------------------- login hero
    Three lines: a quiet lead-in, one big copper word, a quiet close.
@@ -701,9 +701,7 @@ function loginHtml(){
       ${why}
       <div class="auth-actions">
         <button class="btn auth-primary" type="button" onclick="CRM.authForm()">${ar ? 'تسجيل الدخول' : 'Sign in'}</button>
-        ${DEMO_MODE ? `<button class="btn auth-secondary" type="button" onclick="CRM.authQuick()">
-          <span class="auth-sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8.5 6.5 12 3l3.5 3.5"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9A2.5 2.5 0 0 0 19 18.5V14"/></svg></span>
-          ${ar ? 'دخول سريع للعرض' : 'Quick demo access'}</button>` : ''}
+        
       </div>
       <div class="auth-form hidden" id="auth-form">
         <div id="login-err"></div>
@@ -729,14 +727,9 @@ function loginHtml(){
           <button class="btn btn-ghost btn-block" id="forgot-btn" onclick="CRM.sendReset()">${ar ? 'ابعت رابط الاستعادة' : 'Send reset link'}</button>
         </div>
       </div>
-      ${DEMO_MODE ? `<div class="auth-quick hidden" id="auth-quick">
-        <button class="chip-btn" onclick="CRM.quick('sales1@alqataria.dev','Sales#2027')">${ar ? 'مندوب مبيعات' : 'Sales rep'}</button>
-        <button class="chip-btn" onclick="CRM.quick('manager@alqataria.dev','Manager#2027')">${ar ? 'مدير مبيعات' : 'Sales manager'}</button>
-        <button class="chip-btn" onclick="CRM.quick('owner@alqataria.dev','Owner#2027')">${ar ? 'المالك' : 'Owner'}</button>
-        <button class="chip-btn" onclick="CRM.quick('admin@alqataria.dev','Admin#2027')">${ar ? 'أدمن' : 'Admin'}</button>
-      </div>` : ''}
+      
       <div class="auth-door">${doorSvg()}</div>
-      <div class="auth-note">${ar ? 'نسخة تجريبية — بيانات وهمية للعرض فقط' : 'Demo build — sample data only'} · ${BUILD}</div>
+      <div class="auth-note">${DEMO_MODE ? (ar ? 'نسخة تجريبية — بيانات وهمية للعرض فقط' : 'Demo build — sample data only') + ' · ' : ''}${BUILD}</div>
     </div>
   </div>`;
 }
@@ -836,7 +829,7 @@ function resetHtml(mode){
         <h1>${head}</h1>
         <p>${sub}</p>
       </div>
-      <div style="font-size:11.5px;color:#93A0B4">نسخة تجريبية — بيانات وهمية للعرض فقط</div>
+      ${DEMO_MODE ? `<div style="font-size:11.5px;color:#93A0B4">نسخة تجريبية — بيانات وهمية للعرض فقط</div>` : ''}
     </div>
     <div class="login-panel">
       <div class="login-card">
